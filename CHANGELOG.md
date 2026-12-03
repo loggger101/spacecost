@@ -13,6 +13,43 @@ may read a version as proof that a number moved.
 
 ## Package releases
 
+### 0.21.0 - 2026-12-02
+
+**Data contract 1.29.0 → 1.30.0: thirteen General_Research candidates move
+values.** Each row's note says what it held before and why it moved.
+
+- **Launch prices.** Neutron $52.4M [$50M, $55M] target → $70M published,
+  Rocket Lab's 9 Nov 2026 base price, $5,385/kg to LEO (rc-618). Alpha $16.2M
+  [$15M, $17.6M] → $19M, the Alpha Payload User's Guide v5.2's dedicated price
+  (rc-322). Neither is an anchor candidate; the LEO anchor is unchanged.
+- **Sea Dragon** LEO 550,000 → 508,477 kg, Aerojet's 1,121,000 lb expendable
+  payload (NASA-CR-52817, Table II-A-1); its GTO and escape cells are labelled
+  unsourced scenarios (rc-789).
+- **Propellant components.** LOX $0.37 → $0.327/kg, DLA's FY2026 price for the
+  same NSNs (rc-311); MMH $100 → $483.03/kg and N2O4 $35 → $210.61/kg, DLA's
+  FY2026 standards in place of an FY20 list nobody can find (rc-326), so MMH/NTO
+  is $313.41/kg and every NTO blend moves; iodine $60 → $73/kg, the USGS 2025
+  crystal spot average (rc-292); HTP-98 $5 → $65/kg, Epic Aerospace's listed
+  98% HTP price, shipping excluded (rc-319). Every LOX, NTO and HTP blend moves
+  with its components.
+- **Mercury ion** Isp 3,000 → 4,200 s, SERT-II's flight thruster (rc-758).
+  **FEEP** first flight 2016 → 2018, the IFM Nano demonstrator (rc-954).
+- **NRHO → low lunar orbit** duration 0.01 → 0.00137 yr, Whitley & Martinez's
+  0.5 day (rc-691).
+- **65803 Didymos**: ESA NEOCC's MJD 61200 orbit, 1.0133 / 1.6427 / 2.2721 AU
+  (rc-931); primary mass 5.28e11 → 5.257e11 kg (DART-era binary less
+  Dimorphos) and radius 390 → 365 m, the volume-equivalent primary (rc-883).
+- **Phobos** radius 11,267 → 11,080 m, Ernst et al. 2023's equivalent-volume
+  sphere; gravity and escape speed follow (rc-587).
+- **Delivered prices** move by under 0.001% through the tug's hydrolox fuel.
+  `tug_fuel_usd_per_kg=TUG_PROPELLANT_USD_PER_KG_BEFORE_V0210` reproduces the
+  v0.16.0-v0.20.0 chains; the downleg chains are unchanged.
+- **Fixed: live HTP / RP-1 price.** The row had a heating-oil proxy but no
+  `_LIVE_BLENDS` entry, so a live build priced the whole mixture at the
+  kerosene quote ($1.43/kg on the 2026-10-17 seed). It now blends the quote
+  into the fuel eighth only ($57.05/kg on the same seed), and a test fails on
+  any proxied bipropellant missing from `_LIVE_BLENDS`.
+
 ### 0.20.0 - 2026-12-02
 
 **Data contract 1.28.2 → 1.29.0: two launch-vehicle fields move, both

@@ -159,9 +159,13 @@ DELTA_V_REFERENCE: List[dict] = [
               "orbit, which is why NRHO's insertion is the cheaper one; that "
               "it is the cheaper depot is the model judgement the NRHO row "
               "states (General_Research rc-810)."},
-    {"segment": "NRHO  →  low lunar orbit",      "dv_m_per_s":    730, "duration_yr": 0.01,
+    {"segment": "NRHO  →  low lunar orbit",      "dv_m_per_s":    730, "duration_yr": 0.00137,
      "notes": "Gateway-to-LLO transfer, ~0.73 km/s (Whitley & Martinez 2016). "
-              "The price a cislunar depot pays to service the surface."},
+              "The price a cislunar depot pays to service the surface.  "
+              "Duration 0.5 day (0.00137 yr), the transfer time Whitley & "
+              "Martinez give with the 730 m/s for NRO to polar LLO (Table 3, "
+              "p. 4; Table 6, p. 8); 0.01 yr until data contract 1.30.0 "
+              "(General_Research rc-691)."},
     {"segment": "LLO  →  lunar surface (descent)", "dv_m_per_s": 2_050, "duration_yr": 0.001,
      "notes": "Apollo LM powered descent as flown: the descent engine's "
               "velocity change on Apollo 15, 16 and 17 was 6,813, 6,703 and "

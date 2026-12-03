@@ -146,6 +146,22 @@ def test_live_price_blends_name_real_propellants():
             "%s has no oxidiser component" % blend
 
 
+def test_every_live_priced_bipropellant_is_a_live_blend():
+    """A bipropellant with a fuel proxy but no `_LIVE_BLENDS` entry is the same
+    silent miss from the other side: its quote prices the whole mixture.
+
+    HTP / RP-1 sat there until 0.21.0, priced live at the heating-oil quote
+    alone while seven-eighths of it is peroxide.
+    """
+    from spacecost.prices import _LIVE_BLENDS
+    missing = [p["name"] for p in spacecost.PROPELLANTS_REFERENCE
+               if p.get("yfinance_proxy") and p["type"] == "bipropellant"
+               and p["name"] not in _LIVE_BLENDS]
+    assert not missing, (
+        "these bipropellants take a live fuel quote but are not in "
+        "_LIVE_BLENDS, so the quote prices the whole mixture: %s" % missing)
+
+
 def test_yfinance_proxies_are_fetchable_keys():
     """A `yfinance_proxy` no fetcher produces is a row that never goes live.
 

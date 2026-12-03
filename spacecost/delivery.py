@@ -294,6 +294,9 @@ TUG_PROPELLANT_USD_PER_KG = _propellant_usd_per_kg(_HYDROLOX)
 # What that row held before LOX was re-anchored at data contract 1.25.0.  Passed
 # as `tug_fuel_usd_per_kg`, it reproduces every chain priced before v0.16.0.
 TUG_PROPELLANT_USD_PER_KG_BEFORE_V0160 = 1.5999999999999999
+# And what it held before LOX moved again, to DLA's FY2026 price at data
+# contract 1.30.0 (General_Research rc-311): reproduces v0.16.0-v0.20.0.
+TUG_PROPELLANT_USD_PER_KG_BEFORE_V0210 = 1.7457142857142856
 
 # Fraction of Mars ENTRY mass that survives to be useful payload on the
 # surface.  Aeroshell, backshell, parachute and descent stage are all
@@ -689,7 +692,8 @@ def delivered_cost_usd_per_kg(
     `burn_dv=CHAIN_BURN_DV_BEFORE_V090["lunar_surface"]` reproduces a lunar
     price from before v0.9.0's descent re-pin.
     `tug_fuel_usd_per_kg=TUG_PROPELLANT_USD_PER_KG_BEFORE_V0160` reproduces the
-    v0.4.0-v0.15.0 fuel line.
+    v0.4.0-v0.15.0 fuel line, and `TUG_PROPELLANT_USD_PER_KG_BEFORE_V0210` the
+    v0.16.0-v0.20.0 one.
 
     Unknown destinations return 0.0 rather than raising, which is the
     behaviour its consumer has always had: a destination with no chain avoids

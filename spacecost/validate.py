@@ -211,7 +211,7 @@ def validate(
                _detail(bad_isp, "name", "isp_vac_s", "{} s"))
 
     # ── Propellant $/kg sanity band ──────────────────────────────────────────
-    # Also widened: iodine at $60/kg and antimatter at $1e15/kg are both real
+    # Also widened: iodine at $73/kg and antimatter at $1e15/kg are both real
     # entries.  The band now only catches a missing or negative price.
     priced = propellant_df[has_mass_ratio]
     bad_prop_cost = priced[

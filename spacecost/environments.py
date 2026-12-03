@@ -317,23 +317,30 @@ ENVIRONMENTS_REFERENCE: List[dict] = [
          "that local maximum (General_Research rc-890).",
          mass_kg=6.687e15, mean_radius_m=8_420.0),
     _env("65803 Didymos", "neo",
-         1.0128, 1.6443, 2.2758, 2.260, 0.50, 3.2925,
+         1.0133, 1.6427, 2.2721, 2.260, 0.50, 3.2888,
          "DART hit its moonlet Dimorphos in 2022 and moved it, and Hera "
          "is there in 2026 to measure what that did: ESA dates a Hera "
          "stereo pair of Didymos to 6 November 2026, from 29.7 km (ESA "
-         "Hera mission update, 19 Nov 2026; General_Research rc-884).  Mass 5.28e11 kg, mean "
-         "radius 390 m: neither figure is in Daly et al. 2023 (Nature), whose "
-         "Table 1 gives (5.6 ± 0.5)e11 kg for the binary system (Dimorphos "
-         "~4.3e9 of it) and a 761 ± 26 m volume-equivalent diameter (radius "
-         "380.5 m).  Both cells sit inside that 1-sigma and their own source "
-         "is not recorded, so both are ESTIMATES of the primary, with no stated "
-         "method, epoch or radius convention, beside Daly's system values "
-         "(General_Research rc-596).  ⚠️  The 2.26-hour rotation "
+         "Hera mission update, 19 Nov 2026; General_Research rc-884).  Primary "
+         "mass 5.257e11 kg: the DART-era binary mass, (5.3 ± 0.2)e11 kg "
+         "(Naidu et al. 2024, in Richardson et al. 2024, PSJ, Table 2, p. 3), "
+         "less Dimorphos's ~4.3e9 kg (Daly et al. 2023, Nature, Table 1); "
+         "the subtraction is this row's.  Mean radius 365 m, half the 730 ± "
+         "17 m volume-equivalent diameter (Barnouin et al. 2024, same "
+         "table).  Until data contract 1.30.0 the row carried 5.28e11 kg and "
+         "390 m, the pre-encounter NASA table's total system mass, (5.278 ± "
+         "0.54)e11 kg, and 780 m primary diameter (Patterson 2019, NTRS) "
+         "(General_Research rc-596, rc-883).  Perihelion, semimajor axis and "
+         "aphelion are ESA NEOCC's solution at MJD 61200, computed 2026-07-30 "
+         "(1.013349 / 1.64271 / 2.27207 AU), rounded; until 1.30.0 they were "
+         "1.0128 / 1.6443 / 2.2758 AU with no solution cited.  Solar flux is "
+         "taken at the semimajor axis and the Earth range is the two aphelia "
+         "summed, a geometric upper bound (General_Research rc-931).  ⚠️  The 2.26-hour rotation "
          "puts its equator within a few percent of the spin barrier, so "
          "effective gravity there is near zero and the derived escape velocity "
          "is an upper bound.  A factor of 5 in flux between perihelion and "
          "aphelion, the widest band in this table.",
-         mass_kg=5.28e11, mean_radius_m=390.0),
+         mass_kg=5.257e11, mean_radius_m=365.0),
 
     # ═════════════════════════════════════════════════════════════════════════
     # Mars system
@@ -363,20 +370,22 @@ ENVIRONMENTS_REFERENCE: List[dict] = [
          "sigma (Guo et al. 2026, MNRAS 548, stag578, Table 3), over G = "
          "6.67430e-11; 1.0659e16 kg, an estimate, until data contract 1.26.0 "
          "(General_Research rc-331).  JPL's satellite table gives GM 0.0007087 "
-         "km3/s2, 1.0618e16 kg, on an older ephemeris.  Mean radius 11.267 "
-         "km, an ESTIMATE: it is not printed in the two sources this note "
-         "cited for it until 0.12.6.  The NASA Mars Fact "
+         "km3/s2, 1.0618e16 kg, on an older ephemeris.  Mean radius 11.08 "
+         "km, the equivalent-volume sphere of Ernst et al.'s SPC shape model "
+         "(2023, Earth Planets Space 75:103, Table 5, ± 0.04 km), the "
+         "volume-equivalent convention the other small bodies here use; until "
+         "data contract 1.30.0 it was 11.267 km, Quillen et al. 2020's Table 1 "
+         "figure, of unstated derivation (General_Research rc-587).  The NASA Mars Fact "
          "Sheet gives 10.6e15 kg and axes 13.0 x 11.4 x 9.1 km (geometric mean "
          "11.05 km).  Willner, Shi & Oberst 2014 (Planet. Space Sci. 102) give "
          "a mean radius of 10.993 km from their degree-45 shape model and a "
          "volume of 5,742 km3 (11.11 km for a sphere of equal volume), and use "
          "the radio-science GM of 0.7127e-3 km3/s2 (Andert et al. 2011), which "
-         "is 1.0678e16 kg.  The row's radius sits 1.4-2.5% above them.  The "
-         "derived 11.2 m/s escape velocity (11.3-11.4 m/s on Willner's "
-         "figures) and a Mars-orbit position make it "
+         "is 1.0678e16 kg.  The row's radius sits between those two.  The "
+         "derived 11.3 m/s escape velocity and a Mars-orbit position make it "
          "the cheapest large mass in the Mars system to work from - the "
          "argument behind every Phobos-first mission architecture.",
-         mass_kg=1.063725e16, mean_radius_m=11_267.0),
+         mass_kg=1.063725e16, mean_radius_m=11_080.0),
 
     # ═════════════════════════════════════════════════════════════════════════
     # Main belt.  Where the mass is, and where solar power stops being easy.

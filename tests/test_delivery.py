@@ -190,6 +190,19 @@ DELIVERED_V0160 = {
     "mars_orbit":    9154.13977497562,
     "mars_surface":  186307.0502739471,
 }
+# v0.21.0: the default.  LOX moves to DLA's FY2026 $0.327/kg (rc-311), so the
+# tug's hydrolox fuel line moves; the downleg has no fuel line and is unchanged.
+# DELIVERED_V0160 reproduces with TUG_PROPELLANT_USD_PER_KG_BEFORE_V0210.
+DELIVERED_V0210 = {
+    "cislunar":      7236.490329905104,
+    "earth_surface": 0.0,
+    "geo":           8461.961346746166,
+    "gto":           5168.406530106761,
+    "leo":           2555.0,
+    "lunar_surface": 48226.75754966641,
+    "mars_orbit":    9154.067686134826,
+    "mars_surface":  186306.82945968155,
+}
 DOWNLEG_V0160 = {
     "cislunar":      27161.385343944003,
     "earth_surface": 0.0,
@@ -231,7 +244,16 @@ def test_the_v0110_chain_still_reproduces(dest, expected):
 
 
 @pytest.mark.parametrize("dest,expected", sorted(DELIVERED_V0160.items()))
-def test_delivered_cost_is_the_v0160_model(dest, expected):
+def test_the_v0160_chain_still_reproduces(dest, expected):
+    assert_reproduces(
+        delivery.delivered_cost_usd_per_kg(
+            dest,
+            tug_fuel_usd_per_kg=delivery.TUG_PROPELLANT_USD_PER_KG_BEFORE_V0210),
+        expected, "pre-v0.21.0 delivered_cost_usd_per_kg(%r)" % dest)
+
+
+@pytest.mark.parametrize("dest,expected", sorted(DELIVERED_V0210.items()))
+def test_delivered_cost_is_the_v0210_model(dest, expected):
     assert_reproduces(delivery.delivered_cost_usd_per_kg(dest), expected,
                       "delivered_cost_usd_per_kg(%r)" % dest)
 
@@ -239,7 +261,7 @@ def test_delivered_cost_is_the_v0160_model(dest, expected):
 def test_every_destination_with_a_chain_is_pinned():
     """A destination added to DELIVERY_CHAINS without a pinned price is a
     price nobody has looked at.  This is what made v0.11.0 add `gto` above."""
-    assert set(delivery.DELIVERY_CHAINS) == set(DELIVERED_V0160)
+    assert set(delivery.DELIVERY_CHAINS) == set(DELIVERED_V0210)
     assert (set(delivery.DOWNLEG_DEPARTURE_DV_M_S) | {"earth_surface"}
             == set(DOWNLEG_V0160))
 
@@ -546,6 +568,8 @@ TYPED = {
     # What the hydrolox row held before LOX moved, kept so a pre-v0.16.0 chain
     # reproduces: no table says it any more.
     1.5999999999999999: "TUG_PROPELLANT_USD_PER_KG_BEFORE_V0160",
+    # And before it moved again at v0.21.0 (rc-311).
+    1.7457142857142856: "TUG_PROPELLANT_USD_PER_KG_BEFORE_V0210",
 }
 
 ALGEBRA = {0, 1, 0.0, 1.0}

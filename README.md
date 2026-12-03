@@ -236,7 +236,7 @@ questions somebody costing a mission actually asks:
 ```python
 >>> import spacecost
 >>> spacecost.delivered_cost_usd_per_kg("lunar_surface")
-48226.89...
+48226.75...
 >>> spacecost.delivery_mass_ratio("lunar_surface")  # kg in LEO per kg landed
 5.279...
 >>> spacecost.downleg_cost_usd_per_kg("cislunar")
@@ -668,7 +668,7 @@ build` rebuilds the whole thing.
 These tables were built over fourteen releases as **Module 3 of
 [economicspace](https://github.com/loggger101/economicspace)**, an asteroid
 mining profitability pipeline, and extracted at `pipeline_version` 1.14.0
-(commit `b0b18b2`; the contract is 1.29.0 as of this release). Two thirds of
+(commit `b0b18b2`; the contract is 1.30.0 as of this release). Two thirds of
 that module was annotated reference data and nothing in its schema knows what
 an asteroid is, which is the argument for splitting it out: a launch price is
 useful to anyone costing a mission. economicspace consumes this package as its

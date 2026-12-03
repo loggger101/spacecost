@@ -443,14 +443,14 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "payload_leo_kg":                 1_030,
         "payload_gto_kg":                     0,
         "payload_escape_kg":                  0,
-        "list_price_usd_high":       17_600_000,
-        "list_price_usd_low":        15_000_000,
+        "list_price_usd_high":       19_000_000,
+        "list_price_usd_low":        19_000_000,
         "price_basis":                   "published",
         "reference_year":          _REF_YEAR_LAUNCH,
-        "notes": "Source: Firefly, $15-17.6M.  Small-lift kerolox.  Seven flights "
+        "notes": "Source: Firefly's Alpha Payload User's Guide v5.2 (Jul 2025), p. 3: $19M for a dedicated commercial launch service, the latest dated Firefly price; v5.3 (Sep 2026) gives none.  Until data contract 1.30.0 the row carried an undated Firefly $15-17.6M (General_Research rc-322).  Small-lift kerolox.  Seven flights "
                  "to Mar 2026: 3 successes, 2 partial failures, 2 failures (the "
                  "latest Apr 2025), then a clean return to flight Mar 2026. "
-                 "Listed for market completeness at the bottom end.  Under review: Firefly's Alpha Payload User's Guide v5.2 (Jul 2025) states $19M for a dedicated launch, above this range, with no effective date (General_Research rc-322).  Firefly's FY2025 10-K counts seven launches by 31 Dec 2025 and five completed successfully, where its own mission page dates Flight 7 to 11 Mar 2026; the count above keeps its date and its partial-failure split (rc-341).",
+                 "Listed for market completeness at the bottom end.  Firefly's FY2025 10-K counts seven launches by 31 Dec 2025 and five completed successfully, where its own mission page dates Flight 7 to 11 Mar 2026; the count above keeps its date and its partial-failure split (rc-341).",
     },
     {
         "name":                          "Minotaur IV",
@@ -1573,11 +1573,11 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "payload_gto_kg":                 1_500,
         "payload_escape_kg_low":          1_000,
         "payload_escape_kg_high":         1_500,    # Mars / Venus, Rocket Lab
-        "list_price_usd_high":       55_000_000,
-        "list_price_usd_low":        50_000_000,
-        "price_basis":                   "target",
+        "list_price_usd_high":       70_000_000,
+        "list_price_usd_low":        70_000_000,
+        "price_basis":                   "published",
         "reference_year":          _REF_YEAR_LAUNCH,
-        "notes": "Source: Rocket Lab — ~$50-55M, 13 t LEO reusable.  Methalox, "
+        "notes": "Source: Rocket Lab's 9 Nov 2026 investor release puts the base launch price at $70M, up from $55M, and reports Q3 2026 missions sold at $70M; it gives no lower bound, so the band has zero width.  Until data contract 1.30.0 the row carried the earlier ~$50-55M target, centre $52.4M (General_Research rc-618).  13 t LEO reusable.  Methalox, "
                  "captive fairing, first-stage return.  First flight has slipped "
                  "from 2024 to NET Q4 2026 (a stage-1 tank failed in test Jan "
                  "2026).  Beyond-LEO capability is thin: the upper stage is "
@@ -1958,19 +1958,27 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "first_flight_year":             None,
         "trl":                           2,
         "max_accel_g":                     4.0,
-        "payload_leo_kg":               550_000,
+        "payload_leo_kg":               508_477,    # 1,121,000 lb expendable
         "payload_gto_kg":               200_000,
         "payload_escape_kg":            150_000,
         "list_price_usd":           300_000_000,
         "price_basis":                   "target",
         "reference_year":          _REF_YEAR_LAUNCH,
         "notes": "Truax's 1962 sea-launched pressure-fed two-stage vehicle: "
-                 "550 t to LEO, 23 m in diameter, built to shipyard tolerances "
-                 "in 8 mm steel rather than to aerospace ones.  TRW reviewed the "
-                 "design and found it sound.  It is here because it is the "
+                 "1,121,000 lb (508.5 t) to a 299.8 nmi injection altitude "
+                 "expendable, 1,100,000 lb with the first stage recovered, "
+                 "Configuration No. 135 (Aerojet-General, NASA-CR-52817, NTRS "
+                 "19880069339, Table II-A-1, p. II-A-6; Sec. II-C, p. II-C-2).  "
+                 "Until data contract 1.30.0 the row carried 550 t, a rounded "
+                 "figure with no source.  The 200 t GTO and 150 t escape cells "
+                 "have no source and are SCENARIOS (General_Research rc-789).  "
+                 "23 m in diameter, built to shipyard tolerances "
+                 "in 8 mm steel rather than to aerospace ones; TRW reviewed the "
+                 "design and found it sound (neither checked against the "
+                 "report).  It is here because it is the "
                  "canonical demonstration that launch cost is an engineering "
                  "CHOICE about tolerance and scale, not a physical constant — "
-                 "the entire premise the $/kg column rests on.  Its $300M is a target with no named cost study, dollar year, flight rate or reuse case: a SCENARIO, about $545/kg on 550 t (General_Research rc-558).",
+                 "the entire premise the $/kg column rests on.  Its $300M is a target with no named cost study, dollar year, flight rate or reuse case: a SCENARIO, about $590/kg on 508.5 t (General_Research rc-558).",
     },
     {
         "name":                          "Lunar mass driver",

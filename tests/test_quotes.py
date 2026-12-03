@@ -64,14 +64,17 @@ def test_the_seed_prices_the_rows_economicspace_recorded():
     value of methane moved by that factor; the file said 0.1888190542495769.
     Data contract 1.25.0 moved LOX to $0.37/kg, which adds $0.17 times each
     row's oxidiser share; kerolox was 0.5713723376162302 and methalox
-    0.19239371808131428.
+    0.19239371808131428.  Data contract 1.30.0 moved LOX to $0.327/kg, so
+    kerolox was 0.6898571861010787 and methalox 0.3254371963421838; and it
+    priced HTP / RP-1's peroxide seven-eighths at the HTP component's $65/kg
+    rather than at the kerosene quote, where it was 1.4255287141335595.
     """
     got = snapshot_fuel_prices(SpacecostConfig(quote_snapshot=SEED))
     got = got.set_index("name")["live_cost_usd_per_kg"].to_dict()
     assert got == {
-        "kerolox  (RP-1 / LOX)":               0.6898571861010787,
-        "methalox  (LCH4 / LOX)":              0.3254371963421838,
-        "HTP / RP-1  (peroxide bipropellant)": 1.4255287141335595,
+        "kerolox  (RP-1 / LOX)":               0.6598874891313817,
+        "methalox  (LCH4 / LOX)":              0.2917850224291404,
+        "HTP / RP-1  (peroxide bipropellant)": 57.0531910892667,
     }
 
 

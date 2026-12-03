@@ -47,13 +47,19 @@ _YFINANCE_TICKERS = {
 # ⚠️  A row named here that no longer exists, or a blend key absent from
 # `_OF_RATIOS`, is a live price quietly applied as if the propellant were pure
 # fuel.  tests/test_schema.py holds both to the tables.
+#
+# HTP / RP-1 joined at 0.21.0.  It had a heating-oil proxy from the start but
+# no entry here, so a live build priced it at the kerosene quote alone, though
+# seven-eighths of it by mass is peroxide.
 _LIVE_BLENDS = {
-    "kerolox  (RP-1 / LOX)":   "kerolox",
-    "methalox  (LCH4 / LOX)":  "methalox",
+    "kerolox  (RP-1 / LOX)":               "kerolox",
+    "methalox  (LCH4 / LOX)":              "methalox",
+    "HTP / RP-1  (peroxide bipropellant)": "htp_rp1",
 }
 _LIVE_OXIDISER = {
     "kerolox":  "LOX",
     "methalox": "LOX",
+    "htp_rp1":  "HTP-98",
 }
 
 
