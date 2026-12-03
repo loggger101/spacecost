@@ -49,7 +49,12 @@ DELTA_V_REFERENCE: List[dict] = [
      "notes": "ENGINEERING ESTIMATE: proximity ops and sample retrieval.  No "
               "document gives this 200 m/s; OSIRIS-REx's navigation record "
               "(Antreasian et al. 2021) shows maintenance burns far below it "
-              "and publishes no budget."},
+              "and publishes no budget.  The 200 m/s and 0.5 yr are SCENARIOS "
+              "for a mining stay: at Bennu OSIRIS-REx flew 114 maneuvers in "
+              "2.5 years of close proximity, the smallest 0.09 mm/s, with "
+              "desaturations of 0.21 ± 0.20 mm/s (NTRS 20210025471, pp. "
+              "29-30), event statistics and not a budget, and no source gives "
+              "the stay (General_Research rc-539)."},
     {"segment": "NEA  →  Earth return (propulsive)","dv_m_per_s":  5_500, "duration_yr": 1.5,
      "notes": "SCENARIO: called symmetric to the outbound leg, powered with no "
               "aerobraking, but no trajectory gives 5,500 m/s or 1.5 years and "

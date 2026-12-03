@@ -13,6 +13,53 @@ may read a version as proof that a number moved.
 
 ## Package releases
 
+### 0.22.0 - 2026-12-02
+
+**Data contract 1.30.0 → 1.31.0: three propulsion rows move; about fifty
+General_Research candidates label, scope or cite notes.** Every other
+non-notes cell is unchanged.
+
+- **Electrospray** Isp 2,500 → 1,650 s, efficiency 0.65 → 0.18, 10,000 →
+  4,444 kg/N: TILE-3's rated 450 µN, 1,650 s at 20 W, and its 2 kg wet module
+  (rc-955, rc-956). **FEEP** Isp 6,000 → 5,000 s, efficiency 0.60 → 0.20, one
+  of Krejci et al.'s paired operating points (rc-953). Both efficiencies are
+  now computed from a cited thrust, Isp and input power. **Direct fusion
+  drive** fuel $1M → $9.0M/kg, Galea et al.'s 3He and deuterium assumptions at
+  a 1:1 fuel ratio (rc-575).
+- **Labelled as scenarios, with their comparators** (values kept): beneficiation
+  energy, autonomy NRE, power-system specific mass, FAA licensing, bound-water
+  energy, regolith handling band, mining-rig life, processing-plant throughput
+  (the unsourced 1,000x smelter claim is no longer offered as evidence), launch
+  insurance, station-keeping, dust allowance, MLI, New Glenn 9x4 and H3 (30)
+  price bands, light-gas gun payload and price, iodine and PPT thruster masses,
+  lithium MPD mass and tank state, RTG specific power, GEO's dark period,
+  the lunar rows' Earth range, the polar-ridge illumination and Mars surface
+  irradiance (rc-291, 294, 320, 335, 347, 383, 409, 520, 522, 535, 536, 538,
+  539, 573, 588, 868, 876, 898, 945, 951, 952, 968, 969, 991, 1006).
+- **Corrected statements**: HARP's projectile was 185 lb (84 kg), not 180 kg
+  (rc-793); Skylon's 2015 claims, 2019 precooler test and unachieved DEMO-A
+  test are separated (rc-794); the arcjet anchor is MR-509 1.4 kg / MR-510
+  1.6 kg with cable (rc-958); the antimatter note now gives the $62.5 trillion
+  per gram the cell holds (rc-540); dust hazards are restated to what Apollo
+  12, InSight and Hayabusa2 showed (rc-990); the bound-water arithmetic is
+  2,433 Wh/kg, not 2,440 (rc-588); the RTG crossover is a no-eclipse mass
+  equality, not a selection (rc-946); teleoperation is degraded by delay, not
+  stopped at a light-second (rc-899); Juno's figures and the r² factor are
+  scoped (rc-943); Opportunity's 99% was 2007 direct sunlight (rc-1007).
+- **Configuration and accounting scope**: Vulcan VC4/VC6 LEO figures are the
+  long-Centaur cases beside the standard fairing (rc-998); 6 g is a screening
+  default (rc-1025); the DSN rate is per aperture-hour, before contact
+  overhead (rc-913); the ISRU plant band's two ends have different mass
+  boundaries (rc-893); the berthing-adapter heritage is scoped (rc-1016); the
+  depot-flight comparators are counted correctly (rc-355); Falcon Heavy's
+  63.8 t prospectus figure is not tied to side-core recovery, so 30 t stays
+  (rc-408); RP-1 and methalox keep their values beside DLA and DLR
+  comparators (rc-312, rc-329).
+- **`build_manifest.json` names its fuel prices** (rc-874): `fuel_quotes`
+  is `reference`, `live`, or a snapshot with its name and checked sha256, so
+  two builds with one stamp and different fuel prices no longer write the
+  same manifest. `quotes.snapshot_sha256` is new.
+
 ### 0.21.0 - 2026-12-02
 
 **Data contract 1.29.0 → 1.30.0: thirteen General_Research candidates move

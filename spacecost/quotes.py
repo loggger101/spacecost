@@ -224,6 +224,16 @@ def _sha256(path: str) -> str:
     return h.hexdigest()
 
 
+def snapshot_sha256(name: str, directory: str = PACKAGE_DIR) -> str:
+    """The digest of a snapshot, after holding it to its SHA256SUMS line.
+
+    `load_snapshot` raises on a mismatch, so a digest returned here is one
+    the checksum file agrees with.
+    """
+    load_snapshot(name, directory)
+    return _sha256(snapshot_path(name, directory))
+
+
 def _read_sums(directory: str) -> Dict[str, str]:
     path = os.path.join(directory, SUMS_FILE)
     sums: Dict[str, str] = {}

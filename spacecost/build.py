@@ -16,7 +16,7 @@ from ._log import say
 from .config import CONFIG, SpacecostConfig
 from .prices import (fetch_yfinance_fuel_prices, merge_propellant_prices,
                      snapshot_fuel_prices)
-from .quotes import load_snapshot, recorded_date
+from .quotes import load_snapshot, recorded_date, snapshot_sha256
 from .tables import (build_transportation_summary, load_delta_v,
                      load_environments, load_launch_vehicles,
                      load_operational_costs, load_propellants, load_storage)
@@ -129,9 +129,23 @@ def build_catalog(
     # (General_Research rc-773).  Values are untouched; this file only names
     # the build.
     from . import __version__
+    # HOW THE FUELS WERE PRICED.  Two builds with one stamp, one on reference
+    # prices and one on a snapshot, wrote byte-identical manifests beside
+    # different propellants.csv files until 0.22.0 (General_Research rc-874).
+    # A snapshot build names the snapshot and its checked digest; a live
+    # build's per-row quote dates are in propellants.csv itself.
+    if config.use_yfinance:
+        fuel_quotes = {"mode": "live"}
+    elif config.quote_snapshot:
+        fuel_quotes = {"mode": "snapshot",
+                       "snapshot": config.quote_snapshot,
+                       "snapshot_sha256": snapshot_sha256(config.quote_snapshot)}
+    else:
+        fuel_quotes = {"mode": "reference"}
     manifest = {"package_version": __version__,
                 "pipeline_version": config.pipeline_version,
                 "catalog_date": stamp,
+                "fuel_quotes": fuel_quotes,
                 "files": sorted(files)}
     with open(os.path.join(out_dir, "build_manifest.json"), "w",
               encoding="utf-8", newline="\n") as fh:

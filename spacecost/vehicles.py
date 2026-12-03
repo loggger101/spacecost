@@ -64,6 +64,14 @@ from .fairings import FAIRINGS
 #                  models Earth departure only, so non-Earth origins are gated.
 #   trl            Technology readiness, 1-9, same scale as the propellants.
 #   max_accel_g    Peak axial acceleration the payload sees.  A rocket is 4-6 g.
+#                  The 6.0 every chemical rocket without its own figure takes
+#                  is a SCREENING DEFAULT, not a vehicle's load: SpaceX gives
+#                  +6.0 g for heavy-class Falcon payloads and +8.5 and +11.0 g
+#                  for medium and light Falcon 9 ones (user's guide Table
+#                  5-3); ULA up to 4.6 g steady state late in booster flight
+#                  beside a separate +6.5 g design limit; Electron's maximum
+#                  predicted environment, +7.5 g, includes dynamic loads.
+#                  Those are different measures (General_Research rc-1025).
 #                  It is in this table because it is DISQUALIFYING for the
 #                  kinetic launchers: SpinLaunch is ~10,000 g and a gun is
 #                  ~30,000 g, which passes propellant and steel and destroys
@@ -207,8 +215,14 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
                  "recovered, the dated published anchor.  NASA's X-Hab 2025 report (NTRS 20250005924, Table 19, p. 109) lists it from SpaceX's website, with $107.9M in a 2025-adjusted column whose method it does not give.  The $100M centre and $103M high end are this row's own derivation: an ESTIMATE for 2026, not a 2026 published price (General_Research rc-554).  The high end carries that forward by the Feb 2026 Falcon "
                  "9 rise ($70M -> $74M) to $103M, since SpaceX raised one and the "
                  "other quote is four years old.  SpaceX publishes no LEO figure "
-                 "for this config: 30 t is the figure in Wikipedia's launcher "
-                 "comparison.  The 57 t this row carried until v1.16.0 had no "
+                 "tied to this config: 30 t is the figure in Wikipedia's launcher "
+                 "comparison, a SCENARIO.  SpaceX's June 2026 EU prospectus gives "
+                 "Falcon Heavy about 64 t (63,800 kg) to LEO and describes "
+                 "side-booster recovery (sec. 4.3.10, pp. 59, 96), but ties the "
+                 "figure to no recovery profile; it is the 63.8 t this table "
+                 "gives the expendable row, so it is not taken for this "
+                 "recovery row (General_Research "
+                 "rc-408).  The 57 t this row carried until v1.16.0 had no "
                  "source and is gone rather than kept as an optimistic end: "
                  "the headline is now the centre of each band, so an unsourced "
                  "end would move it.  13 flights, 13 "
@@ -341,7 +355,7 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
                  "STARTING price and each pair of GEM 63XL boosters adds to it; "
                  "$130M is an estimate, not a quote.  Two of four Vulcan flights "
                  "to Feb 2026 had a GEM 63XL anomaly (a lost nozzle Oct 2024, a "
-                 "malfunction Feb 2026) that the core stage flew through.  Comparator: SSC's FY26 NSSL award, $428M for two ULA missions, $214M each by arithmetic, a mission-assurance bundle of unstated configuration, not a list price (General_Research rc-321).  Escape endpoints: Vulcan User's Guide (Oct 2023), Table 2.2.5-1, VC4S: 9,100 kg to TLI at C3 -2 km2/s2 and 6,000 kg at C3 +20 km2/s2.  The table has no C3=0 case, so the centre and the escape $/kg are a composite summary of two energies, not a C3=0 rating (General_Research rc-996).",
+                 "malfunction Feb 2026) that the core stage flew through.  Comparator: SSC's FY26 NSSL award, $428M for two ULA missions, $214M each by arithmetic, a mission-assurance bundle of unstated configuration, not a list price (General_Research rc-321).  Escape endpoints: Vulcan User's Guide (Oct 2023), Table 2.2.5-1, VC4S: 9,100 kg to TLI at C3 -2 km2/s2 and 6,000 kg at C3 +20 km2/s2.  The table has no C3=0 case, so the centre and the escape $/kg are a composite summary of two energies, not a C3=0 rating (General_Research rc-996).  The LEO figure is the VC4L's (long Centaur V) ISS case, 21,400 kg (Table 2.2.1-1); the 171 m3 fairing is the standard 15.5 m envelope, and the long fairing by the same frustum method on the guide's stations (pp. 4-8, 4-9) is 273 m3.  The two fields are different configurations (General_Research rc-998).",
     },
     {
         "name":                          "Vulcan Centaur VC6",
@@ -379,7 +393,13 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
                  "data contract 1.29.0 it was blank.  The flight does not "
                  "demonstrate the VC6S high-energy payloads above, and TRL 8 is "
                  "a judgement for a configuration of a flying vehicle "
-                 "(General_Research rc-501, rc-997).",
+                 "(General_Research rc-501, rc-997).  The LEO figure is the "
+                 "VC6L's (long Centaur V) ISS case, 25,600 kg (User's Guide Table "
+                 "2.2.1-1), and ULA lists the VC6L that flew Leo 1 with the longer "
+                 "fairing; the 171 m3 here is the standard 15.5 m envelope, and the "
+                 "long one by the same frustum method (pp. 4-8, 4-9) is 273 m3.  "
+                 "The two fields are different configurations (General_Research "
+                 "rc-998).",
     },
     {
         "name":                          "New Glenn",
@@ -742,7 +762,12 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
                  "footnote 3 puts F6 outside MHI's services, so 'operational' "
                  "records that the configuration has flown and 'open' "
                  "availability is this row's assumption (General_Research "
-                 "rc-999).",
+                 "rc-999).  JAXA's page gives the target as about ¥5B for "
+                 "the light no-booster configuration, with no date or dollar "
+                 "figure; the $33M low end is that at 2024 rates, and the $40M "
+                 "top is an allowance for exchange-rate and target-year drift, "
+                 "a SCENARIO sensitivity and not a sourced price or quote "
+                 "(General_Research rc-522).",
     },
     {
         "name":                          "LVM3 (GSLV Mk III)",
@@ -1557,7 +1582,11 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
                  "engines, four upper-stage engines, 8.7 m fairing.  No price "
                  "published; $150-250M is an estimate.  GTO is NaN because "
                  "only a direct-to-GSO figure (>14 t) has been given, which is "
-                 "a different and much harder orbit.",
+                 "a different and much harder orbit.  The $150-250M band and "
+                 "its $194M centre are a SCENARIO with no derivation, dollar "
+                 "year or price boundary, and are not built from the 7x2 row's "
+                 "reported range; Blue Origin's 9x4 page offers only a sales "
+                 "contact (General_Research rc-520).",
     },
     {
         "name":                          "Neutron",
@@ -1887,11 +1916,21 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "list_price_usd":               300_000,
         "price_basis":                   "target",
         "reference_year":          _REF_YEAR_LAUNCH,
-        "notes": "Gerald Bull's HARP put a 180 kg slug to 180 km in 1966 — the "
-                 "altitude record for a gun still stands.  Orbital insertion "
-                 "needs a kick stage, and ~30,000 g means the kick stage has to "
-                 "survive it too.  Hydrogen-driven light-gas guns reach ~7 km/s "
-                 "in the laboratory.  Payload-limited to consumables forever.  Under review: the 30 kg and $300,000 have no traced source.  Green Launch's roadmap says 1 lb to LEO scaling to 100-1,000 lb, and a 2026 blog targets ~$220/kg; neither is tied to this configuration (General_Research rc-409).",
+        "notes": "Gerald Bull's HARP 16-inch gun put a 185 lb (84 kg) "
+                 "projectile to 111 miles (180 km) at Yuma on 18 November 1966 "
+                 "(Murphy & Bull, BRL Report 1327, p. 12; NASA/TM-2004-211523, "
+                 "p. 181), the artillery altitude record that still stands (US "
+                 "Army Yuma Proving Ground, 23 Aug 2016); this note said 180 kg "
+                 "until data contract 1.31.0.  Orbital insertion needs a kick "
+                 "stage that survives the shot: BRL hardened its basic Langmuir "
+                 "payload to 30,000 g for the 7- and 16-inch guns (p. 31), the "
+                 "row's max_accel_g, and gives about 15,000 g for 16-inch light "
+                 "shots and 5,000 g for large 16-inch rocket systems (p. 12), so "
+                 "the load depends on the shot and a kick stage needs its own "
+                 "qualification.  Hydrogen light-gas guns reach 2.5 to nearly 7 "
+                 "km/s at laboratory scale, NASA Ames's .301-calibre (7.5 mm) "
+                 "AVGR (Test Planning Guide Rev. J, p. 60) (General_Research "
+                 "rc-793).  Payload-limited to consumables forever.  The 30 kg and $300,000 are SCENARIOS with no traced source.  Green Launch's roadmap says 1 lb to LEO scaling to 100-1,000 lb, and a 2026 blog targets ~$220/kg; neither is tied to this configuration (General_Research rc-409).",
     },
     {
         "name":                          "StarTram (maglev)",
@@ -1939,12 +1978,19 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "list_price_usd":            15_000_000,
         "price_basis":                   "target",
         "reference_year":          _REF_YEAR_LAUNCH,
-        "notes": "Air-breathing single-stage-to-orbit spaceplane: a precooler "
-                 "chills Mach-5 intake air in ~1/100 s so a rocket engine can "
-                 "breathe it to Mach 5.5, then closes the cycle. The precooler "
-                 "was demonstrated at Mach-5 conditions in 2019 and is the only "
-                 "part that was.  Reaction Engines Ltd entered administration in "
-                 "October 2024 — status 'concept' here is a statement about the "
+        "notes": "Air-breathing single-stage-to-orbit spaceplane.  Reaction "
+                 "Engines claimed in 2015 that its heat exchangers cool air from "
+                 "1,000 C to -150 C in 1/100 s, and gave SABRE breathing air to "
+                 "Mach 5.5 before switching to pure rocket mode as a design "
+                 "capability (release of 15 Jun 2015, Notes to Editors 2-3).  In "
+                 "2019 a ground test of the precooler (HTX) at airflow conditions "
+                 "representing Mach 5 quenched air above 1,000 C in under 1/20 s "
+                 "(UK Space Agency, 22 Oct 2019).  The full DEMO-A engine test was "
+                 "not achieved in the grant period, though other components and "
+                 "subsystems were tested (Aerospace Corporation, ATR-2022-00387, "
+                 "pp. 18-19, 23-24).  Reaction Engines Ltd is in administration, "
+                 "administrators appointed 31 October 2024 (Companies House) "
+                 "(General_Research rc-794); status 'concept' here is a statement about the "
                  "company as much as the technology.  The $15M is a target with no recorded source, currency conversion, dollar year or R&D boundary: a SCENARIO, $1,000/kg on 15 t (General_Research rc-557).",
     },
     {
