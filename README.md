@@ -297,8 +297,12 @@ quietly.
 
 **The stages a chain throws away are paid for.**
 `delivery_hardware_usd_per_kg()` charges each expended tug and lander's dry
-mass at its recurring cost, the propellant at its price, and the aeroshell an
-entry discards at the TPS rate:
+mass at its recurring cost, the propellant at its price, and what a Mars entry
+discards at a blend of three rows (v0.23.0): a tenth TPS at the TPS rate, 28%
+structure at the return-capsule rate, and the rest, propellant, engines and
+avionics, at the upper-stage rate, in the shares of NASA's EDLAS Phase 3 mass
+table. The Mars surface chain is TMI then entry: the 0.30 entry-to-rover
+fraction already includes powered descent, so no burn follows it.
 
 | destination | $/kg delivered | of which hardware |
 |---|---:|---:|
@@ -308,10 +312,11 @@ entry discards at the TPS rate:
 | `cislunar` | 7,237 | 742 |
 | `mars_orbit` | 9,154 | 1,047 |
 | `lunar_surface` | 48,227 | 34,738 |
-| `mars_surface` | 186,307 | 159,210 |
+| `mars_surface` | 140,732 | 119,085 |
 
-The two surfaces are mostly hardware, because a lander ($200k/kg) and an
-aeroshell ($50k/kg) are expensive things to throw away. `gto`, a refuelling
+The two surfaces are mostly hardware, because a lander ($200k/kg) and a Mars
+entry system (about $50k per kg discarded, 2.33 kg of it per kg landed) are
+expensive things to throw away. `gto`, a refuelling
 depot, is priced by the first leg of the `geo` chain alone. Three tests hold
 the result against the market: GTO must not cost more than buying GTO
 directly, GEO must not cost more than that plus flying only the last burn, and
@@ -321,7 +326,10 @@ overstate what a kilogram is worth.
 
 `delivered_cost_usd_per_kg(dest, 4253.0, stage_hardware=False)` reproduces
 every pre-v0.4.0 figure bit for bit (CHANGELOG has them), so an older result
-can be re-derived rather than guessed.
+can be re-derived rather than guessed. A Mars surface price from before
+v0.23.0 also needs `legs=DELIVERY_CHAINS_BEFORE_V0230["mars_surface"]` and
+`entry_usd_per_kg=ENTRY_SYSTEM_USD_PER_KG_BEFORE_V0230`, both in
+`spacecost.delivery`.
 
 ⚠️  **`None` and `[]` are different.** `earth_surface` has no chain and avoids
 no launch, so it costs 0 $/kg; `leo` has an EMPTY chain and avoids the whole
@@ -668,7 +676,7 @@ build` rebuilds the whole thing.
 These tables were built over fourteen releases as **Module 3 of
 [economicspace](https://github.com/loggger101/economicspace)**, an asteroid
 mining profitability pipeline, and extracted at `pipeline_version` 1.14.0
-(commit `b0b18b2`; the contract is 1.31.0 as of this release). Two thirds of
+(commit `b0b18b2`; the contract is 1.31.1 as of this release). Two thirds of
 that module was annotated reference data and nothing in its schema knows what
 an asteroid is, which is the argument for splitting it out: a launch price is
 useful to anyone costing a mission. economicspace consumes this package as its

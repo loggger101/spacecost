@@ -34,11 +34,12 @@ the difference so it cannot drift quietly.**
 | the LEO launch price | `LAUNCH_VEHICLES_REFERENCE`, chosen by a stated rule that is asserted at import |
 | building the stages each chain expends (v0.4.0) | `OPERATIONAL_COSTS_REFERENCE` values, and the hydrolox row's price |
 | capsule, TPS and recovery | `OPERATIONAL_COSTS_REFERENCE` rows |
+| what a Mars entry discards, per kg (v0.23.0) | three `OPERATIONAL_COSTS_REFERENCE` rows, blended by two typed shares |
 | 4 of the 7 downleg departure burns | `DELTA_V_REFERENCE`, one of them a sum |
 | a LEO deorbit burn, a GTO perigee-lowering burn, and TEI out of low lunar orbit | **typed: no row exists** |
 | the GEO deorbit burn | **typed: 1,490 against the row's 1,488** |
 | `TUG_ISP_S` | **typed: 465 s against the table's 452** |
-| four structural fractions | **typed: not quantities these tables carry** |
+| four structural fractions, and the two Mars EDL discard shares | **typed: not quantities these tables carry** |
 
 ⚠️  EVERY ONE OF THOSE EXCEPTIONS IS ASSERTED AT IMPORT, against the value the
 table held when it was written.  That is the difference between a discrepancy
@@ -232,7 +233,9 @@ if _ANCHOR_WINNER != LEO_LAUNCH_VEHICLE:
 # for the table's 452 moves the delivered price **+2.96% at cislunar, +3.29%
 # at geo, +3.63% at mars_orbit, +3.65% at mars_surface and +5.21% at
 # lunar_surface**.  Those are published numbers downstream, so the swap is a
-# release with a re-measurement behind it, not a tidy-up.
+# release with a re-measurement behind it, not a tidy-up.  Re-measured at
+# v0.23.0, after the Mars surface chain lost its terminal burn and most of its
+# cost became discarded entry hardware: +0.54% at mars_surface.
 #
 # What IS derived is the relationship: `_ISP_AT_MOVE` below asserts the table
 # still says what this paragraph claims it says, so the discrepancy is
@@ -285,9 +288,54 @@ STAGE_HARDWARE_USD_PER_KG: Dict[float, float] = {
     TUG_DRY_MASS_FRAC:    _ops("Expendable upper stage recurring cost"),
     LANDER_DRY_MASS_FRAC: _ops("Surface lander recurring cost"),
 }
-# The heat shield, backshell and parachute an `edl` leg discards.  The TPS row
-# is the nearest priced article; an aeroshell is mostly TPS and its carrier.
-ENTRY_SYSTEM_USD_PER_KG = _ops("Heat shield / TPS for Earth return")
+# ─── WHAT A MARS ENTRY THROWS AWAY  (v0.23.0) ────────────────────────────────
+# The `edl` leg discards everything between atmospheric entry and the landed
+# payload: heatshield and backshell with their TPS, parachute, ballast, and
+# the powered-descent stage with its propellant.  Until v0.23.0 all of it was
+# charged at the TPS row, whose unit is kg of TPS MASS, so the nine tenths of
+# it that is not TPS carried a rate for a material it is not made of
+# (General_Research rc-982).
+#
+# Now a kilogram discarded is a mix of three kinds of hardware, in the shares
+# NASA's Human Mars EDL Architecture Study gives its two 20 t mid-L/D point
+# designs (Dwyer Cianciolo et al. 2020, NTRS 20200002905, Table 5 p. 10),
+# counting the entry mass less the 20 t payload as discarded:
+#
+#                       FR=2.25            FR=1.78            taken
+#   entry mass          58,786 kg          54,910 kg
+#   total TPS            3,454 kg   8.91%   3,634 kg  10.41%   0.10
+#   vehicle structure   12,168 kg  31.37%   8,796 kg  25.20%   0.28
+#   everything else     23,164 kg  59.72%  22,480 kg  64.39%   the rest, 0.62
+#
+# each at the row for its own article:
+#
+#   TPS              the TPS row, per kg of TPS mass
+#   structure        the return-capsule row: structure, TPS frame, parachute
+#                    and beacon, the article the downleg already prices an
+#                    entry capsule's dry mass at
+#   everything else  the expendable-upper-stage row: a whole stage, tanks,
+#                    engine and avionics.  Table 5 does not split propellant,
+#                    engines and subsystems, and much of this share is
+#                    propellant, so the lander row here would bill fuel as
+#                    flight hardware.
+#
+# ⚠️  A HUMAN-SCALE DESIGN STUDY STANDS IN FOR THE FLOWN ROVERS.  No registered
+# source splits MSL's or Perseverance's discarded mass by component, so the
+# shares are two 20 t designs', rounded.  The blend comes to $49,976 per kg
+# discarded against the $50,000 it replaces: the number barely moves, and
+# what changed is that each kilogram is now priced as what it is made of.
+# Pricing the non-TPS share at the capsule row instead gives $140,000, and the
+# rest at the lander row $171,000; the owner chose this split on 2026-12-02.
+MARS_EDL_TPS_SHARE = 0.10
+MARS_EDL_STRUCTURE_SHARE = 0.28
+MARS_EDL_OTHER_SHARE = 1.0 - MARS_EDL_TPS_SHARE - MARS_EDL_STRUCTURE_SHARE
+ENTRY_SYSTEM_USD_PER_KG = (
+    MARS_EDL_TPS_SHARE * _ops("Heat shield / TPS for Earth return")
+    + MARS_EDL_STRUCTURE_SHARE * _ops("Return capsule recurring cost")
+    + MARS_EDL_OTHER_SHARE * _ops("Expendable upper stage recurring cost"))
+# The TPS row's value, which priced every kg an entry discarded until v0.23.0.
+# Passed as `entry_usd_per_kg`, it reproduces every chain priced before then.
+ENTRY_SYSTEM_USD_PER_KG_BEFORE_V0230 = 50_000.0
 # The tug's propellant, at the hydrolox row's reference price.  A couple of
 # dollars per kg delivered, and charged anyway: it is consumed.
 TUG_PROPELLANT_USD_PER_KG = _propellant_usd_per_kg(_HYDROLOX)
@@ -307,6 +355,11 @@ TUG_PROPELLANT_USD_PER_KG_BEFORE_V0210 = 1.7457142857142856
 # 0.30 sits at the better of the two and is generous to Mars; larger entry
 # vehicles should scale better than MSL's sky-crane, but nothing that size
 # has flown.
+# ⚠️  IT IS THE WHOLE EDL BOUNDARY, POWERED DESCENT INCLUDED.  Both rovers'
+# descent stages flew from backshell separation to touchdown inside it, so
+# since v0.23.0 no terminal burn follows it.  Recalibrating it to the mass at
+# powered-descent start instead would need a powered-descent-vehicle mass,
+# which no registered source gives (General_Research rc-981).
 MARS_LANDED_MASS_FRACTION = 0.30
 
 
@@ -381,9 +434,11 @@ DELIVERY_CHAINS: Dict[str, Optional[List[tuple]]] = {
     "mars_surface": [
         ("burn", _dv("LEO  →  trans-Mars injection"),
          TUG_ISP_S, TUG_DRY_MASS_FRAC),                          # TMI
-        ("edl",  MARS_LANDED_MASS_FRACTION),                     # aeroentry + landing
-        ("burn", _dv("Mars entry  →  surface (retroprop)"),
-         TUG_ISP_S, LANDER_DRY_MASS_FRAC),                       # retropropulsion
+        # Entry, parachute, powered descent and touchdown, as ONE boundary:
+        # the 0.30 is entry-to-rover, so the descent stage is already in what
+        # it discards.  Until v0.23.0 an 800 m/s lander burn followed it and
+        # counted the powered descent twice (General_Research rc-981).
+        ("edl",  MARS_LANDED_MASS_FRACTION),
     ],
 }
 
@@ -400,7 +455,7 @@ _CHAIN_DV_AT_MOVE: Dict[str, Tuple[float, ...]] = {
     "cislunar":      (3_600.0,),
     "lunar_surface": (4_050.0, 2_050.0),    # descent 1,870 until v0.9.0
     "mars_orbit":    (3_600.0, 900.0),
-    "mars_surface":  (3_600.0, 800.0),
+    "mars_surface":  (3_600.0,),            # (3,600, 800) until v0.23.0
 }
 for _dest, _expected in _CHAIN_DV_AT_MOVE.items():
     _legs = DELIVERY_CHAINS[_dest]
@@ -556,11 +611,26 @@ CHAIN_BURN_DV_BEFORE_V090: Dict[str, Tuple[float, ...]] = {
 }
 DOWNLEG_DV_BEFORE_V090: Dict[str, float] = {"lunar_surface": 2_720.0}
 
+# What the Mars surface chain flew before v0.23.0: TMI, the 0.30 entry-to-rover
+# fraction, then a separate 800 m/s burn on a lander stage (rc-981).  Pass it
+# as `legs`, with `entry_usd_per_kg=ENTRY_SYSTEM_USD_PER_KG_BEFORE_V0230`, to
+# reproduce a pre-v0.23.0 Mars surface price bit for bit.  Typed, like the
+# v0.9.0 figures: no chain reads the 800 m/s row any more.
+DELIVERY_CHAINS_BEFORE_V0230: Dict[str, List[tuple]] = {
+    "mars_surface": [
+        ("burn", 3_600.0, TUG_ISP_S, TUG_DRY_MASS_FRAC),
+        ("edl",  MARS_LANDED_MASS_FRACTION),
+        ("burn", 800.0, TUG_ISP_S, LANDER_DRY_MASS_FRAC),
+    ],
+}
 
-def _chain(destination: str, burn_dv=None):
+
+def _chain(destination: str, burn_dv=None, legs=None):
     """The chain for `destination`, with each burn's Δv replaced from
-    `burn_dv` (in chain order) when one is given.  None leaves it as is."""
-    legs = DELIVERY_CHAINS.get(str(destination or "").strip().lower())
+    `burn_dv` (in chain order) when one is given.  None leaves it as is.
+    `legs` replaces the whole chain (see `DELIVERY_CHAINS_BEFORE_V0230`)."""
+    if legs is None:
+        legs = DELIVERY_CHAINS.get(str(destination or "").strip().lower())
     if legs is None or burn_dv is None:
         return legs
     burns = [i for i, l in enumerate(legs) if l[0] == "burn"]
@@ -596,7 +666,7 @@ def stage_mass_ratio(dv_m_s: float, isp_s: float, dry_mass_frac: float) -> float
     return r * (1.0 + d)
 
 
-def delivery_mass_ratio(destination: str, burn_dv=None) -> float:
+def delivery_mass_ratio(destination: str, burn_dv=None, legs=None) -> float:
     """Kilograms that must reach LEO per kilogram delivered to `destination`.
 
     Walk the chain BACKWARDS from the payload, multiplying up the mass each leg
@@ -606,9 +676,10 @@ def delivery_mass_ratio(destination: str, burn_dv=None) -> float:
 
     1.0 at `leo`, which has an empty chain; 0.0 at `earth_surface`, which has
     no chain at all.  `inf` where a tank cannot close.  `burn_dv` replaces each
-    burn's Δv, in chain order (see `CHAIN_BURN_DV_BEFORE_V090`).
+    burn's Δv, in chain order (see `CHAIN_BURN_DV_BEFORE_V090`); `legs`
+    replaces the chain (see `DELIVERY_CHAINS_BEFORE_V0230`).
     """
-    legs = _chain(destination, burn_dv)
+    legs = _chain(destination, burn_dv, legs)
     if legs is None:
         return 0.0                       # earth_surface avoids no launch at all
 
@@ -626,7 +697,9 @@ def delivery_mass_ratio(destination: str, burn_dv=None) -> float:
 
 
 def delivery_hardware_usd_per_kg(destination: str, burn_dv=None,
-                                 tug_fuel_usd_per_kg: Optional[float] = None) -> float:
+                                 tug_fuel_usd_per_kg: Optional[float] = None,
+                                 legs=None,
+                                 entry_usd_per_kg: Optional[float] = None) -> float:
     """What building the expended stages costs, per kg delivered.  (v0.4.0.)
 
     Walks the chain backwards exactly as `delivery_mass_ratio` does, and at
@@ -638,15 +711,18 @@ def delivery_hardware_usd_per_kg(destination: str, burn_dv=None,
 
     each scaled by the mass that leg carries.  0.0 at `leo` and
     `earth_surface`, where nothing is expended above LEO; `inf` where a tank
-    cannot close.  `burn_dv` as for `delivery_mass_ratio`;
-    `tug_fuel_usd_per_kg` replaces the fuel price.
+    cannot close.  `burn_dv` and `legs` as for `delivery_mass_ratio`;
+    `tug_fuel_usd_per_kg` replaces the fuel price and `entry_usd_per_kg` the
+    rate per kg an entry discards.
     """
-    legs = _chain(destination, burn_dv)
+    legs = _chain(destination, burn_dv, legs)
     if not legs:
         return 0.0
 
     fuel = (TUG_PROPELLANT_USD_PER_KG if tug_fuel_usd_per_kg is None
             else float(tug_fuel_usd_per_kg))
+    entry_rate = (ENTRY_SYSTEM_USD_PER_KG if entry_usd_per_kg is None
+                  else float(entry_usd_per_kg))
     mass, cost = 1.0, 0.0
     for leg in reversed(legs):
         if leg[0] == "edl":
@@ -654,7 +730,7 @@ def delivery_hardware_usd_per_kg(destination: str, burn_dv=None,
             if frac <= 0:
                 return float("inf")
             entry = mass / frac
-            cost += (entry - mass) * ENTRY_SYSTEM_USD_PER_KG
+            cost += (entry - mass) * entry_rate
             mass = entry
         else:
             _, dv, isp, dry = leg
@@ -677,6 +753,8 @@ def delivered_cost_usd_per_kg(
     stage_hardware: bool = True,
     burn_dv=None,
     tug_fuel_usd_per_kg: Optional[float] = None,
+    legs=None,
+    entry_usd_per_kg: Optional[float] = None,
 ) -> float:
     """Cost of putting 1 kg of payload at `destination`, launched from Earth.
 
@@ -693,19 +771,22 @@ def delivered_cost_usd_per_kg(
     price from before v0.9.0's descent re-pin.
     `tug_fuel_usd_per_kg=TUG_PROPELLANT_USD_PER_KG_BEFORE_V0160` reproduces the
     v0.4.0-v0.15.0 fuel line, and `TUG_PROPELLANT_USD_PER_KG_BEFORE_V0210` the
-    v0.16.0-v0.20.0 one.
+    v0.16.0-v0.20.0 one.  A Mars surface price from before v0.23.0 also
+    needs `legs=DELIVERY_CHAINS_BEFORE_V0230["mars_surface"]` and
+    `entry_usd_per_kg=ENTRY_SYSTEM_USD_PER_KG_BEFORE_V0230`.
 
     Unknown destinations return 0.0 rather than raising, which is the
     behaviour its consumer has always had: a destination with no chain avoids
     no launch.
     """
-    mass = delivery_mass_ratio(destination, burn_dv)
+    mass = delivery_mass_ratio(destination, burn_dv, legs)
     if not math.isfinite(mass):
         return float("inf")
     cost = float(leo_usd_per_kg) * mass
     if stage_hardware:
         cost += delivery_hardware_usd_per_kg(destination, burn_dv,
-                                             tug_fuel_usd_per_kg)
+                                             tug_fuel_usd_per_kg, legs,
+                                             entry_usd_per_kg)
     return cost
 
 

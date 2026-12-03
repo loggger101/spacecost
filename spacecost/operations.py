@@ -72,7 +72,7 @@ OPERATIONAL_COSTS_REFERENCE: List[dict] = [
                  "propulsion system, and no science payload.  Stardust and the "
                  "OSIRIS-REx SRC are the heritage.  Half the mining-rig rate; "
                  "range spans a bare capsule to one with active thermal and "
-                 "guided entry.  ENGINEERING JUDGEMENT: no capsule unit cost is published.  Stardust's 46 kg capsule appears in its press kit (JPL, Quick Facts p. 6) only beside whole-spacecraft and programme costs, so $150k/kg [$50k, $400k] is a scenario, not a derived rate (General_Research rc-497).",
+                 "guided entry.  ENGINEERING JUDGEMENT: no capsule unit cost is published.  Stardust's 46 kg capsule appears in its press kit (JPL, Quick Facts p. 6) only beside whole-spacecraft and programme costs, so $150k/kg [$50k, $400k] is a scenario, not a derived rate (General_Research rc-497).  Since data contract 1.31.1 spacecost.delivery also prices the structure share (0.28) of what a Mars entry discards at this row (General_Research rc-982).",
         "reference_year":   _REF_YEAR_OPS,
     },
     {
@@ -116,8 +116,7 @@ OPERATIONAL_COSTS_REFERENCE: List[dict] = [
                  "and less than the $300k/kg regolith-contact mining rig.  "
                  "Heritage: Apollo LM descent stage, and the CLPS landers "
                  "(Intuitive Machines Nova-C, Astrobotic Peregrine, Blue "
-                 "Moon MK1).  A Mars lander carries the TPS row on top, "
-                 "because it has to survive entry as well as land.  Comparator: CLPS end-to-end task-order price over Nova-C's 677 kg dry mass is ~$120.7k/kg initially and ~$180.2k/kg after growth (NASA OIG IG-24-013), whole-service prices rather than hardware (General_Research rc-300).  The $200,000/kg [100,000, 500,000] is a hardware-only SCENARIO; the CLPS ratios also carry integration, launch and operations, so they neither set nor bound it, and it is not adjusted on them (General_Research rc-300).",
+                 "Moon MK1).  A Mars lander also has to survive entry; spacecost.delivery prices a Mars entry's whole discarded mass, descent stage included, by its blend of the TPS, return-capsule and upper-stage rows, not at this row (General_Research rc-981, rc-982).  Comparator: CLPS end-to-end task-order price over Nova-C's 677 kg dry mass is ~$120.7k/kg initially and ~$180.2k/kg after growth (NASA OIG IG-24-013), whole-service prices rather than hardware (General_Research rc-300).  The $200,000/kg [100,000, 500,000] is a hardware-only SCENARIO; the CLPS ratios also carry integration, launch and operations, so they neither set nor bound it, and it is not adjusted on them (General_Research rc-300).",
         "reference_year":   _REF_YEAR_OPS,
     },
     {
@@ -151,7 +150,7 @@ OPERATIONAL_COSTS_REFERENCE: List[dict] = [
                  "Required for the aerocapture-return Δv segment.  NOTE: NASA / "
                  "SpaceX have not published a per-kg PICA-X cost; figure is an "
                  "engineering estimate.  Stardust / OSIRIS-REx capsule heritage "
-                 "(see NTRS 20140005558 for material data).  Whether a $/kg form suits TPS is itself a modelling choice: NASA's Discovery 2014 AO Q&A (T-21, updated 6 Feb 2015) calls a generic cost per kg not ideal and gives HEEET shield estimates by size, $3M, $6M and $11M at 1, 2 and 3 m diameter.  HEEET is not PICA-X or AVCOAT and no shield mass is given, so it is scale context, not a replacement (General_Research rc-422).",
+                 "(see NTRS 20140005558 for material data).  Whether a $/kg form suits TPS is itself a modelling choice: NASA's Discovery 2014 AO Q&A (T-21, updated 6 Feb 2015) calls a generic cost per kg not ideal and gives HEEET shield estimates by size, $3M, $6M and $11M at 1, 2 and 3 m diameter.  HEEET is not PICA-X or AVCOAT and no shield mass is given, so it is scale context, not a replacement (General_Research rc-422).  spacecost.delivery prices the TPS share (0.10) of what a Mars entry discards at this row; until data contract 1.31.1 it priced the whole discarded mass here, though nine tenths of it is not TPS (General_Research rc-982).",
         "reference_year":   _REF_YEAR_OPS,
     },
     {
@@ -164,7 +163,11 @@ OPERATIONAL_COSTS_REFERENCE: List[dict] = [
                  "tank alone, which is the row below.  Read by "
                  "spacecost.delivery, whose chains expend a stage on every burn "
                  "and until v1.16.0 charged it only for being LAUNCHED, never "
-                 "for being built.\n"
+                 "for being built.  Since data contract 1.31.1 it also prices "
+                 "the share (0.62) of a Mars entry's discarded mass that is "
+                 "neither TPS nor structure: propellant, engines, tanks and "
+                 "avionics, which the EDLAS Phase 3 mass table does not split "
+                 "(General_Research rc-982).\n"
                  "Low: Falcon 9's upper stage, ~$10M to build (Musk 2018) or "
                  "~$7M (2026 third-party estimate) on ~4,000 kg dry, "
                  "$1,750-2,500/kg: the cheapest flying upper stage, because it "

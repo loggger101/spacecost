@@ -56,8 +56,9 @@ from spacecost import delivery
 # one: **exact on the platform the reference was recorded on, and a tolerance
 # tight enough to catch any real change everywhere else.**  The smallest change
 # this module could plausibly suffer is a delta-v row moving or `TUG_ISP_S`
-# being derived, and the latter is the SMALLEST at 2.96%; 1e-12 is nine orders
-# of magnitude below that and eleven above the ULP noise.
+# being derived, and the latter is the SMALLEST at 0.54% (mars_surface since
+# v0.23.0; 2.96% before it); 1e-12 is nine orders of magnitude below that and
+# eleven above the ULP noise.
 _TOLERANCE = 1e-12
 
 
@@ -143,12 +144,21 @@ DELIVERED_V040 = {
 }
 
 
+def _before_v0230(dest):
+    """The arguments that put back the chain and entry rate every release
+    before v0.23.0 priced with: Mars surface's terminal burn (rc-981) and the
+    TPS rate on all discarded entry mass (rc-982).  No-ops elsewhere."""
+    return dict(legs=delivery.DELIVERY_CHAINS_BEFORE_V0230.get(dest),
+                entry_usd_per_kg=delivery.ENTRY_SYSTEM_USD_PER_KG_BEFORE_V0230)
+
+
 @pytest.mark.parametrize("dest,expected", sorted(DELIVERED_AT_MOVE.items()))
 def test_the_legacy_model_still_reproduces_the_source(dest, expected):
     assert_reproduces(
         delivery.delivered_cost_usd_per_kg(
             dest, LEGACY_LEO, stage_hardware=False,
-            burn_dv=delivery.CHAIN_BURN_DV_BEFORE_V090.get(dest)),
+            burn_dv=delivery.CHAIN_BURN_DV_BEFORE_V090.get(dest),
+            **_before_v0230(dest)),
         expected, "legacy delivered_cost_usd_per_kg(%r)" % dest)
 
 
@@ -203,6 +213,13 @@ DELIVERED_V0210 = {
     "mars_orbit":    9154.067686134826,
     "mars_surface":  186306.82945968155,
 }
+# v0.23.0: the default.  Mars surface loses its separate 800 m/s terminal
+# burn, because the 0.30 entry-to-rover fraction already discards the descent
+# stage (rc-981), and what an entry discards is priced as TPS, structure and
+# the rest at their own rows rather than all at the TPS rate (rc-982).  No
+# other chain has an entry leg, so nothing else moves.  DELIVERED_V0210
+# reproduces with `_before_v0230`.
+DELIVERED_V0230 = dict(DELIVERED_V0210, mars_surface=140732.30109968368)
 DOWNLEG_V0160 = {
     "cislunar":      27161.385343944003,
     "earth_surface": 0.0,
@@ -221,7 +238,8 @@ def test_the_v040_anchor_still_reproduces(dest, expected):
         delivery.delivered_cost_usd_per_kg(
             dest, V040_LEO,
             burn_dv=delivery.CHAIN_BURN_DV_BEFORE_V090.get(dest),
-            tug_fuel_usd_per_kg=delivery.TUG_PROPELLANT_USD_PER_KG_BEFORE_V0160),
+            tug_fuel_usd_per_kg=delivery.TUG_PROPELLANT_USD_PER_KG_BEFORE_V0160,
+            **_before_v0230(dest)),
         expected, "delivered_cost_usd_per_kg(%r, 2414.0)" % dest)
 
 
@@ -230,7 +248,8 @@ def test_the_v080_chain_still_reproduces(dest, expected):
     assert_reproduces(
         delivery.delivered_cost_usd_per_kg(
             dest, burn_dv=delivery.CHAIN_BURN_DV_BEFORE_V090.get(dest),
-            tug_fuel_usd_per_kg=delivery.TUG_PROPELLANT_USD_PER_KG_BEFORE_V0160),
+            tug_fuel_usd_per_kg=delivery.TUG_PROPELLANT_USD_PER_KG_BEFORE_V0160,
+            **_before_v0230(dest)),
         expected, "pre-v0.9.0 delivered_cost_usd_per_kg(%r)" % dest)
 
 
@@ -239,7 +258,8 @@ def test_the_v0110_chain_still_reproduces(dest, expected):
     assert_reproduces(
         delivery.delivered_cost_usd_per_kg(
             dest,
-            tug_fuel_usd_per_kg=delivery.TUG_PROPELLANT_USD_PER_KG_BEFORE_V0160),
+            tug_fuel_usd_per_kg=delivery.TUG_PROPELLANT_USD_PER_KG_BEFORE_V0160,
+            **_before_v0230(dest)),
         expected, "pre-v0.16.0 delivered_cost_usd_per_kg(%r)" % dest)
 
 
@@ -248,20 +268,59 @@ def test_the_v0160_chain_still_reproduces(dest, expected):
     assert_reproduces(
         delivery.delivered_cost_usd_per_kg(
             dest,
-            tug_fuel_usd_per_kg=delivery.TUG_PROPELLANT_USD_PER_KG_BEFORE_V0210),
+            tug_fuel_usd_per_kg=delivery.TUG_PROPELLANT_USD_PER_KG_BEFORE_V0210,
+            **_before_v0230(dest)),
         expected, "pre-v0.21.0 delivered_cost_usd_per_kg(%r)" % dest)
 
 
 @pytest.mark.parametrize("dest,expected", sorted(DELIVERED_V0210.items()))
-def test_delivered_cost_is_the_v0210_model(dest, expected):
+def test_the_v0210_chain_still_reproduces(dest, expected):
+    assert_reproduces(
+        delivery.delivered_cost_usd_per_kg(dest, **_before_v0230(dest)),
+        expected, "pre-v0.23.0 delivered_cost_usd_per_kg(%r)" % dest)
+
+
+@pytest.mark.parametrize("dest,expected", sorted(DELIVERED_V0230.items()))
+def test_delivered_cost_is_the_v0230_model(dest, expected):
     assert_reproduces(delivery.delivered_cost_usd_per_kg(dest), expected,
                       "delivered_cost_usd_per_kg(%r)" % dest)
+
+
+def test_mars_surface_has_one_edl_boundary():
+    """rc-981.  The 0.30 is entry-to-rover, so nothing propulsive may follow
+    the entry leg: a burn after it would charge the descent stage twice.
+    8.4724 kg in LEO per kg landed, 10.6055 with the pre-v0.23.0 burn."""
+    legs = delivery.DELIVERY_CHAINS["mars_surface"]
+    assert legs[-1] == ("edl", delivery.MARS_LANDED_MASS_FRACTION)
+    assert [l[0] for l in legs].count("edl") == 1
+    assert_reproduces(delivery.delivery_mass_ratio("mars_surface"),
+                      8.472398911692897, "mars_surface mass ratio")
+    assert_reproduces(
+        delivery.delivery_mass_ratio(
+            "mars_surface",
+            legs=delivery.DELIVERY_CHAINS_BEFORE_V0230["mars_surface"]),
+        10.605546972696178, "pre-v0.23.0 mars_surface mass ratio")
+
+
+def test_the_edl_shares_are_edlas_table_5_rounded():
+    """rc-982.  The TPS and structure shares of discarded entry mass are the
+    mean of the two 20 t designs in Dwyer Cianciolo et al. 2020, Table 5
+    (NTRS 20200002905 p. 10), to two places; the rest takes what is left."""
+    table5 = {"FR=2.25": (58_786, 12_168, 3_454),
+              "FR=1.78": (54_910, 8_796, 3_634)}
+    payload = 20_000
+    tps = sum(t / (e - payload) for e, s, t in table5.values()) / 2
+    structure = sum(s / (e - payload) for e, s, t in table5.values()) / 2
+    assert round(tps, 2) == delivery.MARS_EDL_TPS_SHARE
+    assert round(structure, 2) == delivery.MARS_EDL_STRUCTURE_SHARE
+    assert (delivery.MARS_EDL_TPS_SHARE + delivery.MARS_EDL_STRUCTURE_SHARE
+            + delivery.MARS_EDL_OTHER_SHARE) == pytest.approx(1.0, abs=1e-15)
 
 
 def test_every_destination_with_a_chain_is_pinned():
     """A destination added to DELIVERY_CHAINS without a pinned price is a
     price nobody has looked at.  This is what made v0.11.0 add `gto` above."""
-    assert set(delivery.DELIVERY_CHAINS) == set(DELIVERED_V0210)
+    assert set(delivery.DELIVERY_CHAINS) == set(DELIVERED_V0230)
     assert (set(delivery.DOWNLEG_DEPARTURE_DV_M_S) | {"earth_surface"}
             == set(DOWNLEG_V0160))
 
@@ -341,8 +400,14 @@ def test_the_hardware_rates_are_the_values_of_their_rows():
         low["Expendable upper stage recurring cost"]
     assert delivery.STAGE_HARDWARE_USD_PER_KG[delivery.LANDER_DRY_MASS_FRAC] == \
         low["Surface lander recurring cost"]
-    assert delivery.ENTRY_SYSTEM_USD_PER_KG == \
-        low["Heat shield / TPS for Earth return"]
+    # Since v0.23.0 a blend of three rows, each for its own share of what a
+    # Mars entry discards (rc-982); until then the TPS row alone.
+    assert delivery.ENTRY_SYSTEM_USD_PER_KG == (
+        delivery.MARS_EDL_TPS_SHARE * low["Heat shield / TPS for Earth return"]
+        + delivery.MARS_EDL_STRUCTURE_SHARE * low["Return capsule recurring cost"]
+        + delivery.MARS_EDL_OTHER_SHARE
+        * low["Expendable upper stage recurring cost"])
+    assert round(delivery.ENTRY_SYSTEM_USD_PER_KG, 6) == 49_976.0
 
 
 def _cheapest_open(column):
@@ -543,9 +608,12 @@ def test_this_module_is_not_a_table_the_build_writes():
 TYPED = {
     465.0:    "TUG_ISP_S, an upper-stage figure; the table's row is 452 s",
     452.0:    "_ISP_AT_MOVE, the table value that discrepancy is asserted against",
-    0.1:      "TUG_DRY_MASS_FRAC and DOWNLEG_CAPSULE_DRY_FRAC; no structural-fraction table",
+    0.1:      "TUG_DRY_MASS_FRAC, DOWNLEG_CAPSULE_DRY_FRAC and MARS_EDL_TPS_SHARE; "
+              "no structural-fraction table",
     0.2:      "LANDER_DRY_MASS_FRAC, Apollo LM descent stage",
     0.3:      "MARS_LANDED_MASS_FRACTION, MSL 28.5% / Perseverance 30.5%",
+    0.28:     "MARS_EDL_STRUCTURE_SHARE, EDLAS Phase 3 Table 5 rounded",
+    50000.0:  "ENTRY_SYSTEM_USD_PER_KG_BEFORE_V0230, the TPS row's value at v0.22.0",
     0.15:     "DOWNLEG_TPS_FRAC, mirrors economicspace's heat_shield_frac_of_payload",
     10000.0:  "DOWNLEG_BATCH_KG, the batch the recovery campaign is spread over",
     120.0:    "_LEO_DEORBIT_DV_M_S; a LEO deorbit burn has no row",
@@ -558,7 +626,11 @@ TYPED = {
     # import error.  They are typed BECAUSE deriving them would defeat them.
     2455.0: "_CHAIN_DV_AT_MOVE", 1836.0: "_CHAIN_DV_AT_MOVE",
     3600.0: "_CHAIN_DV_AT_MOVE", 4050.0: "_CHAIN_DV_AT_MOVE",
-    2050.0: "_CHAIN_DV_AT_MOVE", 800.0: "_CHAIN_DV_AT_MOVE",
+    2050.0: "_CHAIN_DV_AT_MOVE",
+    # The Mars terminal burn v0.23.0 dropped (rc-981), kept typed in
+    # DELIVERY_CHAINS_BEFORE_V0230 so a pre-v0.23.0 Mars price reproduces;
+    # 3,600 is that chain's TMI as well.
+    800.0: "DELIVERY_CHAINS_BEFORE_V0230",
     900.0:  "_CHAIN_DV_AT_MOVE / _DOWNLEG_DV_AT_MOVE",
     450.0:  "_DOWNLEG_DV_AT_MOVE", 2700.0: "_DOWNLEG_DV_AT_MOVE",
     # What v0.9.0 replaced, kept so a pre-v0.9.0 lunar price reproduces: the

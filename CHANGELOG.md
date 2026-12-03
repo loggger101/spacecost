@@ -13,6 +13,43 @@ may read a version as proof that a number moved.
 
 ## Package releases
 
+### 0.23.0 - 2026-12-02
+
+**The Mars surface delivered price moves, $186,307 → $140,732/kg (-24.46%).
+Data contract 1.31.0 → 1.31.1: notes only, no table value moved.** Every
+other destination's delivered price, and every downleg, is unchanged.
+spacevalue reads `delivered_cost_usd_per_kg("mars_surface")` and re-prices
+with it.
+
+- **One mass boundary for a Mars landing** (General_Research rc-981). The
+  0.30 survival fraction is entry-to-rover (MSL 28.5%, Perseverance 30.5%),
+  so it already discards the descent stage, but the chain then charged a
+  separate 800 m/s burn on a lander stage. That burn is gone: the chain is
+  TMI, then entry. LEO mass per kg landed 10.606 → 8.472. Recalibrating the
+  fraction to entry-to-powered-descent-vehicle instead would need a
+  powered-descent-vehicle mass no registered source gives.
+- **What an entry discards is priced as what it is made of** (rc-982).
+  `ENTRY_SYSTEM_USD_PER_KG` charged the TPS row ($50,000 per kg of TPS) on
+  all 2.92 kg discarded per kg landed, 78% of the old price. It is now a
+  blend per kg discarded: 0.10 TPS at the TPS row, 0.28 structure at the
+  return-capsule row, and the rest, propellant, engines and avionics, at the
+  expendable-upper-stage row: $49,976. The shares are the two 20 t designs
+  in Dwyer Cianciolo et al. 2020 (NTRS 20200002905, Table 5 p. 10), rounded.
+  New: `MARS_EDL_TPS_SHARE`, `MARS_EDL_STRUCTURE_SHARE`,
+  `MARS_EDL_OTHER_SHARE`. Nearly all of the move comes from rc-981; the rate
+  moves 0.05%.
+- **The old chain reproduces.** `delivered_cost_usd_per_kg`,
+  `delivery_mass_ratio` and `delivery_hardware_usd_per_kg` take `legs`,
+  which replaces a destination's chain, and the cost functions take
+  `entry_usd_per_kg`. `legs=DELIVERY_CHAINS_BEFORE_V0230["mars_surface"]`
+  with `entry_usd_per_kg=ENTRY_SYSTEM_USD_PER_KG_BEFORE_V0230` gives back
+  every v0.4.0-v0.22.0 Mars surface price bit for bit, alongside the
+  arguments the earlier releases already needed.
+- **Notes.** The "Mars entry → surface (retroprop)" delta-v row says no chain
+  flies it; the TPS, return-capsule, surface-lander and expendable-stage cost
+  rows say which share of a Mars entry each prices. The comment on
+  `TUG_ISP_S` re-measures the 452 s swap at Mars surface: +0.54%, was +3.65%.
+
 ### 0.22.0 - 2026-12-02
 
 **Data contract 1.30.0 → 1.31.0: three propulsion rows move; about fifty

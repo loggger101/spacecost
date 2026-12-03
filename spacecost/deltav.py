@@ -210,10 +210,12 @@ DELTA_V_REFERENCE: List[dict] = [
               "heavy lander.  800, near the middle of that band, is taken.  "
               "NASA DRA 5.0 Table 4-3 sizes its 110-t lander's descent at 595 "
               "m/s plus 15 m/s of deorbit, inside the band, so 800 is the "
-              "conservative side of the one institutional figure.  The "
-              "aeroshell and parachute "
-              "mass is carried separately as a landed-mass fraction — see "
-              "Module 2's _MARS_LANDED_MASS_FRACTION."},
+              "conservative side of the one institutional figure.  No "
+              "delivery chain flies this row since data contract 1.31.1: "
+              "spacecost.delivery's 0.30 Mars entry-to-rover fraction "
+              "already discards the descent stage, so a burn after it "
+              "counted the powered descent twice (General_Research "
+              "rc-981)."},
     {"segment": "Mars surface  →  low Mars orbit", "dv_m_per_s": 4_100, "duration_yr": 0.001,
      "notes": "Mars ascent including gravity and drag losses, a scenario "
               "value carrying margin: NASA Langley's two-stage ascent to a 100 "
