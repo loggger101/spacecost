@@ -13,6 +13,21 @@ may read a version as proof that a number moved.
 
 ## Package releases
 
+### 0.20.0 - 2026-12-02
+
+**Data contract 1.28.2 → 1.29.0: two launch-vehicle fields move, both
+corrections of fact.** No price, payload or derived figure moved.
+
+- **Eclipse (MLV) `core_propellant`** methalox → kerolox (rc-922): Firefly's
+  propulsion block and the joint Northrop Grumman / Firefly data sheet (p. 2)
+  both give LOX / RP-1. A consumer grouping by propellant now finds Eclipse
+  under kerolox.
+- **Vulcan Centaur VC6 `first_flight_year`** blank → 2026 (rc-997): V-012, a
+  VC6L, launched on 15 Nov 2026 and failed to deliver its satellites to orbit
+  (ULA). The column records the first launch, successful or not; the note
+  says the flight does not demonstrate the VC6S high-energy payloads, and
+  TRL 8 stays a judgement.
+
 ### 0.19.2 - 2026-12-02
 
 **Data contract 1.28.1 → 1.28.2: eight General_Research launch-vehicle

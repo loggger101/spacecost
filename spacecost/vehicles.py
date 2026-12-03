@@ -350,8 +350,8 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "status":                        "operational",
         "availability":                  "open",
         "core_propellant":               "methalox",
-        "first_flight_year":             None,
-        "trl":                           8,     # this config unflown; see notes
+        "first_flight_year":             2026,  # V-012, a VC6L, 15 Nov 2026; failed
+        "trl":                           8,     # a judgement; see notes
         "payload_leo_kg_low":            25_600,
         "payload_leo_kg_high":           27_200,    # with RL10E / early ULA figure
         "payload_gto_kg_low":            14_400,
@@ -369,10 +369,17 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
                  "Centaur.  Until v1.16.0 this row priced VC6 "
                  "at $110M, which is ULA's STARTING price for the smallest "
                  "config; six GEM 63XLs are not free, and $150M is an estimate with no build-up: the band runs from that starting price across an unpriced six-booster adder (General_Research rc-500). "
-                 "Its old 7,200 kg 'escape' figure was the GEO payload.  Escape endpoints: Vulcan User's Guide (Oct 2023), Table 2.2.5-1, VC6S: 11,300 kg to TLI at C3 -2 km2/s2 and 7,600 kg at C3 +20 km2/s2.  The table has no C3=0 case, so the centre and the escape $/kg are a composite summary of two energies, not a C3=0 rating (General_Research rc-996).  THIS CONFIGURATION HAS NOT "
-                 "FLOWN: all four Vulcan flights to Feb 2026 were VC2S or VC4S, "
-                 "and the first VC6, V-012 (a VC6L, with the LEO-optimised Centaur V), is scheduled for 13 Nov 2026 (ULA, 10 Nov 2026; General_Research rc-501).  Kept "
-                 "'operational' as a configuration of a flying vehicle, at TRL 8.",
+                 "Its old 7,200 kg 'escape' figure was the GEO payload.  Escape endpoints: Vulcan User's Guide (Oct 2023), Table 2.2.5-1, VC6S: 11,300 kg to TLI at C3 -2 km2/s2 and 7,600 kg at C3 +20 km2/s2.  The table has no C3=0 case, so the centre and the escape $/kg are a composite summary of two energies, not a C3=0 rating (General_Research rc-996).  The first VC6, V-012, a "
+                 "VC6L (six solids, a longer fairing and the LEO-optimised "
+                 "Centaur V), launched on 15 Nov 2026 and failed to deliver its "
+                 "Amazon Leo satellites to orbit (ULA, Vulcan Leo 1 mission page "
+                 "and updates, 15-18 Nov 2026; ULA's 18 Nov fuel-supply "
+                 "assessment is preliminary).  first_flight_year is that "
+                 "launch, successful or not, as the column defines it; until "
+                 "data contract 1.29.0 it was blank.  The flight does not "
+                 "demonstrate the VC6S high-energy payloads above, and TRL 8 is "
+                 "a judgement for a configuration of a flying vehicle "
+                 "(General_Research rc-501, rc-997).",
     },
     {
         "name":                          "New Glenn",
@@ -1634,7 +1641,7 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "status":                        "development",
         "availability":                  "open",
         "reusability":                   "first_stage",
-        "core_propellant":               "methalox",
+        "core_propellant":               "kerolox",   # LOX / RP-1, data sheet p. 2
         "first_flight_year":             None,
         "trl":                           5,
         "payload_leo_kg":                16_300,
@@ -1646,6 +1653,9 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "reference_year":          _REF_YEAR_LAUNCH,
         "notes": "Source: Firefly, fireflyspace.com/eclipse: 16,300 kg LEO, "
                  "3,200 kg GTO, 59 m overall.  Formerly MLV; renamed May 2025. "
+                 "Kerolox, LOX / RP-1, per Firefly's propulsion block and the "
+                 "joint data sheet (p. 2); until data contract 1.29.0 this row "
+                 "said methalox (General_Research rc-922).  "
                  "NET 2027, early flights expendable with reuse targeted by "
                  "the sixth.  No published price: $80M, with a zero-width band, is a SCENARIO with no source or calculation (General_Research rc-552).  Payloads: Northrop Grumman / Firefly data sheet DS18019_031726, p. 2, 16,300 kg to 200 km LEO, 3,200 kg GTO and 2,300 kg to TLI, each a design rating.  The escape band's 2,000 kg low end is a scenario bound with no source, so the 2,140 kg centre and its $37,383/kg are scenario figures; on the 2,300 kg TLI rating the same $80M is $34,783/kg (General_Research rc-923).",
     },
