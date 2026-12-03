@@ -13,6 +13,33 @@ may read a version as proof that a number moved.
 
 ## Package releases
 
+### 0.19.2 - 2026-12-02
+
+**Data contract 1.28.1 → 1.28.2: eight General_Research launch-vehicle
+candidates. No value moved.** Only `notes`, comments, CITATIONS.md and the
+stamps changed.
+
+- **Vulcan VC2, VC4, VC6** (rc-996): the escape endpoints are the User's
+  Guide Table 2.2.5-1 TLI (C3 -2) and C3 +20 cases; the table has no C3=0
+  case, so the centre and its $/kg are a composite of two energies.
+- **Ariane 6 A62 and A64** (rc-1011): the high ends are the manual's
+  lunar-transfer case; its Earth-escape case (2,600 / 6,900 kg at C3 6.25) is
+  named beside them, and neither low end has a matched source.
+- **Ariane 6 fleet** (rc-1012): ten flights through VA271 (24 Nov 2026), a
+  fleet count; VA262 deployed its satellites but missed its third Vinci boost
+  and capsule releases.
+- **H3 fleet** (rc-1000): 2 failures in 10 launches through F10, test flights
+  included; F8 was an H3-22S, its payload support structure damaged.
+- **H3 (30)** (rc-999): the 4 t is the H3-30S design rating to 500 km SSO,
+  and F6 was a JAXA test flight outside MHI's launch services.
+- **Eclipse** (rc-923, rc-924): the data sheet's 2,300 kg TLI is a design
+  rating and the 2,000 kg low end a scenario; the fairing stays blank, but its
+  reason now cites the data sheet's dimensioned envelope and the 110-145 m3
+  sensitivity rather than saying only the diameter is published.
+- **Saturn V** (rc-1022): the escape band is lunar transfer, 43,500 kg
+  (NASA) to Apollo 17's 48,609 kg spacecraft at S-IVB cutoff (AS-512
+  Table 16-7).
+
 ### 0.19.1 - 2026-12-02
 
 **Data contract 1.28.0 → 1.28.1: twelve General_Research citation candidates.

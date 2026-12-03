@@ -435,7 +435,13 @@ NOT_PUBLISHED: Dict[str, str] = {
     "Nova":
         "Stoke Space has published no fairing envelope",
     "Eclipse (MLV)":
-        "Firefly has published the 5.4 m diameter only",
+        "the Northrop Grumman / Firefly data sheet DS18019_031726, p. 2, "
+        "dimensions a payload envelope 4.572 m wide and 11.938 m tall inside "
+        "the 5.4 m shell (6.706 m below the shoulder, 5.232 m above it to a "
+        "marked 0.831 m), but its static and NSSL overlays are not resolved "
+        "into one contour; a circular cylinder to the shoulder gives about "
+        "110 m3 and a straight taper above it about 145 m3, a sensitivity "
+        "rather than a volume (General_Research rc-924)",
     "Tianlong-3":
         "Space Pioneer has published no fairing envelope or length",
     "Long March 10":
