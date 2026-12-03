@@ -13,6 +13,37 @@ may read a version as proof that a number moved.
 
 ## Package releases
 
+### 0.19.1 - 2026-12-02
+
+**Data contract 1.28.0 → 1.28.1: twelve General_Research citation candidates.
+No value moved.** Only `notes`, comments, CITATIONS.md and the stamps changed.
+
+- **Ceres** (rc-875): the mass is the PDS Small Bodies Node target context
+  v1.2 and the radius the Dawn Final equivalent sphere (Raymond & Roatsch,
+  Table 1); Russell et al. 2016 stays as the earlier comparison.
+- **Bennu and Ryugu distances** (rc-932, rc-933): Lauretta et al. 2015 Table 2
+  (JPL solution 85) and Wada et al. 2018 Table 1, each rounded; flux is at the
+  semimajor axis and the Earth range is a geometric upper bound.
+- **Eros** (rc-890): the radius is the sphere of Yeomans's 2503 km3 volume;
+  the derived gravity and escape speed are nonrotating-sphere benchmarks, the
+  gravity 14% above Thomas et al.'s local maximum.
+- **Didymos** (rc-884): Hera's 6 November 2026 stereo pair replaces the
+  "arrives in 2026" forecast.
+- **Long March 10B** (rc-882): CNSA and CASC's Chen Muye replace Wikipedia
+  for the 16 t (200 km) and 11 t (900 km, 50 deg) ratings.
+- **Pallas-1** (rc-907, rc-908): the 5 t is the 2023 guide's Table 1 figure,
+  with no altitude; its 700 km SSO projections (1,610 / 1,961 kg) sit beside
+  the unmatched 3 t; the fairing cites Fig 6(b), PDF p. 4, and names the
+  3,350 mm option (34.8 m3).
+- **Ceres-1 fairing** (rc-906): the 3.41 m3 is the s09 single-satellite
+  layout, PDF p. 11; s05 stays as the calibration source.
+- **Tianlong-3** (rc-925): 17 t is the low end of Space Pioneer's 17-22 t LEO
+  design range; 10-17 t to 500 km SSO is the current specification.
+- **Electrospray** (rc-957): EMI-BF4 is TILE-3's propellant; ST7-DRS, the
+  class heritage, flew EMI-Im with field-emission cathode neutralisers.
+- **Lithium MPD** (rc-967): the 150 and 200 kW points are the MAI thrusters',
+  not Princeton's; Tikhonov et al. (IEPC-97-117) added.
+
 ### 0.19.0 - 2026-11-19
 
 **Data contract 1.27.9 → 1.28.0: six values move, by the owner's decisions on

@@ -1398,11 +1398,16 @@ PROPELLANTS_REFERENCE: List[dict] = [
                                  * _COMPONENTS["EMI-BF4"]["density_kg_per_L"],
         "yfinance_proxy":        None,
         "reference_year":        _REF_YEAR_PROP,
-        "notes": "Ionic liquid (EMI-BF4) extracted electrostatically from an "
-                 "emitter array — no ionisation chamber, no neutraliser "
-                 "discharge, no pressurant.  Flew on LISA Pathfinder's ST7-DRS "
-                 "at micronewton precision (2016); Accion's TILE flies "
-                 "commercially.  Isp 2,500 s and a room-temperature liquid tank, "
+        "notes": "Ionic liquid extracted electrostatically from an "
+                 "emitter array — no ionisation chamber, no pressurant.  The "
+                 "row's propellant, EMI-BF4, is that of Accion's TILE-3, which "
+                 "flies commercially (NASA SoA 2021, Table 4-8); the "
+                 "no-neutraliser layout is this row's scenario.  The "
+                 "class heritage is LISA Pathfinder's ST7-DRS, at micronewton "
+                 "precision (2016), on different hardware: EMI-Im fed from "
+                 "bellows, and one propellantless field-emission cathode "
+                 "neutraliser per cluster (Anderson et al. 2018, Phys. Rev. D "
+                 "98, 102005, Sec. II.A) (General_Research rc-957).  Isp 2,500 s and a room-temperature liquid tank, "
                  "but thrust per emitter is microscopic — scaling to a cargo "
                  "stage means millions of emitters, which is a manufacturing "
                  "problem, not a physics one.",
@@ -1798,7 +1803,7 @@ PROPELLANTS_REFERENCE: List[dict] = [
         "reference_year":        _REF_YEAR_PROP,
         "notes": "Lithium Lorentz Force Accelerator — the highest thrust density "
                  "of any electric thruster, and the only class that could plausibly "
-                 "move hundreds of tonnes.  Polk et al. (IEPC-2024-841, pp. 2 and 6) summarise Princeton's facility capability up to 100 kWe and MAI results at 150 kW (44% at 3,724 s) and 200 kW (50% at 4,240 s); they name no RIAME test.  The 4,000 s, 0.40 and 40 kg/N are SCENARIOS, the last with no like-for-like source (General_Research rc-774).  It needs megawatts to be interesting, "
+                 "move hundreds of tonnes.  Polk et al. (IEPC-2024-841, pp. 2 and 6) summarise Princeton's facility capability up to 100 kWe and MAI results at 150 kW (44% at 3,724 s) and 200 kW (50% at 4,240 s); they name no RIAME test.  Both points are the MAI thrusters', not Princeton's; RIAME MAI's own account is Tikhonov et al. (IEPC-97-117, p. 728), a test to 130 kW with JPL participation (General_Research rc-967).  The 4,000 s, 0.40 and 40 kg/N are SCENARIOS, the last with no like-for-like source (General_Research rc-774).  It needs megawatts to be interesting, "
                  "which is why it is bracketed with NEP rather than with PV.",
     },
     {

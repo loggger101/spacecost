@@ -276,7 +276,12 @@ ENVIRONMENTS_REFERENCE: List[dict] = [
          "operating there: a tossed pebble leaves.  Under review: the OLA "
          "shape model gives a 242.22 m mean radius (Daly et al. 2020, Sci. "
          "Adv. 6, Table 1), 0.93% below, though its text puts OLA 41 cm "
-         "below SPC; the definition is unresolved (General_Research rc-333).",
+         "below SPC; the definition is unresolved (General_Research rc-333).  "
+         "Perihelion, semimajor axis and aphelion are Lauretta et al. 2015 "
+         "(MAPS 50) Table 2, JPL solution 85, epoch 2011 January 1.0 TDB "
+         "(0.89689436 / 1.126391026 / 1.355887692 AU), rounded; solar flux is "
+         "taken at the semimajor axis and the Earth range is the two "
+         "aphelia summed, a geometric upper bound (General_Research rc-932).",
          mass_kg=7.329e10, mean_radius_m=244.5),
     _env("162173 Ryugu", "neo",
          0.9633, 1.1896, 1.4159, 7.633, 0.50, 2.4326,
@@ -288,20 +293,35 @@ ENVIRONMENTS_REFERENCE: List[dict] = [
          "(Yokoyama et al. 2023, Science 379, eabn7850).  That is the empirical "
          "basis for water being present, not for a resource yield or its "
          "extraction cost; Watanabe et al. predates the return and gives only "
-         "the physical parameters (General_Research rc-545).",
+         "the physical parameters (General_Research rc-545).  Perihelion, "
+         "semimajor axis and aphelion are Wada et al. 2018 (PEPS 5:82) Table "
+         "1, p. 3, JPL Horizons data of 2017-05-16 (0.963308109 / 1.189600822 "
+         "/ 1.4158935346 AU), rounded; solar flux is taken at the semimajor "
+         "axis and the Earth range is the two aphelia summed, a geometric "
+         "upper bound (General_Research rc-933).",
          mass_kg=4.50e11, mean_radius_m=448.0),
     _env("433 Eros", "neo",
          1.1334, 1.4583, 1.7832, 5.270, 0.50, 2.7999,
          "NEAR Shoemaker orbited it for a year and landed on it in 2001.  Mass "
-         "6.687e15 kg, mean radius 8.42 km (Yeomans et al. 2000, Science).  "
+         "6.687e15 kg (Yeomans et al. 2000, Science 289, Table 1), mean "
+         "radius 8.42 km, the radius of a sphere with Yeomans's 2503 km3 "
+         "shape-model volume (8,423 m).  "
          "Four orders of magnitude more massive than Bennu, and the derived "
          "10.3 m/s escape velocity is the difference between anchoring and "
-         "merely parking - the largest S-type in easy reach.",
+         "merely parking - the largest S-type in easy reach.  The derived "
+         "surface gravity and escape speed are nonrotating-sphere "
+         "benchmarks, not local values: on the real shape, effective surface "
+         "gravity runs 2.4-5.5 mm/s2, 4.6 area-averaged (Thomas et al. 2002, "
+         "Icarus 155, Table I), and escape along the local normal 3.1-17.2 "
+         "m/s (Yeomans et al. 2000); the spherical 6.3 mm/s2 is 14% above "
+         "that local maximum (General_Research rc-890).",
          mass_kg=6.687e15, mean_radius_m=8_420.0),
     _env("65803 Didymos", "neo",
          1.0128, 1.6443, 2.2758, 2.260, 0.50, 3.2925,
          "DART hit its moonlet Dimorphos in 2022 and moved it, and Hera "
-         "arrives in 2026 to measure what that did.  Mass 5.28e11 kg, mean "
+         "is there in 2026 to measure what that did: ESA dates a Hera "
+         "stereo pair of Didymos to 6 November 2026, from 29.7 km (ESA "
+         "Hera mission update, 19 Nov 2026; General_Research rc-884).  Mass 5.28e11 kg, mean "
          "radius 390 m: neither figure is in Daly et al. 2023 (Nature), whose "
          "Table 1 gives (5.6 ± 0.5)e11 kg for the binary system (Dimorphos "
          "~4.3e9 of it) and a 761 ± 26 m volume-equivalent diameter (radius "
@@ -374,8 +394,12 @@ ENVIRONMENTS_REFERENCE: List[dict] = [
          "a propulsion problem."),
     _env("1 Ceres", "main_belt",
          2.5578, 2.7660, 2.9773, 9.074, 0.50, 3.9940,
-         "Dawn orbited it 2015-2018.  Mass 9.3835e20 kg, mean radius 469.73 km "
-         "(Russell et al. 2016, Science) - a third of the belt's entire mass "
+         "Dawn orbited it 2015-2018.  Mass 9.3835e20 kg (NASA PDS Small Bodies "
+         "Node, 1 Ceres target context v1.2), mean radius 469.73 km, the "
+         "equivalent spherical radius R of the Dawn Final shape (Raymond & "
+         "Roatsch, Ceres Coordinate System Description, 2018, Table 1); "
+         "Russell et al. 2016 (Science) gave 9.384e20 kg and 469.7 km at "
+         "their precision (General_Research rc-875) - a third of the belt's entire mass "
          "in one object, water-rich, and with a 516 m/s escape velocity that "
          "makes it the only main-belt body in this table where leaving costs "
          "real propellant.",

@@ -1058,8 +1058,14 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "list_price_usd_low":        40_000_000,
         "price_basis":                   "estimate",
         "reference_year":          _REF_YEAR_LAUNCH,
-        "notes": "Source: Wikipedia — 'at least 16 t' to 200 km, 11 t to 900 km "
-                 "at 50 deg.  One flight (Jul 2026), successful, with China's "
+        "notes": "Source: CNSA (2026-07-10) — about 16 t to 200 km in the "
+                 "reusable configuration; CASC's Chen Muye (CCTV interview, "
+                 "2026-07-10) gives 16 t to 200 km and 11 t to 900 km at 50 deg, "
+                 "both with first-stage recovery.  Each is a configuration-"
+                 "specific rating; the row carries the 200 km one "
+                 "(General_Research rc-882).  One flight (Jul 2026), which CNSA "
+                 "reports reached its planned orbit with the first stage "
+                 "recovered, China's "
                  "first controlled recovery of an orbital first stage.  One "
                  "flight is a thin record for 'operational'; read the TRL as "
                  "flown, not proven.  Price estimated.  SCENARIO BAND: no source or calculation gives $40M-$70M.  Xinhua (Jul 2026) says reuse lowers cost but gives no price (General_Research rc-487).",
@@ -1269,14 +1275,14 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "availability":                  "restricted",
         "core_propellant":               "kerolox",
         "first_flight_year":             2026,
-        "payload_leo_kg":                 5_000,    # 400 km
+        "payload_leo_kg":                 5_000,    # LEO, no altitude (guide Table 1)
         "payload_gto_kg":                np.nan,
         "payload_escape_kg":             np.nan,
         "list_price_usd_high":       40_000_000,
         "list_price_usd_low":        20_000_000,
         "price_basis":                   "estimate",
         "reference_year":          _REF_YEAR_LAUNCH,
-        "notes": "Source: Wikipedia — 5 t to 400 km, 3 t to 700 km SSO.  Galactic Energy gives only a general 5-7 t LEO capability (2026-09-02 release) and 7 t to LEO with the optional Eros stage (product page); no primary source states either orbit rating or which configuration the 5 t is (General_Research rc-713).  One "
+        "notes": "Source: Galactic Energy, Pallas 1 User's Guide V2023.1, Table 1 — 5 t to LEO for the two-stage design, with no altitude beside it; the 400 km this row once gave it is not in the guide.  The guide's site tables give 700 km SSO as 1,610 kg from Wenchang and 1,961 kg from Jiuquan (Tables 2-3); the 3 t to 700 km SSO in Wikipedia matches neither and has no primary configuration.  These are 2023 preflight projections, not ratings of the vehicle that flew in Sep 2026 (General_Research rc-907).  Galactic Energy gives only a general 5-7 t LEO capability (2026-09-02 release) and 7 t to LEO with the optional Eros stage (product page), a separate configuration (General_Research rc-713).  One "
                  "flight, 1 Sep 2026, successful, boilerplate payload, no "
                  "recovery attempted.  Designed for first-stage reuse but has "
                  "only flown expendable, so it is listed as flown.  Price "
@@ -1648,7 +1654,7 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "list_price_usd_low":        25_000_000,
         "price_basis":                   "estimate",
         "reference_year":          _REF_YEAR_LAUNCH,
-        "notes": "Source: Space Pioneer via Wikipedia — 17 t LEO, 14 t SSO; price estimated.  SCENARIO BAND: no source or calculation gives $25M-$45M; Space Pioneer's product page gives capability and no price, and Carrier Space lists it 'Price on request' (General_Research rc-543).  Maiden flight, 3 Apr 2026, FAILED at about "
+        "notes": "Source: Space Pioneer, TL-3 product page — 17-22 t LEO design range (no altitude printed) and 10-17 t to 500 km SSO, the ranges its 15 Sep 2025 release gives for the 72 m configuration.  17 t is the low end of the LEO range, kept as a conservative point; 17 t LEO and 14 t SSO is the older preflight pair (Suzhou Daily, 12 Jun 2024).  LEO altitude and recovery mode are unspecified.  At 22 t the scenario price would be $1,523/kg against $1,971/kg at 17 t (General_Research rc-925).  Price estimated.  SCENARIO BAND: no source or calculation gives $25M-$45M; Space Pioneer's product page gives capability and no price, and Carrier Space lists it 'Price on request' (General_Research rc-543).  Maiden flight, 3 Apr 2026, FAILED at about "
                  "T+189 s after a nominal first stage: separation at T+182.2 s, "
                  "second-stage ignition at T+185.9 s, then loss of control and "
                  "commanded termination (Space Pioneer's investigation "

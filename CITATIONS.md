@@ -73,6 +73,9 @@ ones that carry more than one row.
 | ESA, 2022 Copernicus contract awards, p. 1; European Spaceflight on Sentinel-1C | Vega C's €48.62M Sentinel-1C launch-service contract, an institutional contract (rc-720) |
 | LandSpace, ZQ-2E product page; LandSpace, Y5 flight release (2026-05-14) | Zhuque-2E's 6,000 kg to 200 km LEO and 4,000 kg to 500 km SSO (rc-714) |
 | Galactic Energy, Pallas-1 maiden-flight release (2026-09-02) and product page | Pallas-1's general 5-7 t LEO and 7 t with Eros, beside the row's unsourced orbit ratings (rc-713) |
+| Galactic Energy, *Pallas 1 User's Guide* V2023.1, Tables 1-3, <https://www.galactic-energy.cn/qnimgs/A15D1080-6F8C-4C6A-833F-73803D8B7thinv3_thinkv_2023-10-31_6540b39c53fb6.pdf> | Pallas-1's 5 t LEO, with no altitude, and its 700 km SSO projections of 1,610 kg (Wenchang) and 1,961 kg (Jiuquan) (rc-907) |
+| CNSA, Long March 10B maiden-flight report (10 Jul 2026), <https://www.cnsa.gov.cn/n6758823/n6758838/c10761540/content.html>; Chen Muye (CASC), CCTV interview (10 Jul 2026), as transcribed by Yunnan Net, <https://news.yunnan.cn/system/2026/07/10/034076773.shtml> | Long March 10B's 16 t to 200 km reusable, and 11 t to 900 km at 50 deg with recovery; the flight outcome (rc-882) |
+| Space Pioneer, TL-3 product page, <https://www.spacepioneer.cc/tianlong/TL3>, and sea static-fire release (15 Sep 2025), <https://spacepioneer.cc/news/detail/134>; Suzhou Daily via the Suzhou government portal (12 Jun 2024) | Tianlong-3's 17-22 t LEO and 10-17 t 500 km SSO design ranges, and the older 17 t / 14 t pair (rc-925) |
 | JAXA, Epsilon S development status briefing (2023-07-07), p. 5; IHI Aerospace, Epsilon launch-service page | Epsilon S's 1,400 kg requirement and 1,200+ kg service lower bound to 500 km / 31.1 deg (rc-716) |
 | TASS / Glavkosmos (2018) | Soyuz-2.1's $48.5M with Fregat, nominal 2018 and not variant-specific (rc-620) |
 | O'Neill, *The Colonization of Space*, Physics Today 27(9), 32-40 (1974), <https://doi.org/10.1063/1.3128863>; NASA SP-428, *Space Resources and Space Settlements*, Mass Drivers III: Engineering, p. 149 | the lunar mass driver: the concept, and the 1977 model built at MIT and shown at Princeton (rc-790) |
@@ -122,7 +125,7 @@ states the volume.
 | ILS, Proton Mission Planner's Guide Rev 7 (Jul 2009), App E | Proton-M |
 | MHI, H-IIA User's Manual Ver 4.0, Fig 4.5-2 | H-IIA 204 |
 | CALT, LM-2C User's Manual (1999); CGWIC, LM-3A Series User's Manual (2011), Fig 4-5b | Long March 2C, Long March 3B/E |
-| Galactic Energy, Ceres-1 and Pallas-1 User's Manuals (2023) | Ceres-1, Pallas-1 |
+| Galactic Energy, Ceres 1 User's Guide V2023.2, s05 (PDF p. 5) and s09 (PDF p. 11, dedicated single-satellite layout); Pallas 1 User's Guide V2023.1, Fig 6 (PDF p. 4) | Ceres-1 (rc-906), Pallas-1's 4,200 mm option, beside its 3,350 mm one (rc-908) |
 | Reaction Engines, SKYLON Users' Manual Rev 1, Fig 13 | Skylon |
 | VSSC (ISRO), GSLV MkIII specifications (`published`, 110 m³) | LVM3 |
 | Orienspace via Tencent News, 2023-11-22 (`published`, 100 m³) | Gravity-1 |
@@ -222,7 +225,10 @@ so a study can state what it excluded.
 | Lemmon & Span, *Short Fundamental Equations of State for 20 Industrial Fluids*, J. Chem. Eng. Data 51(3), 785-850 (2006), <https://doi.org/10.1021/je050186n> | krypton 0.872 kg/L at 18 MPa and xenon 1.868 kg/L at 10 MPa, both at 293.15 K, beside the stored 0.550 and 2.000 (rc-686, rc-688, rc-860) |
 | Span, Lemmon, Jacobsen, Wagner & Yokozeki, *A Reference Equation of State for the Thermodynamic Properties of Nitrogen*, J. Phys. Chem. Ref. Data 29(6), 1361-1433 (2000), <https://doi.org/10.1063/1.1349047> | nitrogen 0.302 kg/L at 293.15 K / 30 MPa beside the stored 0.250 (rc-687, rc-860) |
 | Cannon, Gialich & Acain, *Precious and structural metals on asteroids*, Planet. Space Sci. 225, 105608 (2023), <https://doi.org/10.1016/j.pss.2022.105608>, abstract | ALICE: the general prospect of reducing aluminium and other base metals from asteroid material; no ALICE process, yield or energy (rc-863) |
-| Polk, Choueiri, Sheppard, Smith, Goebel, Martin & Polzin, *Development of High Power Lithium Magnetoplasmadynamic Thrusters to Support Human Mars Exploration*, IEPC-2024-841, 38th International Electric Propulsion Conference, Toulouse (2024), <https://alfven.princeton.edu/publications/pdf/polk-iepc-2024.pdf>, pp. 2 and 6 | lithium MPD: Princeton's 150 kW and 200 kW results (44% at 3,724 s, 50% at 4,240 s), beside the row's 4,000 s, 0.40 and 40 kg/N scenarios (rc-845) |
+| Polk, Choueiri, Sheppard, Smith, Goebel, Martin & Polzin, *Development of High Power Lithium Magnetoplasmadynamic Thrusters to Support Human Mars Exploration*, IEPC-2024-841, 38th International Electric Propulsion Conference, Toulouse (2024), <https://alfven.princeton.edu/publications/pdf/polk-iepc-2024.pdf>, pp. 2 and 6 | lithium MPD: the MAI thrusters' measured 150 kW and 200 kW points (44% at 3,724 s, 50% at 4,240 s), beside the row's 4,000 s, 0.40 and 40 kg/N scenarios; Princeton is the facility history, not these points (rc-845, rc-967) |
+| Tikhonov, Semenikhin, Brophy & Polk, *Performance of 130 kW MPD Thruster with an External Magnetic Field and Li as a Propellant*, IEPC-97-117, 25th International Electric Propulsion Conference (1997), <https://electricrocket.org/IEPC/7117.pdf>, p. 728 | lithium MPD: RIAME MAI's own account of testing to 130 kW, with JPL (rc-967) |
+| Anderson et al., *Experimental results from the ST7 mission on LISA Pathfinder*, Phys. Rev. D 98, 102005 (2018), <https://doi.org/10.1103/PhysRevD.98.102005>, Sec. II.A | electrospray: ST7-DRS's EMI-Im propellant and field-emission cathode neutralisers, the class heritage beside the row's EMI-BF4 scenario (rc-957) |
+| NASA, *State of the Art Small Spacecraft Technology* (2021), NASA/TP-20210021263, <https://ntrs.nasa.gov/citations/20210021263>, Table 4-8 | electrospray: Accion TILE-3 on EMI-BF4 (rc-957) |
 
 `first_flight` is the year of the first launch or flight of a vehicle using
 that propulsion, successful or not, as `first_flight_year` is for a launch
@@ -379,15 +385,21 @@ and the light time all follow from those by formula. The formulas are in
 | Willner, Shi & Oberst 2014, Phobos' shape and topography models, *Planet. Space Sci.* 102:51-59 (with the GM it quotes from Andert et al. 2011) | the Phobos mean radius, volume and mass the Phobos row is compared against (neither prints the row's radius) |
 | Guo et al., MNRAS 548, stag578, 2026, Table 3 | Phobos GM, the mass since 1.26.0 (rc-331) |
 | Farnocchia et al., AJ 168:21, 2024, Table 2 | Psyche GM and mass since 1.26.0 (rc-332) |
-| Lauretta et al. 2019, *Nature* (OSIRIS-REx) | Bennu mass, radius, rotation, orbit |
-| Watanabe et al. 2019, *Science* (Hayabusa2) | Ryugu mass, radius, rotation, orbit |
-| Yeomans et al. 2000, *Science* (NEAR Shoemaker) | Eros mass and radius |
+| Lauretta et al. 2019, *Nature* (OSIRIS-REx) | Bennu mass, radius, rotation |
+| Lauretta et al. 2015, *Meteoritics & Planetary Science* 50:834-849, <https://doi.org/10.1111/maps.12353>, Table 2 (JPL solution 85, epoch 2011 January 1.0 TDB) | Bennu perihelion, semimajor axis and aphelion (rc-932) |
+| Watanabe et al. 2019, *Science* (Hayabusa2) | Ryugu mass, radius, rotation |
+| Wada et al. 2018, *Progress in Earth and Planetary Science* 5:82, <https://doi.org/10.1186/s40645-018-0237-y>, Table 1, p. 3 (JPL Horizons, 2017-05-16) | Ryugu perihelion, semimajor axis and aphelion (rc-933) |
+| Yeomans et al. 2000, *Science* 289:2085-2088 (NEAR Shoemaker), Table 1 | Eros mass, and the 2503 km3 volume the mean radius is the sphere of; escape along the local normal, 3.1-17.2 m/s (rc-890) |
+| Thomas et al. 2002, *Icarus* 155:18-37, <https://doi.org/10.1006/icar.2001.6755>, Table I | Eros's local effective surface gravity, 2.4-5.5 mm/s2, beside the row's spherical benchmark (rc-890) |
 | Daly et al. 2023, *Nature* (DART) | Didymos rotation, and the system mass and diameter the row's unsourced mass and radius sit inside |
-| Russell et al. 2016, *Science* (Dawn) | Ceres mass and radius |
+| ESA, *Sir Brian May adds new dimension to Hera asteroid*, Hera mission update (19 Nov 2026), <https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/sir-brian-may-adds-new-dimension-to-hera-asteroid> | Hera's Didymos stereo pair of 6 Nov 2026, from 29.7 km (rc-884) |
+| NASA PDS Small Bodies Node, 1 Ceres target context v1.2 (urn:nasa:pds:context:target:dwarf_planet.1_ceres) | Ceres mass, 9.3835e20 kg (rc-875) |
+| Raymond & Roatsch, *Ceres Coordinate System Description* (28 Jun 2018), Dawn gravity archive DWNCGRS_2 V3, Table 1 (Dawn Final) | Ceres equivalent spherical radius, 469.73 km (rc-875) |
+| Russell et al. 2016, *Science* (Dawn) | Ceres mass and radius at their printed precision, 9.384e20 kg and 469.7 km, the earlier comparison (rc-875) |
 | Kretlow 2020, SiMDA data set (as tabulated in Kretlow 2022, *A&A* 668:A141, Table 2) | Psyche mass |
 | Siltala & Granvik 2021 | Psyche radius, and a mass 3% below the row's as a cross-check |
 | Ferrais, Vernazza, Jorda et al., A&A 638:L15 (2020), DOI 10.1051/0004-6361/202038100 | Psyche's volume-equivalent diameter, the one Siltala & Granvik adopt |
-| JPL Small-Body Database | perihelion, semi-major axis and aphelion for every named body |
+| JPL Small-Body Database | perihelion, semi-major axis and aphelion for every named body but Bennu and Ryugu, whose rows cite the published solution they round (rc-932, rc-933) |
 
 **Illumination and orbits**
 
