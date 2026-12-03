@@ -13,6 +13,163 @@ may read a version as proof that a number moved.
 
 ## Package releases
 
+### 0.22.0 - 2026-12-02
+
+**Data contract 1.30.0 → 1.31.0: three propulsion rows move; about fifty
+General_Research candidates label, scope or cite notes.** Every other
+non-notes cell is unchanged.
+
+- **Electrospray** Isp 2,500 → 1,650 s, efficiency 0.65 → 0.18, 10,000 →
+  4,444 kg/N: TILE-3's rated 450 µN, 1,650 s at 20 W, and its 2 kg wet module
+  (rc-955, rc-956). **FEEP** Isp 6,000 → 5,000 s, efficiency 0.60 → 0.20, one
+  of Krejci et al.'s paired operating points (rc-953). Both efficiencies are
+  now computed from a cited thrust, Isp and input power. **Direct fusion
+  drive** fuel $1M → $9.0M/kg, Galea et al.'s 3He and deuterium assumptions at
+  a 1:1 fuel ratio (rc-575).
+- **Labelled as scenarios, with their comparators** (values kept): beneficiation
+  energy, autonomy NRE, power-system specific mass, FAA licensing, bound-water
+  energy, regolith handling band, mining-rig life, processing-plant throughput
+  (the unsourced 1,000x smelter claim is no longer offered as evidence), launch
+  insurance, station-keeping, dust allowance, MLI, New Glenn 9x4 and H3 (30)
+  price bands, light-gas gun payload and price, iodine and PPT thruster masses,
+  lithium MPD mass and tank state, RTG specific power, GEO's dark period,
+  the lunar rows' Earth range, the polar-ridge illumination and Mars surface
+  irradiance (rc-291, 294, 320, 335, 347, 383, 409, 520, 522, 535, 536, 538,
+  539, 573, 588, 868, 876, 898, 945, 951, 952, 968, 969, 991, 1006).
+- **Corrected statements**: HARP's projectile was 185 lb (84 kg), not 180 kg
+  (rc-793); Skylon's 2015 claims, 2019 precooler test and unachieved DEMO-A
+  test are separated (rc-794); the arcjet anchor is MR-509 1.4 kg / MR-510
+  1.6 kg with cable (rc-958); the antimatter note now gives the $62.5 trillion
+  per gram the cell holds (rc-540); dust hazards are restated to what Apollo
+  12, InSight and Hayabusa2 showed (rc-990); the bound-water arithmetic is
+  2,433 Wh/kg, not 2,440 (rc-588); the RTG crossover is a no-eclipse mass
+  equality, not a selection (rc-946); teleoperation is degraded by delay, not
+  stopped at a light-second (rc-899); Juno's figures and the r² factor are
+  scoped (rc-943); Opportunity's 99% was 2007 direct sunlight (rc-1007).
+- **Configuration and accounting scope**: Vulcan VC4/VC6 LEO figures are the
+  long-Centaur cases beside the standard fairing (rc-998); 6 g is a screening
+  default (rc-1025); the DSN rate is per aperture-hour, before contact
+  overhead (rc-913); the ISRU plant band's two ends have different mass
+  boundaries (rc-893); the berthing-adapter heritage is scoped (rc-1016); the
+  depot-flight comparators are counted correctly (rc-355); Falcon Heavy's
+  63.8 t prospectus figure is not tied to side-core recovery, so 30 t stays
+  (rc-408); RP-1 and methalox keep their values beside DLA and DLR
+  comparators (rc-312, rc-329).
+- **`build_manifest.json` names its fuel prices** (rc-874): `fuel_quotes`
+  is `reference`, `live`, or a snapshot with its name and checked sha256, so
+  two builds with one stamp and different fuel prices no longer write the
+  same manifest. `quotes.snapshot_sha256` is new.
+
+### 0.21.0 - 2026-12-02
+
+**Data contract 1.29.0 → 1.30.0: thirteen General_Research candidates move
+values.** Each row's note says what it held before and why it moved.
+
+- **Launch prices.** Neutron $52.4M [$50M, $55M] target → $70M published,
+  Rocket Lab's 9 Nov 2026 base price, $5,385/kg to LEO (rc-618). Alpha $16.2M
+  [$15M, $17.6M] → $19M, the Alpha Payload User's Guide v5.2's dedicated price
+  (rc-322). Neither is an anchor candidate; the LEO anchor is unchanged.
+- **Sea Dragon** LEO 550,000 → 508,477 kg, Aerojet's 1,121,000 lb expendable
+  payload (NASA-CR-52817, Table II-A-1); its GTO and escape cells are labelled
+  unsourced scenarios (rc-789).
+- **Propellant components.** LOX $0.37 → $0.327/kg, DLA's FY2026 price for the
+  same NSNs (rc-311); MMH $100 → $483.03/kg and N2O4 $35 → $210.61/kg, DLA's
+  FY2026 standards in place of an FY20 list nobody can find (rc-326), so MMH/NTO
+  is $313.41/kg and every NTO blend moves; iodine $60 → $73/kg, the USGS 2025
+  crystal spot average (rc-292); HTP-98 $5 → $65/kg, Epic Aerospace's listed
+  98% HTP price, shipping excluded (rc-319). Every LOX, NTO and HTP blend moves
+  with its components.
+- **Mercury ion** Isp 3,000 → 4,200 s, SERT-II's flight thruster (rc-758).
+  **FEEP** first flight 2016 → 2018, the IFM Nano demonstrator (rc-954).
+- **NRHO → low lunar orbit** duration 0.01 → 0.00137 yr, Whitley & Martinez's
+  0.5 day (rc-691).
+- **65803 Didymos**: ESA NEOCC's MJD 61200 orbit, 1.0133 / 1.6427 / 2.2721 AU
+  (rc-931); primary mass 5.28e11 → 5.257e11 kg (DART-era binary less
+  Dimorphos) and radius 390 → 365 m, the volume-equivalent primary (rc-883).
+- **Phobos** radius 11,267 → 11,080 m, Ernst et al. 2023's equivalent-volume
+  sphere; gravity and escape speed follow (rc-587).
+- **Delivered prices** move by under 0.001% through the tug's hydrolox fuel.
+  `tug_fuel_usd_per_kg=TUG_PROPELLANT_USD_PER_KG_BEFORE_V0210` reproduces the
+  v0.16.0-v0.20.0 chains; the downleg chains are unchanged.
+- **Fixed: live HTP / RP-1 price.** The row had a heating-oil proxy but no
+  `_LIVE_BLENDS` entry, so a live build priced the whole mixture at the
+  kerosene quote ($1.43/kg on the 2026-10-17 seed). It now blends the quote
+  into the fuel eighth only ($57.05/kg on the same seed), and a test fails on
+  any proxied bipropellant missing from `_LIVE_BLENDS`.
+
+### 0.20.0 - 2026-12-02
+
+**Data contract 1.28.2 → 1.29.0: two launch-vehicle fields move, both
+corrections of fact.** No price, payload or derived figure moved.
+
+- **Eclipse (MLV) `core_propellant`** methalox → kerolox (rc-922): Firefly's
+  propulsion block and the joint Northrop Grumman / Firefly data sheet (p. 2)
+  both give LOX / RP-1. A consumer grouping by propellant now finds Eclipse
+  under kerolox.
+- **Vulcan Centaur VC6 `first_flight_year`** blank → 2026 (rc-997): V-012, a
+  VC6L, launched on 15 Nov 2026 and failed to deliver its satellites to orbit
+  (ULA). The column records the first launch, successful or not; the note
+  says the flight does not demonstrate the VC6S high-energy payloads, and
+  TRL 8 stays a judgement.
+
+### 0.19.2 - 2026-12-02
+
+**Data contract 1.28.1 → 1.28.2: eight General_Research launch-vehicle
+candidates. No value moved.** Only `notes`, comments, CITATIONS.md and the
+stamps changed.
+
+- **Vulcan VC2, VC4, VC6** (rc-996): the escape endpoints are the User's
+  Guide Table 2.2.5-1 TLI (C3 -2) and C3 +20 cases; the table has no C3=0
+  case, so the centre and its $/kg are a composite of two energies.
+- **Ariane 6 A62 and A64** (rc-1011): the high ends are the manual's
+  lunar-transfer case; its Earth-escape case (2,600 / 6,900 kg at C3 6.25) is
+  named beside them, and neither low end has a matched source.
+- **Ariane 6 fleet** (rc-1012): ten flights through VA271 (24 Nov 2026), a
+  fleet count; VA262 deployed its satellites but missed its third Vinci boost
+  and capsule releases.
+- **H3 fleet** (rc-1000): 2 failures in 10 launches through F10, test flights
+  included; F8 was an H3-22S, its payload support structure damaged.
+- **H3 (30)** (rc-999): the 4 t is the H3-30S design rating to 500 km SSO,
+  and F6 was a JAXA test flight outside MHI's launch services.
+- **Eclipse** (rc-923, rc-924): the data sheet's 2,300 kg TLI is a design
+  rating and the 2,000 kg low end a scenario; the fairing stays blank, but its
+  reason now cites the data sheet's dimensioned envelope and the 110-145 m3
+  sensitivity rather than saying only the diameter is published.
+- **Saturn V** (rc-1022): the escape band is lunar transfer, 43,500 kg
+  (NASA) to Apollo 17's 48,609 kg spacecraft at S-IVB cutoff (AS-512
+  Table 16-7).
+
+### 0.19.1 - 2026-12-02
+
+**Data contract 1.28.0 → 1.28.1: twelve General_Research citation candidates.
+No value moved.** Only `notes`, comments, CITATIONS.md and the stamps changed.
+
+- **Ceres** (rc-875): the mass is the PDS Small Bodies Node target context
+  v1.2 and the radius the Dawn Final equivalent sphere (Raymond & Roatsch,
+  Table 1); Russell et al. 2016 stays as the earlier comparison.
+- **Bennu and Ryugu distances** (rc-932, rc-933): Lauretta et al. 2015 Table 2
+  (JPL solution 85) and Wada et al. 2018 Table 1, each rounded; flux is at the
+  semimajor axis and the Earth range is a geometric upper bound.
+- **Eros** (rc-890): the radius is the sphere of Yeomans's 2503 km3 volume;
+  the derived gravity and escape speed are nonrotating-sphere benchmarks, the
+  gravity 14% above Thomas et al.'s local maximum.
+- **Didymos** (rc-884): Hera's 6 November 2026 stereo pair replaces the
+  "arrives in 2026" forecast.
+- **Long March 10B** (rc-882): CNSA and CASC's Chen Muye replace Wikipedia
+  for the 16 t (200 km) and 11 t (900 km, 50 deg) ratings.
+- **Pallas-1** (rc-907, rc-908): the 5 t is the 2023 guide's Table 1 figure,
+  with no altitude; its 700 km SSO projections (1,610 / 1,961 kg) sit beside
+  the unmatched 3 t; the fairing cites Fig 6(b), PDF p. 4, and names the
+  3,350 mm option (34.8 m3).
+- **Ceres-1 fairing** (rc-906): the 3.41 m3 is the s09 single-satellite
+  layout, PDF p. 11; s05 stays as the calibration source.
+- **Tianlong-3** (rc-925): 17 t is the low end of Space Pioneer's 17-22 t LEO
+  design range; 10-17 t to 500 km SSO is the current specification.
+- **Electrospray** (rc-957): EMI-BF4 is TILE-3's propellant; ST7-DRS, the
+  class heritage, flew EMI-Im with field-emission cathode neutralisers.
+- **Lithium MPD** (rc-967): the 150 and 200 kW points are the MAI thrusters',
+  not Princeton's; Tikhonov et al. (IEPC-97-117) added.
+
 ### 0.19.0 - 2026-11-19
 
 **Data contract 1.27.9 → 1.28.0: six values move, by the owner's decisions on

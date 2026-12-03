@@ -146,7 +146,7 @@ STORAGE_REFERENCE: List[dict] = [
                  "ESTIMATE: neither the 60 layers nor the 1.2 kg/m² has a "
                  "source.  NASA's boil-off reduction tests (Plachta, Johnson & "
                  "Feller, NTRS 20150000134) used 30-layer, 18-layer and "
-                 "75-layer blankets and give no areal density.  Comparator: NASA KSC cryogenic MLI tests measured 2.98 kg/m2 for a 60-layer blanket and 2.41 for a 40-layer one (Johnson, NTRS 20110014002, Table 3), test coupons with seams; the 1.2 estimate stays under review (General_Research rc-320).",
+                 "75-layer blankets and give no areal density.  Comparator: NASA KSC cryogenic MLI tests measured 2.98 kg/m2 for a 60-layer blanket and 2.41 for a 40-layer one (Johnson, NTRS 20110014002, Table 3), test coupons with seams.  The 1.2 and its 0.5-3.0 band stay a SCENARIO, with no blanket construction or areal-mass boundary stated; the measured 60-layer figure sits at the band's top (General_Research rc-320).",
     },
     {
         "name":            "Zero-boil-off cryocooler (20 K)",
@@ -301,13 +301,26 @@ STORAGE_REFERENCE: List[dict] = [
         "status":          "development",
         "trl":             5,
         "reference_year":  _REF_YEAR_STORAGE,
-        "notes": "Regolith fines are the failure mode that ended Apollo's "
-                 "surface EVAs early and jammed InSight's mole.  In microgravity "
-                 "the dust does not settle at all — Hayabusa2's impactor "
-                 "experiment showed ejecta persisting for hours.  Labyrinth "
-                 "seals, electrodynamic screens and bellows on every joint. "
-                 "Folded into the mining-rig recurring rate in this pipeline "
-                 "rather than charged separately; listed so it is visible.",
+        "notes": "Regolith fines degrade seals and mechanisms: Apollo 12's "
+                 "suit leak rates rose from 0.15 to 0.25 psi/min over its EVAs "
+                 "(Gaier, p. 6).  InSight's mole stalled "
+                 "for another reason, too little soil friction against the "
+                 "hammer's recoil and high penetration resistance (Spohn et al., "
+                 "sec. 6).  In microgravity ejecta stays aloft longer: "
+                 "Hayabusa2's impact images run from 4 to 497 s after impact, "
+                 "and re-impact and deposition after that are modelled (Kikuchi "
+                 "et al.).  Until data contract 1.31.0 this note said fines "
+                 "ended Apollo's EVAs early, jammed the mole and persisted for "
+                 "hours (General_Research rc-990).  Labyrinth seals, "
+                 "electrodynamic screens and bellows on every joint; on Blue "
+                 "Ghost an electrodynamic screen cleared 97% of dust from a "
+                 "glass coupon and 82% from a radiator coupon (NASA, p. 2, Fig. "
+                 "4), and VIPER's publications describe a mobility-seal design.  "
+                 "The 0.08 kg/kg and its 0.03-0.20 band are mass SCENARIOS with "
+                 "no bill of materials.  Folded into the mining-rig recurring "
+                 "rate in this pipeline rather than charged separately: nothing "
+                 "is priced on this fraction; listed so it is visible "
+                 "(General_Research rc-991).",
     },
 
     # ── ONBOARD ENERGY STORAGE ───────────────────────────────────────────────
@@ -502,7 +515,7 @@ STORAGE_REFERENCE: List[dict] = [
                  "v1.9.0.  Before that, Starship's 27 t to escape — which is "
                  "larger than its GTO payload precisely BECAUSE it assumes "
                  "refuelling — was priced at a single $90M launch.  The vehicle "
-                 "row had said so in prose since v1.4.0.  A high-energy asteroid departure scenario: NASA's OIG says lunar HLS needs at least 15 tanker Starships to a LEO depot (IG-26-010, p. 11), a different architecture (General_Research rc-355).",
+                 "row had said so in prose since v1.4.0.  A high-energy asteroid departure scenario: NASA's OIG says lunar HLS needs at least 15 tanker Starships to a LEO depot (IG-26-010, p. 11), a different architecture; GAO counts 16 launches in SpaceX's HLS concept, 14 of them tankers, one the lander and one redacted, so its 16 is not a tanker count either (General_Research rc-355).",
     },
     {
         "name":            "In-space propellant transfer loss",

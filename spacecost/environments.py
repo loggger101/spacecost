@@ -19,11 +19,14 @@ distance from:
     barely move together: 38% of a 93-minute LEO orbit is a 35-minute battery,
     50% of a lunar synodic day is a 354-hour one.  A third more of the cycle,
     604 times the stored energy, and not the same spacecraft.
-    `dark_period_hr` is the number you multiply by watts.
+    `dark_period_hr` is the number you multiply by watts, where the dark is
+    regular.  GEO's is a seasonal average, and its row gives the 72-minute
+    design eclipse to size on instead (General_Research rc-876).
   * `operational_costs` carries "Autonomous mining control & AI (NRE)", which
-    is a line item that exists BECAUSE teleoperation stops working somewhere
-    past a light-second.  `one_way_light_time_min` is where that somewhere is:
-    1.3 s at the Moon, 22 minutes at Mars, 35 at the main belt.
+    is a line item that exists because delay degrades teleoperation as range
+    grows, by how much depending on the task and the control design.
+    `one_way_light_time_min` is the delay: 1.3 s at the Moon, 22 minutes at
+    Mars, 35 at the main belt.
 
 WHAT IS DERIVED AND WHAT IS ASSERTED.  A row asserts the things a mission
 measures — a distance, a mass, a radius, a rotation period, an illumination
@@ -77,11 +80,16 @@ def solar_array_mass_factor(au: float) -> float:
     Exactly r², because flux is 1/r² and a panel's output is proportional to
     the flux on it.
 
-    ⚠️  A LOWER BOUND on the penalty, and the error grows with distance.  Cells
-    beyond ~3 AU also lose efficiency to low-intensity low-temperature effects
-    that this does not model: Juno's arrays are 60 m2 for 486 W at Jupiter,
-    which is worse than r² alone predicts.  Inside 1 AU the factor is below 1
-    and the neglected term is thermal derating, which pushes the other way.
+    ⚠️  The GEOMETRIC factor only.  Far from the Sun cells also see low-
+    intensity, low-temperature, radiation and operating-point effects that
+    depend on the cell and the array, partly offset by higher voltage when cold
+    (JPL D-101316, sec. 4.2.2); this does not model them.  Juno's design gives
+    486 W at Jupiter orbit insertion against 15 kW theoretical at 1 AU (Bolton
+    & Jun, slide 6), and its 2016 press kit more than 60 m2, about 14 kW at 1 AU
+    and 500 W at Jupiter (p. 11); r² alone takes those 1 AU figures to 554 and
+    517 W at 5.2044 AU, the Trojan row's distance (General_Research rc-943).
+    Inside 1 AU the factor is below 1 and the neglected term is thermal
+    derating, which pushes the other way.
     """
     return float(au) * float(au)
 
@@ -99,9 +107,12 @@ def blackbody_temp_k(au: float) -> float:
 def one_way_light_time_min(range_au: float) -> float:
     """One-way light time over `range_au`, in minutes.
 
-    Double it for a command round trip.  Past about a light-second a human
-    cannot close a control loop, which is the whole argument for the autonomy
-    line in `operational_costs`.
+    Double it for a command round trip.  Delay degrades teleoperation by task,
+    update rate and control design rather than at one threshold: in a NASA
+    simulated lunar traverse, 4 s of added communication latency cut drivers'
+    average speed including stops from 3.24 to 2.56 km/h (NASA/TM-20240001217,
+    pp. 29-30).  The autonomy line in `operational_costs` is a scenario argued
+    on its own, not from a light-second limit (General_Research rc-899).
     """
     return float(range_au) * (AU_LIGHT_TIME_S / 60.0)
 
@@ -200,7 +211,12 @@ ENVIRONMENTS_REFERENCE: List[dict] = [
          "'Maximum eclipse of 72 minutes'), so ~1.2% of the year averaged "
          "over it.  Full sun the rest of the time, which is why "
          "GEO arrays are sized on end-of-life radiation damage rather than on "
-         "eclipse."),
+         "eclipse.  dark_period_hr here, 0.29 h, is that annual-average "
+         "fraction times the 23.93 h day, a cycle-equivalent and not an "
+         "eclipse: a battery is sized on the longest one, the 72-minute "
+         "maximum, which NOAA's GOES-R design data book applies to its battery "
+         "energy balance.  At 100 W that is 120 Wh against the 28.7 Wh the "
+         "column gives (General_Research rc-876)."),
     _env("Sun-Earth L2", "libration_point",
          0.9933, 1.0100, 1.0267, None, 0.0, 0.010_03,
          "1.5 million km anti-sunward.  A halo orbit there is chosen so the "
@@ -214,13 +230,20 @@ ENVIRONMENTS_REFERENCE: List[dict] = [
          "orbit is selected for near-continuous illumination; eclipses are "
          "rare and under 90 minutes.  The reference is Gateway's 9:2 L2 Southern NRHO, 6.56 days on average, whose lunar eclipses 'last less than 90 minutes' and whose 15-year trajectory avoids Earth eclipses but for two partial events in years 14 and 15 (McGuire, McCarty & Burke, NASA/TM-2020-220481, sec. 3.1, p. 5).  0.01 is one sub-90-minute lunar eclipse per orbit, rounded (90 min / 6.56 d = 0.0095), not a duty average over the 15 years, and leaves those two Earth eclipses out (General_Research rc-747).  Cheap to hold, cheap to power - the same "
          "two properties that make it the cislunar depot orbit in "
-         "DELTA_V_REFERENCE."),
+         "DELTA_V_REFERENCE.  Its max_earth_range_au, 0.00257 AU (384,467 km), "
+         "is the nominal Earth-Moon distance (NASA Moon Fact Sheet, semimajor "
+         "axis 384,400 km), not a maximum, and the three lunar rows below share "
+         "it: the Moon's representative apogee is 405,500 km, and at departure "
+         "from this NRHO the Earth range is 418,742 km, 8.9% above the column "
+         "(NASA/TM-2020-220481, Table 6-2, p. 18), 1.397 s one way against "
+         "1.282 (General_Research rc-898)."),
     _env("Low lunar orbit (100 km)", "cislunar",
          0.9833, 1.0000, 1.0167, 1.965, 0.40, 0.002_57,
          "118-min period, ~40% of it behind the Moon.  0.40 is the zero-beta-angle case for a circular 100 km orbit with a cylindrical shadow, asin(1737.4 / 1837.4) / pi = 0.3945 on the NASA Moon Fact Sheet's 1,737.4 km mean radius; at higher beta angles it falls, so this is a worst-case scenario, not an average (General_Research rc-744).  Worse than LEO for both "
          "dark period and duty cycle, and unlike LEO there is no atmosphere "
          "below to drag a dead spacecraft down: LLO orbits are also unstable "
-         "against lunar mascons and need station-keeping."),
+         "against lunar mascons and need station-keeping.  Earth range is the "
+         "nominal Earth-Moon distance, not a maximum (General_Research rc-898)."),
     _env("Lunar surface (equatorial)", "moon_surface",
          0.9833, 1.0000, 1.0167, 708.7, 0.50, 0.002_57,
          "The 29.53-day synodic day, half of it night: a 354-HOUR dark period. "
@@ -228,7 +251,9 @@ ENVIRONMENTS_REFERENCE: List[dict] = [
          "Wh/kg in OPERATIONAL_COSTS is 341 kg of battery to keep a 100 W load "
          "alive through one night.  This single row is the reason lunar surface "
          "power architectures reach for fission rather than for solar.  Mass "
-         "7.346e22 kg, mean radius 1,737.4 km (NASA Moon Fact Sheet).",
+         "7.346e22 kg, mean radius 1,737.4 km (NASA Moon Fact Sheet).  Earth "
+         "range is the nominal Earth-Moon distance, not a maximum "
+         "(General_Research rc-898).",
          mass_kg=7.346e22, mean_radius_m=1_737_400.0),
     _env("Lunar surface (polar ridge)", "moon_surface",
          0.9833, 1.0000, 1.0167, 708.7, 0.14, 0.002_57,
@@ -238,12 +263,17 @@ ENVIRONMENTS_REFERENCE: List[dict] = [
          "Mazarico et al. 2011).  The reason every lunar south-pole "
          "architecture wants the same handful of ridges - and note that the "
          "ICE is in the crater below, permanently shadowed, so the power and "
-         "the water are not in the same place.  Under review: for Site 1 on "
-         "the Shackleton-de Gerlache ridge, LOLA modelling gives 67-71% "
-         "average illumination and 13-22 day worst shadows at 1 m above the "
-         "surface, 83-89% and 4-8 days at 5 m (Barker et al. 2021, PSS 203, "
-         "Table 2): height and site matter more than one row can carry "
-         "(General_Research rc-335).",
+         "the water are not in the same place.  For Site 1 on the "
+         "Shackleton-de Gerlache ridge, LOLA modelling gives 67-71% average "
+         "illumination and 13-22 day worst shadows at 1 m above the surface, "
+         "83-89% and 4-8 days at 5 m (Barker et al. 2021, PSS 203, Table 2, "
+         "1st- and 99th-percentile figures across its regions of interest).  "
+         "The 0.14 sits inside the 5 m case, so the row is a SCENARIO for an "
+         "array about 5 m up on a good site; at 1 m the eclipse fraction is "
+         "about twice it.  The 99.2 h dark period is 0.14 of the synodic day, "
+         "a cycle-equivalent, where the worst continuous shadow at 5 m is "
+         "4-8 days (General_Research rc-335).  Earth range is the nominal "
+         "Earth-Moon distance, not a maximum (General_Research rc-898).",
          mass_kg=7.346e22, mean_radius_m=1_737_400.0),
 
     # THE 0.50 ON EVERY SMALL BODY (the low-dv NEA, Bennu, Ryugu, Eros, Didymos,
@@ -276,7 +306,12 @@ ENVIRONMENTS_REFERENCE: List[dict] = [
          "operating there: a tossed pebble leaves.  Under review: the OLA "
          "shape model gives a 242.22 m mean radius (Daly et al. 2020, Sci. "
          "Adv. 6, Table 1), 0.93% below, though its text puts OLA 41 cm "
-         "below SPC; the definition is unresolved (General_Research rc-333).",
+         "below SPC; the definition is unresolved (General_Research rc-333).  "
+         "Perihelion, semimajor axis and aphelion are Lauretta et al. 2015 "
+         "(MAPS 50) Table 2, JPL solution 85, epoch 2011 January 1.0 TDB "
+         "(0.89689436 / 1.126391026 / 1.355887692 AU), rounded; solar flux is "
+         "taken at the semimajor axis and the Earth range is the two "
+         "aphelia summed, a geometric upper bound (General_Research rc-932).",
          mass_kg=7.329e10, mean_radius_m=244.5),
     _env("162173 Ryugu", "neo",
          0.9633, 1.1896, 1.4159, 7.633, 0.50, 2.4326,
@@ -288,32 +323,54 @@ ENVIRONMENTS_REFERENCE: List[dict] = [
          "(Yokoyama et al. 2023, Science 379, eabn7850).  That is the empirical "
          "basis for water being present, not for a resource yield or its "
          "extraction cost; Watanabe et al. predates the return and gives only "
-         "the physical parameters (General_Research rc-545).",
+         "the physical parameters (General_Research rc-545).  Perihelion, "
+         "semimajor axis and aphelion are Wada et al. 2018 (PEPS 5:82) Table "
+         "1, p. 3, JPL Horizons data of 2017-05-16 (0.963308109 / 1.189600822 "
+         "/ 1.4158935346 AU), rounded; solar flux is taken at the semimajor "
+         "axis and the Earth range is the two aphelia summed, a geometric "
+         "upper bound (General_Research rc-933).",
          mass_kg=4.50e11, mean_radius_m=448.0),
     _env("433 Eros", "neo",
          1.1334, 1.4583, 1.7832, 5.270, 0.50, 2.7999,
          "NEAR Shoemaker orbited it for a year and landed on it in 2001.  Mass "
-         "6.687e15 kg, mean radius 8.42 km (Yeomans et al. 2000, Science).  "
+         "6.687e15 kg (Yeomans et al. 2000, Science 289, Table 1), mean "
+         "radius 8.42 km, the radius of a sphere with Yeomans's 2503 km3 "
+         "shape-model volume (8,423 m).  "
          "Four orders of magnitude more massive than Bennu, and the derived "
          "10.3 m/s escape velocity is the difference between anchoring and "
-         "merely parking - the largest S-type in easy reach.",
+         "merely parking - the largest S-type in easy reach.  The derived "
+         "surface gravity and escape speed are nonrotating-sphere "
+         "benchmarks, not local values: on the real shape, effective surface "
+         "gravity runs 2.4-5.5 mm/s2, 4.6 area-averaged (Thomas et al. 2002, "
+         "Icarus 155, Table I), and escape along the local normal 3.1-17.2 "
+         "m/s (Yeomans et al. 2000); the spherical 6.3 mm/s2 is 14% above "
+         "that local maximum (General_Research rc-890).",
          mass_kg=6.687e15, mean_radius_m=8_420.0),
     _env("65803 Didymos", "neo",
-         1.0128, 1.6443, 2.2758, 2.260, 0.50, 3.2925,
+         1.0133, 1.6427, 2.2721, 2.260, 0.50, 3.2888,
          "DART hit its moonlet Dimorphos in 2022 and moved it, and Hera "
-         "arrives in 2026 to measure what that did.  Mass 5.28e11 kg, mean "
-         "radius 390 m: neither figure is in Daly et al. 2023 (Nature), whose "
-         "Table 1 gives (5.6 ± 0.5)e11 kg for the binary system (Dimorphos "
-         "~4.3e9 of it) and a 761 ± 26 m volume-equivalent diameter (radius "
-         "380.5 m).  Both cells sit inside that 1-sigma and their own source "
-         "is not recorded, so both are ESTIMATES of the primary, with no stated "
-         "method, epoch or radius convention, beside Daly's system values "
-         "(General_Research rc-596).  ⚠️  The 2.26-hour rotation "
+         "is there in 2026 to measure what that did: ESA dates a Hera "
+         "stereo pair of Didymos to 6 November 2026, from 29.7 km (ESA "
+         "Hera mission update, 19 Nov 2026; General_Research rc-884).  Primary "
+         "mass 5.257e11 kg: the DART-era binary mass, (5.3 ± 0.2)e11 kg "
+         "(Naidu et al. 2024, in Richardson et al. 2024, PSJ, Table 2, p. 3), "
+         "less Dimorphos's ~4.3e9 kg (Daly et al. 2023, Nature, Table 1); "
+         "the subtraction is this row's.  Mean radius 365 m, half the 730 ± "
+         "17 m volume-equivalent diameter (Barnouin et al. 2024, same "
+         "table).  Until data contract 1.30.0 the row carried 5.28e11 kg and "
+         "390 m, the pre-encounter NASA table's total system mass, (5.278 ± "
+         "0.54)e11 kg, and 780 m primary diameter (Patterson 2019, NTRS) "
+         "(General_Research rc-596, rc-883).  Perihelion, semimajor axis and "
+         "aphelion are ESA NEOCC's solution at MJD 61200, computed 2026-07-30 "
+         "(1.013349 / 1.64271 / 2.27207 AU), rounded; until 1.30.0 they were "
+         "1.0128 / 1.6443 / 2.2758 AU with no solution cited.  Solar flux is "
+         "taken at the semimajor axis and the Earth range is the two aphelia "
+         "summed, a geometric upper bound (General_Research rc-931).  ⚠️  The 2.26-hour rotation "
          "puts its equator within a few percent of the spin barrier, so "
          "effective gravity there is near zero and the derived escape velocity "
          "is an upper bound.  A factor of 5 in flux between perihelion and "
          "aphelion, the widest band in this table.",
-         mass_kg=5.28e11, mean_radius_m=390.0),
+         mass_kg=5.257e11, mean_radius_m=365.0),
 
     # ═════════════════════════════════════════════════════════════════════════
     # Mars system
@@ -329,11 +386,19 @@ ENVIRONMENTS_REFERENCE: List[dict] = [
          1.3814, 1.5237, 1.6660, 24.66, 0.50, 2.6827,
          "The sol is 24.66 h, NASA's mean solar day of 24.6597 h (Mars Fact Sheet), so the night is a manageable 12 - the one "
          "planetary surface in this table where solar power is routine.  "
-         "⚠️  What this row does NOT carry is dust: a global storm cut "
-         "Opportunity's array output by over 99% and ended the mission, and "
-         "Mars surface flux at the panel runs 40-60% of the orbital figure "
-         "even on a clear day (Appelbaum & Flood, NASA TM-102299).  Size for "
-         "the storm, not for the geometry.  Mass 6.4169e23 kg, mean radius "
+         "⚠️  What this row does NOT carry is the atmosphere.  Its solar "
+         "flux and array mass factor are top-of-atmosphere, Sun-normal "
+         "figures from distance alone.  At the ground, Appelbaum & Flood "
+         "give Viking 1's (22.3 N) daylight-average horizontal irradiance as "
+         "250, 292 and 308 W/m2 at optical depths 0.65, 0.4 and 0.5, or "
+         "139-162 W/m2 over the whole sol (NASA TM-102299, Table IV); panel "
+         "output needs a site, solar angle, opacity, orientation and "
+         "averaging interval that this row does not have (General_Research "
+         "rc-1006).  Dust: in July 2007 storms blocked 99% of direct "
+         "sunlight at Opportunity, whose arrays fell from about 700 Wh a sol "
+         "to 128 (JPL); the 2018 global storm left it 21 Wh on sol 5111, 10 "
+         "June, and NASA declared the mission over on 13 February 2019 "
+         "(General_Research rc-1007).  Size for the storm, not for the geometry.  Mass 6.4169e23 kg, mean radius "
          "3,389.5 km (NASA Mars Fact Sheet).  The 0.50 is a typical mid-latitude mission's, about 50% of a ~25 h cycle under illumination (Rucker, Mars Surface Power Generation Challenges and Considerations, NASA NTRS 20230015763, p. 2), and the 12.33 h dark period follows from it: a mid-latitude scenario, not a value for every latitude and season (General_Research rc-751).",
          mass_kg=6.4169e23, mean_radius_m=3_389_500.0),
     _env("Phobos", "moon_surface",
@@ -343,20 +408,22 @@ ENVIRONMENTS_REFERENCE: List[dict] = [
          "sigma (Guo et al. 2026, MNRAS 548, stag578, Table 3), over G = "
          "6.67430e-11; 1.0659e16 kg, an estimate, until data contract 1.26.0 "
          "(General_Research rc-331).  JPL's satellite table gives GM 0.0007087 "
-         "km3/s2, 1.0618e16 kg, on an older ephemeris.  Mean radius 11.267 "
-         "km, an ESTIMATE: it is not printed in the two sources this note "
-         "cited for it until 0.12.6.  The NASA Mars Fact "
+         "km3/s2, 1.0618e16 kg, on an older ephemeris.  Mean radius 11.08 "
+         "km, the equivalent-volume sphere of Ernst et al.'s SPC shape model "
+         "(2023, Earth Planets Space 75:103, Table 5, ± 0.04 km), the "
+         "volume-equivalent convention the other small bodies here use; until "
+         "data contract 1.30.0 it was 11.267 km, Quillen et al. 2020's Table 1 "
+         "figure, of unstated derivation (General_Research rc-587).  The NASA Mars Fact "
          "Sheet gives 10.6e15 kg and axes 13.0 x 11.4 x 9.1 km (geometric mean "
          "11.05 km).  Willner, Shi & Oberst 2014 (Planet. Space Sci. 102) give "
          "a mean radius of 10.993 km from their degree-45 shape model and a "
          "volume of 5,742 km3 (11.11 km for a sphere of equal volume), and use "
          "the radio-science GM of 0.7127e-3 km3/s2 (Andert et al. 2011), which "
-         "is 1.0678e16 kg.  The row's radius sits 1.4-2.5% above them.  The "
-         "derived 11.2 m/s escape velocity (11.3-11.4 m/s on Willner's "
-         "figures) and a Mars-orbit position make it "
+         "is 1.0678e16 kg.  The row's radius sits between those two.  The "
+         "derived 11.3 m/s escape velocity and a Mars-orbit position make it "
          "the cheapest large mass in the Mars system to work from - the "
          "argument behind every Phobos-first mission architecture.",
-         mass_kg=1.063725e16, mean_radius_m=11_267.0),
+         mass_kg=1.063725e16, mean_radius_m=11_080.0),
 
     # ═════════════════════════════════════════════════════════════════════════
     # Main belt.  Where the mass is, and where solar power stops being easy.
@@ -374,8 +441,12 @@ ENVIRONMENTS_REFERENCE: List[dict] = [
          "a propulsion problem."),
     _env("1 Ceres", "main_belt",
          2.5578, 2.7660, 2.9773, 9.074, 0.50, 3.9940,
-         "Dawn orbited it 2015-2018.  Mass 9.3835e20 kg, mean radius 469.73 km "
-         "(Russell et al. 2016, Science) - a third of the belt's entire mass "
+         "Dawn orbited it 2015-2018.  Mass 9.3835e20 kg (NASA PDS Small Bodies "
+         "Node, 1 Ceres target context v1.2), mean radius 469.73 km, the "
+         "equivalent spherical radius R of the Dawn Final shape (Raymond & "
+         "Roatsch, Ceres Coordinate System Description, 2018, Table 1); "
+         "Russell et al. 2016 (Science) gave 9.384e20 kg and 469.7 km at "
+         "their precision (General_Research rc-875) - a third of the belt's entire mass "
          "in one object, water-rich, and with a 516 m/s escape velocity that "
          "makes it the only main-belt body in this table where leaving costs "
          "real propellant.",

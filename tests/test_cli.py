@@ -83,6 +83,23 @@ def test_build_writes_the_seven_files(tmp_path, capsys):
     assert manifest["package_version"] == spacecost.__version__
     assert manifest["pipeline_version"] == spacecost.DATA_VERSION
     assert manifest["files"] == tables
+    assert manifest["fuel_quotes"] == {"mode": "reference"}
+
+
+def test_a_snapshot_build_names_its_snapshot_in_the_manifest(tmp_path):
+    """Two builds with one stamp and different fuel prices must not write the
+    same manifest: a snapshot build names the snapshot and its digest
+    (General_Research rc-874)."""
+    import json
+    from spacecost import quotes
+    seed = "fuel-2026-10-17"
+    assert main(["build", "-q", "-o", str(tmp_path), "--quotes", seed]) == 0
+    path = os.path.join(str(tmp_path), "transportation", "build_manifest.json")
+    with open(path, encoding="utf-8") as fh:
+        manifest = json.load(fh)
+    assert manifest["fuel_quotes"] == {
+        "mode": "snapshot", "snapshot": seed,
+        "snapshot_sha256": quotes.snapshot_sha256(seed)}
 
 
 def test_environment_reports_a_distance(capsys):

@@ -296,7 +296,8 @@ def test_the_summary_lifts_the_propellant_too():
     p = row["propellant_mass_per_kg_payload"]
     assert row["total_usd_per_kg_payload_to_segment_end"] == pytest.approx(
         launch * (1.0 + p) + row["in_space_prop_usd_per_kg_payload"], rel=1e-12)
-    assert row["total_usd_per_kg_payload_to_segment_end"] == pytest.approx(29_882.9, abs=0.1)
+    # 29,882.9 until data contract 1.30.0 moved LOX to $0.327/kg (rc-311).
+    assert row["total_usd_per_kg_payload_to_segment_end"] == pytest.approx(29_882.7, abs=0.1)
 
     # A segment with no burn lifts nothing extra.
     idle = summary[summary["propellant_mass_per_kg_payload"] == 0.0]

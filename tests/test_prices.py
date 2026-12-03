@@ -34,7 +34,8 @@ import pytest
 
 import spacecost
 from spacecost.config import SpacecostConfig
-from spacecost.prices import (_LIVE_BLENDS, fetch_yfinance_fuel_prices,
+from spacecost.prices import (_LIVE_BLENDS, _LIVE_OXIDISER,
+                              fetch_yfinance_fuel_prices,
                               merge_propellant_prices)
 from spacecost.propellants import _COMPONENTS, fuel_mass_fraction
 from spacecost.units import (LITRES_PER_BBL, LITRES_PER_GAL,
@@ -141,17 +142,22 @@ def test_a_bipropellant_moves_only_its_fuel_half(fake_yfinance):
     live = fetch_yfinance_fuel_prices(SpacecostConfig(use_yfinance=True))
     by_name = live.set_index("name")
 
+    fuel_quote = {
+        "heating_oil": _per_gal_to_per_kg(FAKE_QUOTES["HO=F"], "heating_oil"),
+        "natural_gas": _per_mmbtu_to_per_kg_ng(FAKE_QUOTES["NG=F"]),
+    }
+    proxy_of = {p["name"]: p["yfinance_proxy"]
+                for p in spacecost.PROPELLANTS_REFERENCE}
     for row_name, blend in _LIVE_BLENDS.items():
-        fuel_only = _per_gal_to_per_kg(FAKE_QUOTES["HO=F"], "heating_oil") \
-            if blend == "kerolox" else _per_mmbtu_to_per_kg_ng(FAKE_QUOTES["NG=F"])
+        fuel_only = fuel_quote[proxy_of[row_name]]
+        ox_cost = _COMPONENTS[_LIVE_OXIDISER[blend]]["cost_usd_per_kg"]
         frac = fuel_mass_fraction(blend)
-        want = (frac * fuel_only
-                + (1 - frac) * _COMPONENTS["LOX"]["cost_usd_per_kg"])
+        want = frac * fuel_only + (1 - frac) * ox_cost
         got = float(by_name.loc[row_name, "live_cost_usd_per_kg"])
         assert got == pytest.approx(want, rel=1e-12), row_name
         # And the blended price must sit between the two components, which is
         # the property a weighting error breaks even when the algebra is right.
-        lo, hi = sorted((fuel_only, _COMPONENTS["LOX"]["cost_usd_per_kg"]))
+        lo, hi = sorted((fuel_only, ox_cost))
         assert lo <= got <= hi, row_name
 
 

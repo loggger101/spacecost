@@ -199,8 +199,8 @@ from:
 | the row that needed it | what it says | what `environments` adds |
 |---|---|---|
 | `Power system specific mass` | 60 W/kg, *at 1 AU* | `solar_array_mass_factor`: r², so **7.3x** at the main belt |
-| `Energy storage usable specific energy` | 104 usable Wh/kg | `dark_period_hr`: the hours you multiply by watts |
-| `Autonomous mining control & AI (NRE)` | $200M, because you cannot teleoperate | `one_way_light_time_min`: 1.3 s at the Moon, 22 min at Mars, 35 at the belt |
+| `Energy storage usable specific energy` | 104 usable Wh/kg | `dark_period_hr`: the hours you multiply by watts (for GEO, the 72-minute eclipse in its note; the column is a seasonal average) |
+| `Autonomous mining control & AI (NRE)` | $200M, a scenario for local autonomy | `one_way_light_time_min`: 1.3 s at the Moon, 22 min at Mars, 35 at the belt; how much delay degrades teleoperation depends on the task |
 
 The eclipse **fraction** was already in the tables; what sizes a battery is the
 dark **period**, and the two barely move together. A 38% eclipse on a 93-minute
@@ -236,7 +236,7 @@ questions somebody costing a mission actually asks:
 ```python
 >>> import spacecost
 >>> spacecost.delivered_cost_usd_per_kg("lunar_surface")
-48226.89...
+48226.75...
 >>> spacecost.delivery_mass_ratio("lunar_surface")  # kg in LEO per kg landed
 5.279...
 >>> spacecost.downleg_cost_usd_per_kg("cislunar")
@@ -668,7 +668,7 @@ build` rebuilds the whole thing.
 These tables were built over fourteen releases as **Module 3 of
 [economicspace](https://github.com/loggger101/economicspace)**, an asteroid
 mining profitability pipeline, and extracted at `pipeline_version` 1.14.0
-(commit `b0b18b2`; the contract is 1.28.0 as of this release). Two thirds of
+(commit `b0b18b2`; the contract is 1.31.0 as of this release). Two thirds of
 that module was annotated reference data and nothing in its schema knows what
 an asteroid is, which is the argument for splitting it out: a launch price is
 useful to anyone costing a mission. economicspace consumes this package as its

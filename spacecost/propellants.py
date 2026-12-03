@@ -232,14 +232,14 @@ _THRUSTER_SYSTEMS = {
     "Krypton  (Hall)":          (35.0, 0.45, "continuous"),  # SPT-140 body; Kr ~85% of Xe thrust and ~10 pts less efficient are ASSUMPTIONS, the modified SPT-140PM paper a comparator only (rc-658)
     "Argon  (Hall / ion)":      (40.0, 0.40, "continuous"),  # same body again; Ar lower still
     "Argon  (Hall / ion, cryogenic)": (40.0, 0.40, "continuous"),
-    "Iodine  (Hall / gridded)": (60.0, 0.45, "continuous"),  # see the iodine caveat above
+    "Iodine  (Hall / gridded)": (60.0, 0.45, "continuous"),  # see the iodine caveat above; a scale-up SCENARIO: the flown NPT30-I2 is 1.2 kg with propellant at ~1.3 mN, ~923 kg/N for the whole CubeSat system (Rafalskyi et al. 2021, pp. 412-413) (rc-573)
     "Water  (gridded ion / ECR)": (80.0, 0.35, "continuous"),  # ECR ion; water is hard to ionise cleanly
     "Water  (electrothermal / resistojet)": (10.0, 0.75, "continuous"),  # resistojet: high thrust density, low Isp
-    "Hydrazine arcjet":         ( 6.0, 0.35, "continuous"),  # MR-509 1.5 kg / 258 mN
+    "Hydrazine arcjet":         ( 6.0, 0.35, "continuous"),  # Aerojet: MR-509 1.4 kg with cable at 213-254 mN, MR-510 1.6 kg with cable at 222-258 mN (6.2 kg/N at its top); 6.0 is a rounded SCENARIO (rc-958)
     "Mercury ion  (RETIRED)":   (54.0, 0.65, "continuous"),  # gridded-ion class
     "Nuclear electric  (NEP, xenon)": (54.0, 0.70, "continuous"),
     "VASIMR  (argon, variable Isp)":  (53.0, 0.50, "continuous"),  # ~300 kg / 5.7 N, no recorded source or mass boundary (rc-661)
-    "MPD  (lithium magnetoplasmadynamic)": (40.0, 0.40, "continuous"),
+    "MPD  (lithium magnetoplasmadynamic)": (40.0, 0.40, "continuous"),  # SCENARIO; NASA/TP-20260001499's 200 kg at 1 MWe, 4,000-7,000 s at ~60%, is 6.5-11.4 kg/N, a concept (rc-968)
     # ── Concepts.  UNANCHORED, and they are here so the guard below cannot be
     # satisfied by silence.  Both are gated out of the default search by
     # `operational_propellants_only`; if you ever ungate them, these two
@@ -251,9 +251,14 @@ _THRUSTER_SYSTEMS = {
     "Direct fusion drive":      (2_000.0, 0.50, "continuous"),
     "Antimatter-catalysed":     (2_000.0, 0.50, "continuous"),
     # ── Replicated: thrust per EMITTER, so mass is linear in thrust forever ──
-    "Electrospray  (ionic liquid)": (10_000.0, 0.65, "replicated"),  # TILE-3 ~100 µN/kg-class; generous end
-    "FEEP  (indium field emission)": (2_500.0, 0.60, "replicated"),  # Enpulsion IFM Nano 0.35 mN / 0.9 kg
-    "PPT  (PTFE pulsed plasma)":     (5_000.0, 0.08, "replicated"),  # EO-1 PPT 860 µN / 4.9 kg; PPT efficiency is 5-13%
+    # Electrospray and FEEP moved at data contract 1.31.0 (rc-955, rc-956,
+    # rc-953): each efficiency is now computed from one cited thrust, Isp and
+    # input-power point, F * Isp * g0 / (2 P), where 0.65 and 0.60 were paired
+    # with no point.  The kg/N are whole-module ratios (head, PPU and
+    # propellant), which the pipeline's separate PPU term counts again.
+    "Electrospray  (ionic liquid)": (4_444.0, 0.18, "replicated"),  # Accion TILE-3: 2 kg wet / 450 µN; 450 µN, 1,650 s at 20 W is 0.182 (NASA SoA 2021, Table 4-8). Was 10,000 and 0.65 (rc-955, rc-956)
+    "FEEP  (indium field emission)": (2_500.0, 0.20, "replicated"),  # IFM Nano 0.9 kg wet / 350 µN = 2,571, rounded (0.670 kg dry, 1,914; ENP2018-001 F.1, p. 2) (rc-952); 0.25 mN at 5,000 s on ~30 W is 0.204 (Krejci et al. 2018, p. 3). Was 0.60 (rc-953)
+    "PPT  (PTFE pulsed plasma)":     (5_000.0, 0.08, "replicated"),  # head-only SCENARIO below EO-1's integrated 4.95 kg (two heads, energy storage, electronics) at 860 µN s per pulse and 1 Hz, 5,756 kg/N (rc-951); PPT efficiency is 5-13%
 }
 
 
@@ -448,23 +453,34 @@ def _blend(of_ratio: float, fuel: dict, ox: dict) -> dict:
 # build the combined propellant rows below.  Values verified May 2026
 # against the cited authoritative sources.
 #
-#   RP-1       Haltermann Solutions / SpaceInsider, typical $2-3/kg in bulk
+#   RP-1       Haltermann Solutions / SpaceInsider, typical $2-3/kg in bulk.
+#              Comparator: DLA's FY2026 standard, $10.62/US gal (~$3.46/kg at
+#              0.810 kg/L), a DoD price with DLA overhead; RP-1 keeps the
+#              commercial figure, as hydrazine does (General_Research rc-312).
 #   LH2        NASA contract pricing 2024-25, ~$6/kg base + handling overhead
 #   LCH4       ~$400/tonne, a liquefied-product midpoint of the World Bank Pink
 #              Sheet's 2025 means: hub-gas content ~$0.19/kg, delivered liquid
 #              (Japan LNG) ~$0.63/kg.  2025 dollars.
-#   LOX        DLA Energy Aerospace Standard Prices FY2025 (effective Oct 1
-#              2024): propellant oxygen $335.89 per short ton = $0.37/kg; a
-#              second NSN prints $322.28 = $0.355/kg.  Oct-2024 dollars.
-#   N2O4       DOD Aerospace Standard Prices FY20 reference
-#   MMH        DOD Aerospace Standard Prices FY20 reference
+#   LOX        DLA Energy Aerospace Standard Prices FY2026 (effective Oct 1
+#              2025), attachment p. 2: propellant oxygen $296.77 per short ton
+#              = $0.327/kg (NSNs 9135009652527 / 9135016653259); the second
+#              NSN pair prints $319.64 = $0.352/kg.  Oct-2025 dollars.  Until
+#              data contract 1.30.0, FY2025's $335.89 for the same NSNs,
+#              $0.37/kg (General_Research rc-311).
+#   N2O4       DLA Energy Aerospace Standard Prices FY2026 (effective Oct 1
+#              2025), attachment p. 2: N2O4 MON-3 $95.53/lb = $210.61/kg.
+#   MMH        the same schedule: MMH $219.10/lb = $483.03/kg.  Both DoD
+#              standard prices, which include DLA's procurement overhead.
+#              Until data contract 1.30.0 they were a DOD FY20 list's $35 and
+#              $100/kg, a list that can no longer be found (General_Research
+#              rc-326).  Every NTO blend moves with them.
 #   Hydrazine  commercial ~$75.8/kg: Space Insider, "How Much Does Rocket Fuel
 #              Really Cost?" (J. Seibert, Jun 13 2023), not an AIAA paper.  The
 #              $30.5/kg once quoted beside it as a DOD FY20 standard price is,
 #              in that article, the Defense Working Capital Fund price of LH2,
-#              not hydrazine.  The FY20 list can no longer be found.  DLA FY2025 (Oct 1 2024)
-#              is quoted in the rows' notes as the government price: MMH
-#              ~$497/kg, NTO MON-3 ~$235/kg, hydrazine ~$365/kg.  Not used.
+#              not hydrazine.  The FY20 list can no longer be found.  DLA's
+#              hydrazine standard is quoted in its row's notes as the
+#              government price and not used.
 #   Xenon      INL/RPT-23-75203, ~$60/L in Q1 2023 = $10,243/kg at STP; the
 #              $10,000/kg kept here is Q1-2023 dollars, 2.4% under it.
 #              Density: NSTAR/Dawn supercritical storage ~2.0 g/cm³
@@ -479,7 +495,11 @@ def _blend(of_ratio: float, fuel: dict, ox: dict) -> dict:
 #   UDMH       Wikipedia / Astronautix, Proton and Long March heritage.
 #              ~$80/kg; Chinese and Russian production, no Western market.
 #   Aerozine-50 50/50 UDMH-hydrazine by mass, Titan / Apollo SPS.
-#   HTP-98     98% hydrogen peroxide.  Bulk ~$5/kg, UNSOURCED since 1.17.1: it
+#   HTP-98     98% hydrogen peroxide.  $65/kg since data contract 1.30.0:
+#              Epic Aerospace's listed price for 98% HTP (Capabilities page),
+#              minimum order 280 kg, shipping of $3,500-8,500 extra and not in
+#              the figure (General_Research rc-319).  Before that, bulk ~$5/kg,
+#              UNSOURCED since 1.17.1: it
 #              was cited to "Evonik / Peroxide Propulsion propellant-grade
 #              quotes 2024" on peroxidepropulsion.com, which no longer carries
 #              them (the domain now serves unrelated content), and no
@@ -499,7 +519,11 @@ def _blend(of_ratio: float, fuel: dict, ox: dict) -> dict:
 #              Xe and about 10× more abundant in air.  Stored supercritical at
 #              ~18 MPa, ρ ≈ 0.55 kg/L; much worse than Xe, which is why the
 #              tank term matters here.
-#   Iodine     ~$60/kg technical grade.  ρ 4.93 kg/L as a SOLID at ambient
+#   Iodine     ~$73/kg, the 2025 crystal spot average (USGS Mineral
+#              Commodity Summaries 2026, Iodine, p. 2); SQM's average sales
+#              price was $73.4/kg in Q2 2026.  A market price, not a
+#              propellant-grade quote.  An unsourced ~$60 until data contract
+#              1.30.0 (General_Research rc-292).  ρ 4.93 kg/L as a SOLID at ambient
 #              pressure: the densest storable electric propellant known.
 #   Water      Spaceflight-grade deionised, ~$2/kg delivered.  The only entry
 #              in this table an asteroid can supply.
@@ -557,9 +581,9 @@ _COMPONENTS = {
     "RP-1":      {"density_kg_per_L": 0.810, "cost_usd_per_kg":      2.50, "storage_class": "storable_liquid"},
     "LH2":       {"density_kg_per_L": 0.0708,"cost_usd_per_kg":     10.00, "storage_class": "deep_cryogen"},   # base + handling
     "LCH4":      {"density_kg_per_L": 0.422, "cost_usd_per_kg":      0.40, "storage_class": "mild_cryogen"},   # ~$400/tonne, see above
-    "LOX":       {"density_kg_per_L": 1.141, "cost_usd_per_kg":      0.37, "storage_class": "mild_cryogen"},
-    "N2O4":      {"density_kg_per_L": 1.450, "cost_usd_per_kg":     35.00, "storage_class": "storable_liquid"},
-    "MMH":       {"density_kg_per_L": 0.870, "cost_usd_per_kg":    100.00, "storage_class": "storable_liquid"},
+    "LOX":       {"density_kg_per_L": 1.141, "cost_usd_per_kg":     0.327, "storage_class": "mild_cryogen"},
+    "N2O4":      {"density_kg_per_L": 1.450, "cost_usd_per_kg":    210.61, "storage_class": "storable_liquid"},   # DLA FY2026 MON-3
+    "MMH":       {"density_kg_per_L": 0.870, "cost_usd_per_kg":    483.03, "storage_class": "storable_liquid"},   # DLA FY2026
     "Hydrazine": {"density_kg_per_L": 1.010, "cost_usd_per_kg":     75.00, "storage_class": "storable_liquid"},  # DOD ref + handling
     "Xenon":     {"density_kg_per_L": 1.868, "cost_usd_per_kg": 10_000.00, "storage_class": "supercritical_gas", "pressure_mpa": 10.0},
     # v1.10.0.  Argon used to be ONE component carrying liquid-argon density
@@ -617,10 +641,10 @@ _COMPONENTS = {
     # ── v1.9.0 additions ─────────────────────────────────────────────────────
     "UDMH":      {"density_kg_per_L": 0.793, "cost_usd_per_kg":     80.00, "storage_class": "storable_liquid"},
     "Aerozine50":{"density_kg_per_L": 0.903, "cost_usd_per_kg":     90.00, "storage_class": "storable_liquid"},
-    "HTP-98":    {"density_kg_per_L": 1.431, "cost_usd_per_kg":      5.00, "storage_class": "storable_liquid"},
+    "HTP-98":    {"density_kg_per_L": 1.431, "cost_usd_per_kg":     65.00, "storage_class": "storable_liquid"},
     "GN2":       {"density_kg_per_L": 0.302, "cost_usd_per_kg":      1.00, "storage_class": "supercritical_gas", "pressure_mpa": 30.0},
     "Krypton":   {"density_kg_per_L": 0.872, "cost_usd_per_kg": float(band_centre(KRYPTON_USD_PER_KG_LOW, KRYPTON_USD_PER_KG_HIGH)), "storage_class": "supercritical_gas", "pressure_mpa": 18.0},
-    "Iodine":    {"density_kg_per_L": 4.930, "cost_usd_per_kg":     60.00, "storage_class": "sublimating_solid"},
+    "Iodine":    {"density_kg_per_L": 4.930, "cost_usd_per_kg":     73.00, "storage_class": "sublimating_solid"},
     "Water":     {"density_kg_per_L": 1.000, "cost_usd_per_kg":      2.00, "storage_class": "benign_liquid"},  # $2/kg a scenario (rc-577)
     "ASCENT":    {"density_kg_per_L": 1.470, "cost_usd_per_kg":    500.00, "storage_class": "storable_liquid"},
     "APCP":      {"density_kg_per_L": 1.800, "cost_usd_per_kg":     15.00, "storage_class": "solid_motor"},
@@ -821,6 +845,12 @@ PROPELLANTS_REFERENCE: List[dict] = [
         "yfinance_proxy":        "natural_gas",   # CH4 tracks NG=F (Henry Hub)
         "reference_year":        _REF_YEAR_PROP,
         "notes": "Raptor (Starship) & BE-4 (Vulcan / New Glenn) engines.  "
+                 "Comparator for the 380 s: DLR's RPA model of Raptor 2 RVAC "
+                 "gives 368.5 s at O/F 3.4 and 365.9 s at this row's 3.6 "
+                 "(Herberhold et al., CEAS Space J. 18, 2026, Table 2), on "
+                 "assumed chamber and nozzle figures, since SpaceX publishes "
+                 "none; a model, not a measurement, so 380 s stays "
+                 "(General_Research rc-329).  "
                  "Vac Isp 380 s is SpaceX's Raptor upper-stage engine (2,940 kN) "
                  "as tabulated in Kim, Jung & Kim, J. Korean Soc. Propulsion "
                  "Eng. 17(6), 2013, Table 3, a 2013 development figure; "
@@ -854,13 +884,15 @@ PROPELLANTS_REFERENCE: List[dict] = [
                  "(OMS, RCS, OSIRIS-REx propulsion).  Vac Isp 321 s, the best "
                  "hot-fire on record, a 490 N engine at area ratio 286:1; 309 s "
                  "at 44:1 (Schoenman 1992), and the Shuttle OMS ran 313 s (Thapa "
-                 "2023).  Pricing from DOD FY20 "
-                 "standards (MMH $100/kg, NTO $35/kg), a list that can no longer "
-                 "be found to re-check.  DLA's FY2025 Aerospace Standard Prices "
-                 "(effective Oct 1 2024) are MMH $225.40/lb (~$497/kg) and NTO "
-                 "MON-3 $106.42/lb (~$235/kg): DoD prices including DLA "
-                 "overhead, quoted as the government comparison and not used "
-                 "for the value.  Comparator: DLA's FY2026 standard prices, MMH $219.10/lb and MON-3 $95.53/lb, are $313.41/kg at this O/F, 5.3x the FY2020 fallback; a DoD standard, not a delivered commercial price (General_Research rc-326).  Component densities MMH 0.870 and N2O4 1.450 kg/L are DoD Manual 4145.26's 0.87 and 1.45 at 20 C (Appendix 2, Table AP2.T18, p. 214) (General_Research rc-676).",
+                 "2023).  Pricing is DLA's FY2026 Aerospace Standard Prices "
+                 "(effective Oct 1 2025, attachment p. 2), MMH $219.10/lb "
+                 "(~$483/kg) and NTO MON-3 $95.53/lb (~$211/kg), $313.41/kg at "
+                 "this O/F: DoD standard prices including DLA overhead, not a "
+                 "delivered commercial quote.  Until data contract 1.30.0 the "
+                 "row used a DOD FY20 list's MMH $100/kg and NTO $35/kg, "
+                 "$59.53/kg, a list that can no longer be found to re-check; "
+                 "FY2025's schedule had MMH $225.40/lb and MON-3 $106.42/lb "
+                 "(General_Research rc-326).  Component densities MMH 0.870 and N2O4 1.450 kg/L are DoD Manual 4145.26's 0.87 and 1.45 at 20 C (Appendix 2, Table AP2.T18, p. 214) (General_Research rc-676).",
     },
     {
         "name":                  "Hydrazine  (monoprop)",
@@ -1096,17 +1128,19 @@ PROPELLANTS_REFERENCE: List[dict] = [
         "yfinance_proxy":        None,
         "reference_year":        _REF_YEAR_PROP,
         "notes": "Silver-screen decomposition.  Centaur RCS, Soyuz turbopump gas "
-                 "generator, Black Arrow.  First flight 1951: the de Havilland Super Sprite, a catalytic hydrogen-peroxide engine first fired in 1949, began flight trials in 1951 (Science Museum Group, object 1962-104) (General_Research rc-762).  Cheapest propellant in this table at "
-                 "~$5/kg (an unsourced estimate pending re-sourcing: the 2024 "
-                 "quote it came from is no longer published) and the lowest "
-                 "Isp of any liquid in it.  165 s sits between the ~185 s "
+                 "generator, Black Arrow.  First flight 1951: the de Havilland Super Sprite, a catalytic hydrogen-peroxide engine first fired in 1949, began flight trials in 1951 (Science Museum Group, object 1962-104) (General_Research rc-762).  $65/kg, Epic Aerospace's listed price "
+                 "for 98% HTP, minimum order 280 kg, with $3,500-8,500 shipping "
+                 "on top and not included; the quote carries no effective date.  "
+                 "Until data contract 1.30.0 it was an unsourced ~$5/kg, the "
+                 "cheapest propellant in this table (General_Research rc-319).  "
+                 "The lowest Isp of any liquid here.  165 s sits between the ~185 s "
                  "theoretical vacuum Isp of 98% H2O2 and the ~140 s older "
                  "empirical work observed at 80% efficiency (Hitt, Zakrzwski "
                  "& Thomas, Smart Materials and Structures 10(6), 2001, NTRS "
                  "20010102648).  The reason it "
                  "is here is the boil-off column: 0.002%/day is self-"
                  "decomposition, not evaporation, so unlike a cryogen the loss "
-                 "does not accelerate with mission length.  Comparator: Epic Aerospace lists 98% HTP at $65/kg, minimum 280 kg, plus $3,500-8,500 shipping, against this unsourced $5; bulk versus delivered basis is unresolved, so the value stays (General_Research rc-319).  Density 1.431 kg/L is 98% H2O2 at 25 C and 1 atm, 1430.9 kg/m3 (NASA NTRS 20030020732, Appendix A, Table 6.1, p. 165, reproducing FMC Chemicals' Technical Bulletin 67) (General_Research rc-677).",
+                 "does not accelerate with mission length.  Density 1.431 kg/L is 98% H2O2 at 25 C and 1 atm, 1430.9 kg/m3 (NASA NTRS 20030020732, Appendix A, Table 6.1, p. 165, reproducing FMC Chemicals' Technical Bulletin 67) (General_Research rc-677).",
     },
     {
         "name":                  "HTP / RP-1  (peroxide bipropellant)",
@@ -1131,8 +1165,9 @@ PROPELLANTS_REFERENCE: List[dict] = [
         "reference_year":        _REF_YEAR_PROP,
         "notes": "Black Arrow flew HTP/kerosene to orbit in 1971 — the only "
                  "British orbital launch.  First flight is its first launch, the R0 trial of 1969; R1 flew in 1970, and R3 put Prospero in orbit in October 1971 (UK Space Agency, About Black Arrow; Wight Aviation Museum, Black Arrow History) (General_Research rc-761).  Isp 320 s vac at 7:1 O/F, ρ 1.30 kg/L, "
-                 "fully storable, and the cheapest bipropellant here, on the "
-                 "HTP row's unsourced ~$5/kg.  The "
+                 "fully storable; priced on the HTP row's $65/kg, so no longer the "
+                 "cheapest bipropellant here (it was, on an unsourced ~$5/kg, "
+                 "until data contract 1.30.0).  The "
                  "combination that keeps getting rediscovered and keeps losing to "
                  "kerolox on Isp.  The density mixes two components at two reference temperatures: RP-1 0.810 kg/L, DoD Manual 4145.26's 0.81 at 20 C (Table AP2.T18, p. 214), and HTP-98 1.431 kg/L, 98% H2O2 at 25 C (NASA NTRS 20030020732, Table 6.1) (General_Research rc-675, rc-677).  Isp 320 s at 7:1 is a representative engineering value, not Black Arrow's.  Krishnan (AIAA Joint Propulsion Conference 2010, Table 3) gives the RD-161P H2O2 (~97%) / RP-1 development engine 3,128 N s/kg (~319 s) at O/F 5.9 and the flown Gamma-2 (~83% H2O2, O/F 8.23) 2,599 N s/kg (~265 s); his theoretical 98% frozen Isp is ~333 s (Table 2) (General_Research rc-525).",
     },
@@ -1269,9 +1304,14 @@ PROPELLANTS_REFERENCE: List[dict] = [
                  "Stored as a SOLID at ambient pressure, ρ 4.93 kg/L, solid iodine's density at 25 C (WHO/HEP/ECH/WSH/2020.5, Table 1.1, p. 2), the material and not a loose-packed reservoir (General_Research rc-808), so "
                  "the reservoir masses 0.23% of the propellant against xenon's "
                  "2.05% — by a wide margin the best storage density ever flown "
-                 "outside mercury.  Cost $60/kg, an estimate: the US$60 in "
-                 "Rafalskyi et al. is a total propellant cost with no mass "
-                 "stated, not a price per kg.  The catch is condensable "
+                 "outside mercury.  Cost $73/kg, the 2025 crystal spot average "
+                 "(USGS Mineral Commodity Summaries 2026, Iodine, p. 2), beside "
+                 "SQM's $71.7/kg 2025 average (Annual Report, p. 111) and "
+                 "$73.4/kg in Q2 2026 (results presentation, slide 6): a market "
+                 "price, not a propellant-grade quote.  Until data contract "
+                 "1.30.0 it was an unsourced $60; the US$60 in Rafalskyi et al. "
+                 "is a total propellant cost with no mass stated, not a price "
+                 "per kg (General_Research rc-292).  The catch is condensable "
                  "exhaust plating out on cold surfaces, which is a "
                  "contamination problem this model does not price.",
     },
@@ -1390,19 +1430,29 @@ PROPELLANTS_REFERENCE: List[dict] = [
         "isru_feed_material":    None,
         "dv_penalty_factor":     _LOW_THRUST_DV_PENALTY,
         "boiloff_pct_per_day":   0.0,
-        "isp_vac_s":             2_500,
-        "exhaust_vel_m_per_s":   2_500 * G0_M_S2,
+        "isp_vac_s":             1_650,
+        "exhaust_vel_m_per_s":   1_650 * G0_M_S2,
         "density_kg_per_L":      _COMPONENTS["EMI-BF4"]["density_kg_per_L"],
         "ref_cost_usd_per_kg":   _COMPONENTS["EMI-BF4"]["cost_usd_per_kg"],
         "ref_cost_usd_per_L":    _COMPONENTS["EMI-BF4"]["cost_usd_per_kg"]
                                  * _COMPONENTS["EMI-BF4"]["density_kg_per_L"],
         "yfinance_proxy":        None,
         "reference_year":        _REF_YEAR_PROP,
-        "notes": "Ionic liquid (EMI-BF4) extracted electrostatically from an "
-                 "emitter array — no ionisation chamber, no neutraliser "
-                 "discharge, no pressurant.  Flew on LISA Pathfinder's ST7-DRS "
-                 "at micronewton precision (2016); Accion's TILE flies "
-                 "commercially.  Isp 2,500 s and a room-temperature liquid tank, "
+        "notes": "Ionic liquid extracted electrostatically from an "
+                 "emitter array — no ionisation chamber, no pressurant.  The "
+                 "row's propellant, EMI-BF4, is that of Accion's TILE-3, which "
+                 "flies commercially (NASA SoA 2021, Table 4-8); the "
+                 "no-neutraliser layout is this row's scenario.  The "
+                 "class heritage is LISA Pathfinder's ST7-DRS, at micronewton "
+                 "precision (2016), on different hardware: EMI-Im fed from "
+                 "bellows, and one propellantless field-emission cathode "
+                 "neutraliser per cluster (Anderson et al. 2018, Phys. Rev. D "
+                 "98, 102005, Sec. II.A) (General_Research rc-957).  Isp 1,650 s at 450 µN on 20 W, TILE-3's "
+                 "rating (NASA SoA 2021, Table 4-8; Accion's data sheet gives the same 450 µN at 20 W), from which "
+                 "the 0.18 efficiency is computed; the 4,444 kg/N is the whole 2 kg wet module over 450 µN, and "
+                 "NASA's table, at 2.25 kg, gives 5,000.  Until data contract 1.31.0 the row paired 2,500 s with "
+                 "0.65 and 10,000 kg/N, no source's operating point and above the whole module's ratio "
+                 "(General_Research rc-955, rc-956).  A room-temperature liquid tank, "
                  "but thrust per emitter is microscopic — scaling to a cargo "
                  "stage means millions of emitters, which is a manufacturing "
                  "problem, not a physics one.",
@@ -1412,7 +1462,7 @@ PROPELLANTS_REFERENCE: List[dict] = [
         "type":                  "electric",
         "status":                "operational",
         "trl":                   8,
-        "first_flight":          2016,   # LISA Pathfinder / earlier GOCE caesium ion
+        "first_flight":          2018,   # IFM Nano demonstrator, 12 Jan 2018 (Krejci et al. 2018, sec. 3.1)
         "restartable":           True,
         "propellantless":        False,
         "storage_class":         "sublimating_solid",
@@ -1421,18 +1471,31 @@ PROPELLANTS_REFERENCE: List[dict] = [
         "isru_feed_material":    None,
         "dv_penalty_factor":     _LOW_THRUST_DV_PENALTY,
         "boiloff_pct_per_day":   0.0,
-        "isp_vac_s":             6_000,
-        "exhaust_vel_m_per_s":   6_000 * G0_M_S2,
+        "isp_vac_s":             5_000,
+        "exhaust_vel_m_per_s":   5_000 * G0_M_S2,
         "density_kg_per_L":      _COMPONENTS["Indium"]["density_kg_per_L"],
         "ref_cost_usd_per_kg":   _COMPONENTS["Indium"]["cost_usd_per_kg"],
         "ref_cost_usd_per_L":    _COMPONENTS["Indium"]["cost_usd_per_kg"]
                                  * _COMPONENTS["Indium"]["density_kg_per_L"],
         "yfinance_proxy":        None,
         "reference_year":        _REF_YEAR_PROP,
-        "notes": "Liquid indium wicked to a needle tip and field-evaporated. "
+        "notes": "Liquid indium wicked to a needle tip and field-evaporated.  "
+                 "First flight 2018: ENPULSION's IFM Nano demonstrator launched "
+                 "12 January 2018 (Krejci et al. 2018, sec. 3.1).  Until data "
+                 "contract 1.30.0 it was 2016, cited to LISA Pathfinder, which "
+                 "flew colloid and cold-gas microthrusters, and GOCE, which flew "
+                 "xenon ion propulsion (General_Research rc-954).  "
                  "ENPULSION's IFM Nano flies on hundreds of smallsats.  Isp "
-                 "4,000-8,000 s — the highest of anything operational — at "
-                 "ρ 7.31 kg/L in an unpressurised reservoir.  Thrust is tens of "
+                 "5,000 s at 0.25 mN on about 30 W, one of Krejci et al.'s paired "
+                 "operating points (2018, p. 3), gives the 0.20 efficiency; the "
+                 "other, 0.42 mN at 3,200 s on 40 W, gives 0.17.  The data sheets "
+                 "span 2,000-6,000 s (ENP2018-001 F.1) and 1,500-5,000 s (I.1).  "
+                 "Until data contract 1.31.0 the row carried 6,000 s at 0.60, with "
+                 "no paired point (General_Research rc-953).  The 2,500 kg/N is "
+                 "the IFM Nano's 0.9 kg wet over 350 µN, rounded: the whole module, "
+                 "PPU and propellant included, which the pipeline also sizes "
+                 "separately (General_Research rc-952).  Still the high-Isp end of "
+                 "the operational record, at ρ 7.31 kg/L in an unpressurised reservoir.  Thrust is tens of "
                  "micronewtons per emitter.  This is the high-Isp end of the "
                  "flown record, and the pipeline's power model is what stops it "
                  "running away with the answer.",
@@ -1470,7 +1533,12 @@ PROPELLANTS_REFERENCE: List[dict] = [
                  "inside EO-1's as-flown 650-1,400 s, and the 0.08 efficiency "
                  "is that unit's 8% (Zalawski et al., Table 1, p. 2).  It has "
                  "flown only as attitude control; no source here says why "
-                 "(General_Research rc-759).",
+                 "(General_Research rc-759).  The 5,000 kg/N is a head-only "
+                 "SCENARIO: EO-1's 4.95 kg is the integrated unit, two opposed "
+                 "heads with their energy storage and electronics (NASA/TM-2000-"
+                 "210340, p. 5), 5,756 kg/N at 860 µN s per pulse and 1 Hz "
+                 "(Zalawski et al., Table 1), and the pipeline sizes a PPU on "
+                 "top of it (General_Research rc-951).",
     },
     {
         "name":                  "Mercury ion  (RETIRED)",
@@ -1486,8 +1554,8 @@ PROPELLANTS_REFERENCE: List[dict] = [
         "isru_feed_material":    None,
         "dv_penalty_factor":     _LOW_THRUST_DV_PENALTY,
         "boiloff_pct_per_day":   0.0,
-        "isp_vac_s":             3_000,
-        "exhaust_vel_m_per_s":   3_000 * G0_M_S2,
+        "isp_vac_s":             4_200,
+        "exhaust_vel_m_per_s":   4_200 * G0_M_S2,
         "density_kg_per_L":      _COMPONENTS["Mercury"]["density_kg_per_L"],
         "ref_cost_usd_per_kg":   _COMPONENTS["Mercury"]["cost_usd_per_kg"],
         "ref_cost_usd_per_L":    _COMPONENTS["Mercury"]["cost_usd_per_kg"]
@@ -1500,7 +1568,10 @@ PROPELLANTS_REFERENCE: List[dict] = [
                  "stationkeeping experiment flew cesium, not mercury (Worlock "
                  "et al., ATS-6 Cesium Bombardment Engine North-South "
                  "Stationkeeping Experiment, NTRS 19760034957) "
-                 "(General_Research rc-757).  ρ 13.53 "
+                 "(General_Research rc-757).  Isp 4,200 s is SERT-II's flight "
+                 "thruster, about 850 W and 28 mN (Kerslake et al., abstract); "
+                 "until data contract 1.30.0 it was 3,000 s with no operating "
+                 "point (General_Research rc-758).  ρ 13.53 "
                  "kg/L is still the best propellant storage density ever flown "
                  "and $60/kg is a fiftieth of xenon, so on this table's columns "
                  "alone it looks like the obvious winner.\n"
@@ -1798,7 +1869,7 @@ PROPELLANTS_REFERENCE: List[dict] = [
         "reference_year":        _REF_YEAR_PROP,
         "notes": "Lithium Lorentz Force Accelerator — the highest thrust density "
                  "of any electric thruster, and the only class that could plausibly "
-                 "move hundreds of tonnes.  Polk et al. (IEPC-2024-841, pp. 2 and 6) summarise Princeton's facility capability up to 100 kWe and MAI results at 150 kW (44% at 3,724 s) and 200 kW (50% at 4,240 s); they name no RIAME test.  The 4,000 s, 0.40 and 40 kg/N are SCENARIOS, the last with no like-for-like source (General_Research rc-774).  It needs megawatts to be interesting, "
+                 "move hundreds of tonnes.  Polk et al. (IEPC-2024-841, pp. 2 and 6) summarise Princeton's facility capability up to 100 kWe and MAI results at 150 kW (44% at 3,724 s) and 200 kW (50% at 4,240 s); they name no RIAME test.  Both points are the MAI thrusters', not Princeton's; RIAME MAI's own account is Tikhonov et al. (IEPC-97-117, p. 728), a test to 130 kW with JPL participation (General_Research rc-967).  The 4,000 s, 0.40 and 40 kg/N are SCENARIOS, the last with no like-for-like source (General_Research rc-774).  NASA/TP-20260001499 (pp. 247-248) estimates a 200 kg thruster at 1 MWe and expects 4,000-7,000 s at about 60%, 6.5-11.4 kg/N on those pairings: a conceptual design, not a measured mass.  JPL ran a prototype to 120 kW in February 2026 (NASA, 28 Apr 2026), with no mass or thrust given (General_Research rc-968).  ρ 0.534 kg/L is lithium's room-temperature solid density, the launch state; the same NASA concept carries it solid at launch and liquid at low pressure in flight, about 0.513 kg/L at freezing (NASA-CR-135141, Table LI), which is 4% more tank on this table's coefficient.  The 0.025 kg/L tank models neither the melt, its heaters nor free volume: a SCENARIO (General_Research rc-969).  It needs megawatts to be interesting, "
                  "which is why it is bracketed with NEP rather than with PV.",
     },
     {
@@ -2016,19 +2087,21 @@ PROPELLANTS_REFERENCE: List[dict] = [
         "isp_vac_s":             10_000,
         "exhaust_vel_m_per_s":   10_000 * G0_M_S2,
         "density_kg_per_L":      0.100,
-        # He-3 is quoted around $1,400-2,000 per gram, so ~$1.5M/kg, and the
-        # D-He3 mix is mostly deuterium (~$1,000/kg).  ORDER-OF-MAGNITUDE
-        # ESTIMATE at $1M/kg for the blend; there is no market, and world He-3
-        # supply is a few kg a year from tritium decay.
-        "ref_cost_usd_per_kg":   1_000_000.0,
-        "ref_cost_usd_per_L":    100_000.0,
+        # Galea et al. (J. Fusion Energy 42:4, 2023, p. 10) assume 3He at
+        # $15M/kg and deuterium at ~$14,000/kg; at their 1:1 fuel ratio read as
+        # one 3He per D (60% 3He by mass) the blend is $9.0M/kg, and $7.5M/kg
+        # read by mass.  A reactor-cost assumption, not a quote; there is no
+        # market, and world He-3 supply is a few kg a year from tritium decay.
+        # $1M/kg, on an uncited $1,400-2,000 per gram, until 1.31.0 (rc-575).
+        "ref_cost_usd_per_kg":   9_000_000.0,
+        "ref_cost_usd_per_L":    900_000.0,
         "yfinance_proxy":        None,
         "reference_year":        _REF_YEAR_PROP,
         "notes": "Princeton Plasma Physics Lab's PFRC-2 field-reversed "
                  "configuration, aneutronic D-He3, studied under NASA NIAC. "
                  "Isp 10,000+ s at ~5 N/MW.  TRL 2: the confinement scheme is "
                  "under experimental test and net-positive fusion of any kind "
-                 "has not been demonstrated in a flight-relevant device.  Density 0.100 kg/L is a SCENARIO: no D-He3 blend, temperature or pressure is stated for it, and the 10 MPa COPV is the generic supercritical-gas model.  The tank fraction goes as its inverse, 0.383 kg/kg here, 0.765 at 0.05 kg/L and 0.191 at 0.20 (General_Research rc-689).",
+                 "has not been demonstrated in a flight-relevant device.  Cost $9.0M/kg: Galea et al. (J. Fusion Energy 42:4, 2023) assume 3He at $15M/kg and deuterium at ~$14,000/kg (p. 10) and a 1:1 fuel ratio in their example (Fig. 7, p. 5), read here as one 3He per D, 60% 3He by mass; read by mass it is $7.5M/kg, and they allow 3He:D up to 3:1 (p. 6).  A reactor-economics assumption, not a quote.  $1M/kg, on an uncited He-3 price, until data contract 1.31.0 (General_Research rc-575).  Density 0.100 kg/L is a SCENARIO: no D-He3 blend, temperature or pressure is stated for it, and the 10 MPa COPV is the generic supercritical-gas model.  The tank fraction goes as its inverse, 0.383 kg/kg here, 0.765 at 0.05 kg/L and 0.191 at 0.20 (General_Research rc-689).",
     },
     {
         "name":                  "Antimatter-catalysed",
@@ -2047,8 +2120,9 @@ PROPELLANTS_REFERENCE: List[dict] = [
         "isp_vac_s":             100_000,
         "exhaust_vel_m_per_s":   100_000 * G0_M_S2,
         "density_kg_per_L":      0.100,
-        # $62.5 trillion per GRAM is the figure NASA/CERN quote, which is
-        # 6.25e16 USD/kg, not the 1e15 an earlier draft of this row carried.
+        # $62.5 trillion per GRAM of antiprotons is Gerrish & Schmidt's
+        # estimate (NTRS 19990080056, abstract), which is 6.25e16 USD/kg, not
+        # the 1e15 an earlier draft of this row carried (rc-540).
         # The whole propellant load is not antimatter (a few micrograms
         # initiate microfission in a much larger charge), so this is the
         # antihydrogen price applied as if it were, i.e. an upper bound and
@@ -2060,8 +2134,14 @@ PROPELLANTS_REFERENCE: List[dict] = [
         "notes": "Antiproton-initiated microfission (Penn State AIMStar, NASA "
                  "NIAC).  The Isp column is the reason it appears in every "
                  "propulsion survey; the cost column is the reason it appears in "
-                 "no mission plan.  CERN's antiproton production, scaled, prices "
-                 "antihydrogen near $10^15/kg, and world annual production is "
+                 "no mission plan.  Antiprotons cost an estimated $62.5 trillion "
+                 "per gram, $62.5 million per microgram, under current "
+                 "infrastructure (Gerrish & Schmidt 1999, NTRS 19990080056, "
+                 "abstract): the 6.25e16 USD/kg here, applied to the whole load "
+                 "as an upper bound.  A historical production-cost estimate, not a "
+                 "market price; until data contract 1.31.0 this note said "
+                 "antihydrogen near $10^15/kg, 62.5 times below the cell "
+                 "(General_Research rc-540).  World annual production is "
                  "measured in nanograms.  TRL 1.  It is here to close the table "
                  "at the physical ceiling.  Density 0.100 kg/L is a SCENARIO for an undefined propellant: it is not said whether it is the antimatter trigger, the microfission charge or a combined load, and no storage medium is defined.  The tank fraction goes as its inverse, 0.383 kg/kg here, 0.765 at 0.05 kg/L and 0.191 at 0.20 (General_Research rc-690).",
     },

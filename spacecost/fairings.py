@@ -236,14 +236,18 @@ ENVELOPES: Dict[str, Tuple[Profile, str]] = {
     ),
     "Ceres-1": (
         [(0.0, 1.4), (1.4, 1.4), (2.5, 1.0)],
-        "Galactic Energy, Ceres-1 (谷神星一号) Launch Vehicle User's Manual "
-        "(2023), s05 fairing and payload envelope figure",
+        "Galactic Energy, Ceres 1 User's Guide V2023.2, s09 (PDF p. 11), "
+        "dedicated single-satellite layout: a 1.400 m x 1.400 m cylinder "
+        "under a 1.100 m frustum from 1.400 to 1.000 m; s09's dual-satellite "
+        "layout is a different envelope (General_Research rc-906)",
     ),
     "Pallas-1": (
         [(0.0, 3.8), (4.913, 3.8), (7.800, 2.0)],
-        "Galactic Energy, Pallas-1 (智神星一号) User's Manual (2023), "
-        "Fig 6(b), payload envelope under the 4,200 mm fairing; the "
-        "von Karman nose is taken along its chord",
+        "Galactic Energy, Pallas 1 User's Guide V2023.1, Fig 6(b) (PDF p. "
+        "4), payload envelope under the optional 4,200 mm fairing; the "
+        "von Karman nose is taken along its chord.  Fig 6(a)'s 3,350 mm "
+        "option, the fairing of Table 1's example, gives 34.8 m3 the same "
+        "way (General_Research rc-908)",
     ),
     "Delta IV Heavy":                      _DELTA_IV_5M_19,
     "H-IIA 204": (
@@ -431,7 +435,13 @@ NOT_PUBLISHED: Dict[str, str] = {
     "Nova":
         "Stoke Space has published no fairing envelope",
     "Eclipse (MLV)":
-        "Firefly has published the 5.4 m diameter only",
+        "the Northrop Grumman / Firefly data sheet DS18019_031726, p. 2, "
+        "dimensions a payload envelope 4.572 m wide and 11.938 m tall inside "
+        "the 5.4 m shell (6.706 m below the shoulder, 5.232 m above it to a "
+        "marked 0.831 m), but its static and NSSL overlays are not resolved "
+        "into one contour; a circular cylinder to the shoulder gives about "
+        "110 m3 and a straight taper above it about 145 m3, a sensitivity "
+        "rather than a volume (General_Research rc-924)",
     "Tianlong-3":
         "Space Pioneer has published no fairing envelope or length",
     "Long March 10":
@@ -480,7 +490,7 @@ _CALIBRATION: Tuple[Tuple[str, float, float, str], ...] = (
     ("H-IIA 204", 4.07, 12.0, "H-IIA User's Manual Table 1.3-1, Fig 4.5-2"),
     ("Alpha", 2.2, 5.0, "Alpha Payload User's Guide v2.0 p12"),
     ("Electron", 1.2, 2.5, "Electron Payload User's Guide 7.0 p12"),
-    ("Ceres-1", 1.6, 5.0, "Ceres-1 User's Manual s05, 'about 5 m'"),
+    ("Ceres-1", 1.6, 5.0, "Ceres 1 User's Guide V2023.2 s05 (PDF p. 5), 'about 5 m'"),
 )
 
 _ENVELOPE_M3: Dict[str, float] = {n: envelope_m3(p) for n, (p, _) in ENVELOPES.items()}

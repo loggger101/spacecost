@@ -91,7 +91,15 @@ OPERATIONAL_COSTS_REFERENCE: List[dict] = [
                  "0.12.6 this note called it the NICM/SSCM bracket, which "
                  "neither model is known to state), since it is the simplest "
                  "deep-space-rated structure in the catalog.  Heritage: Cygnus PCM, Dragon trunk, the "
-                 "passive half of the NASA Docking System.",
+                 "passive half of the NASA Docking System.  The $60,000/kg "
+                 "[30,000, 150,000] is a recurring-hardware SCENARIO applied to "
+                 "the whole carrier's dry mass.  The heritage items are different "
+                 "kinds of thing: at the ISS the station carries the active Common "
+                 "Berthing Mechanism and a visitor the passive half (ESA); Cygnus's "
+                 "PCM is a cargo-module mass comparator; and NASA's $32.4M to "
+                 "develop the docking adapters (NASA OIG IG-16-025, p. 8) over "
+                 "IDA-1's 526 kg (CRS-7 manifest) is ~$61,600/kg of development, "
+                 "not recurring, cost (General_Research rc-1016).",
         "reference_year":   _REF_YEAR_OPS,
     },
     {
@@ -245,7 +253,15 @@ OPERATIONAL_COSTS_REFERENCE: List[dict] = [
                  "~$6,286/hr.  $2,082 and Aug 2026 until data contract 1.26.0 "
                  "(General_Research rc-297).  Until 0.6.0 this row carried a "
                  "superseded FY09 MOCS rate ($1,057) forward to $1,530.  "
-                 "Authoritative current rates: dse.jpl.nasa.gov/ext/ calculator.",
+                 "Authoritative current rates: dse.jpl.nasa.gov/ext/ calculator.  "
+                 "The $2,095 is a planning rate per aperture-hour of one 34 m "
+                 "antenna at full weight.  A contact costs more than its hours: "
+                 "SCaN MOCS Rev. 4 adds 45 min of setup and 15 of teardown "
+                 "(Table 5-1), so one nominal one-hour contact is ~$4,190 here, "
+                 "and Rev. H's weighting for multiple spacecraft per aperture and "
+                 "its full-cost accounting for NASA-sponsored missions (secs. "
+                 "6.3.1-6.3.4) set what a given user pays.  A mission estimate "
+                 "needs its pass pattern and user type (General_Research rc-913).",
         "reference_year":   _REF_YEAR_OPS,
     },
     {
@@ -270,7 +286,11 @@ OPERATIONAL_COSTS_REFERENCE: List[dict] = [
                  "re-entry missions (asteroid sample return) trend upper-end. "
                  "v1.4.0: this row is the LAUNCH + RE-ENTRY figure; a mission "
                  "delivering to an in-space depot never re-enters and carries "
-                 "the launch-only row below instead.",
+                 "the launch-only row below instead.  The $2.5M [$1M, $5M] is "
+                 "a SCENARIO with no cost build-up: the FAA's 2,903 paperwork "
+                 "hours per initial application (PRA notice 2019-09588, printed "
+                 "p. 4913) is a burden estimate, not a cost, and on it alone the "
+                 "point would be $861 an hour (General_Research rc-538).",
         "reference_year":   _REF_YEAR_OPS,
     },
     {
@@ -322,7 +342,7 @@ OPERATIONAL_COSTS_REFERENCE: List[dict] = [
                  "rose from ~6% (early 2023) to ~10%, the 2023 reset following "
                  "the Viasat-3 and Inmarsat 6-F2 losses (post-separation "
                  "spacecraft failures, >85% of 2023 losses). "
-                 "First-of-kind vehicles at upper end.  Under review: underwriters' appetite for heritage vehicles rose in 2026 and may favour buyers (Gallagher, Q3 2026), but no source gives a newer premium rate (General_Research rc-294).",
+                 "First-of-kind vehicles at upper end.  Comparator: underwriters' appetite for heritage vehicles rose in 2026 and may favour buyers (Gallagher, Q3 2026), but no source gives a newer premium rate, so the 10% [5, 15] stays a market SCENARIO dated to Q1 2024 (General_Research rc-294).",
         "reference_year":   _REF_YEAR_OPS,
     },
     {
@@ -378,7 +398,14 @@ OPERATIONAL_COSTS_REFERENCE: List[dict] = [
                  "sizing factor, and the storage duration it implies is a LEO "
                  "eclipse, not an asteroid night — see 'Power-system row "
                  "baseline dark period', which names what this figure really "
-                 "carries so Module 4 can charge the increment above it.",
+                 "carries so Module 4 can charge the increment above it.\n"
+                 "The 60 W/kg and its 30-150 band are a SCENARIO: no system mass "
+                 "breakdown derives them and no BOL or EOL basis is stated.  The "
+                 "comparators are array-only: ~150 W/kg BOL at 1 AU for a flexible "
+                 "roll-out array (JPL D-101316, Table 3-3, p. 25), 121 kg for 7.5 kW "
+                 "EOL at 1.5 AU (Hoffman et al., NASA/TM-2000-210342, p. 9) and "
+                 "Lucy's 184 W/kg at 1 AU (Schmitz et al. 2023, p. 8) "
+                 "(General_Research rc-536).",
         "reference_year":   _REF_YEAR_OPS,
     },
     {
@@ -510,9 +537,17 @@ OPERATIONAL_COSTS_REFERENCE: List[dict] = [
                  "of rock from ~200 K to ~700 K at c_p ≈ 800 J/kg·K = 4.0 MJ; "
                  "dehydroxylation enthalpy of serpentine ≈ 250 kJ/kg of rock "
                  "= 2.5 MJ; vaporise and capture 1 kg of water = 2.26 MJ. "
-                 "Total ≈ 8.8 MJ/kg = 2,440 Wh/kg.  Matches the 1-3 kWh/kg "
-                 "range in the asteroid-ISRU literature (Colorado School of "
-                 "Mines / NASA ISRU studies).  Charged ON TOP of the generic "
+                 "Total ≈ 8.76 MJ/kg = 2,433 Wh/kg, rounded to 2,500.  The "
+                 "c_p, the 250 kJ/kg reaction term and the 1-3 kWh/kg band have "
+                 "no cited study: a SCENARIO; until data contract 1.31.0 this "
+                 "note printed 2,440 and credited the band to unnamed Colorado "
+                 "School of Mines / NASA studies.  Comparators: mean heats of "
+                 "dehydration of 87.6, 98.9 and 135 cal/g of sample for "
+                 "antigorite, chrysotile and lizardite, ~367-565 kJ/kg (Weber & "
+                 "Greer 1965, Table 2, p. 457), per kg of mineral rather than of "
+                 "10 wt% rock; microwave extraction from Mars simulants at 2, 7 "
+                 "and 17 Wh/g (Calla et al., sec. 3.3.1) (General_Research "
+                 "rc-588).  Charged ON TOP of the generic "
                  "beneficiation row, which covers mechanical separation only.",
         "reference_year":   _REF_YEAR_OPS,
     },
@@ -531,8 +566,10 @@ OPERATIONAL_COSTS_REFERENCE: List[dict] = [
                  "2).  The fuel alone: a NASA NIAC study puts Pu-238 at "
                  "$1.6-3.5M/kg from a new reactor at 0% return, against a $6M "
                  "price assumed for its ROI case (Howe et al., Economical "
-                 "Production of Pu-238, NTRS 20160010587).  Only used past ~3 "
-                 "AU when PV starves.\n"
+                 "Production of Pu-238, NTRS 20160010587).  Eligible past the "
+                 "no-eclipse mass equality with PV, 3.46 AU on the two installed "
+                 "ratings, or closer in where eclipse storage makes PV heavier "
+                 "(General_Research rc-946).\n"
                  "v1.9.0: this row existed from v1.2.0 and NOTHING READ IT.  A "
                  "3.5 AU target flew a photovoltaic array starved by 1/r² with "
                  "no nuclear alternative anywhere in the model, which is the "
@@ -555,10 +592,21 @@ OPERATIONAL_COSTS_REFERENCE: List[dict] = [
                  "5.2 W/kg.  MMRTG (Curiosity, Perseverance): 110 We at 44 kg = "
                  "2.5 W/kg (NASA OIG IG-23-010 Table 1), worse because it is qualified to run in an "
                  "atmosphere as well as vacuum.  5.0 W/kg takes the "
-                 "deep-space-only design.\n"
-                 "The crossover against the 60 W/kg-at-1-AU solar row is at "
-                 "sqrt(60/5) = 3.46 AU: inside that, PV is lighter per watt; "
-                 "outside it, nothing beats a radioisotope.  RTGs cost ~625× "
+                 "deep-space-only design, rounded down from its beginning-of-"
+                 "mission rating: JPL D-99657 (Appendix N, Table N-1) lists 290 We "
+                 "at 57 kg, 5.09 W/kg, and New Horizons had about 250 We at launch "
+                 "and 200 We at Pluto (NASA).  It is a legacy SCENARIO, not the "
+                 "power left after storage and cruise.  Comparator: the Next Gen "
+                 "RTG Mod 1 baseline, 245 We BOL and 177 We after 17 years for "
+                 "55.7 kg (NASA fact sheet, 2022, p. 2), 4.4 W/kg at BOL (General_"
+                 "Research rc-945).\n"
+                 "sqrt(60/5) = 3.46 AU is where the two installed ratings weigh "
+                 "the same with no eclipse: inside it, PV is lighter per watt; "
+                 "outside it, the RTG.  Eclipse storage makes PV heavier, so a "
+                 "consumer that charges for the dark can admit an RTG closer in; "
+                 "economicspace keeps the solar candidate and caps processing "
+                 "power, so being lighter makes an RTG eligible, not selected "
+                 "(General_Research rc-946).  RTGs cost ~625× "
                  "more per watt ($500k vs $800), so the model buys the smallest "
                  "one that does the job, which is exactly how real outer-planet "
                  "missions are sized.  Supply is the real constraint and it is "
@@ -774,7 +822,12 @@ OPERATIONAL_COSTS_REFERENCE: List[dict] = [
                  "Table III).  No source measures transfer in microgravity, "
                  "where moving a kilogram a few metres takes far less than "
                  "hauling it at 1 g but containing it takes more care; the "
-                 "value is a scenario at the conservative end.",
+                 "value is a scenario at the conservative end.  Both band ends "
+                 "include excavation, so they are whole-cycle comparators around a "
+                 "handling-only point and the band is a SCENARIO: Giel's unloading "
+                 "and driving alone are ~0.675 of its 0.864 Wh/kg (Table III, 9.95 "
+                 "kg batch), and no same-boundary measurement supports the top "
+                 "(General_Research rc-868).",
         "reference_year":   _REF_YEAR_OPS,
     },
     {
@@ -795,7 +848,16 @@ OPERATIONAL_COSTS_REFERENCE: List[dict] = [
                  "'NASA Money-Mass-ematics 2023', a grades 7-8 classroom "
                  "worksheet on laser communications that never mentions "
                  "beneficiation.)  "
-                 "Trades in-flight energy for a much smaller return-mass × prop bill.",
+                 "Trades in-flight energy for a much smaller return-mass × prop bill.  "
+                 "The 500 [100, 2,000] is a SCENARIO for asteroid feed concentrated to "
+                 "~50% purity, and measured comparators sit on both sides of it: a "
+                 "TRL-4 lunar-simulant ilmenite testbed used 61 Wh on 300 g of feed "
+                 "for a 1.29 wt% yield at 11.95% grade, ~1,884 Wh/kg of concentrate, "
+                 "with small-batch residuals its authors expect to shrink at scale "
+                 "(Kulkarni et al. 2024, Tables 2 and 4, p. 10); a lunar-analogue "
+                 "preparation train gives 14.3 Wh/kg of the screened <100 µm fraction "
+                 "for beneficiation and 126.2 Wh/kg integrated (Arumugam et al. 2026, "
+                 "Table 1), a size cut and not a mineral grade (General_Research rc-291).",
         "reference_year":   _REF_YEAR_OPS,
     },
     {
@@ -817,7 +879,11 @@ OPERATIONAL_COSTS_REFERENCE: List[dict] = [
                  "asteroid mining trends upper end of range due to longer "
                  "Earth-spacecraft light-time (decisions must be local) and "
                  "novel regolith-contact mechanics.  Treated as in addition "
-                 "to the bus 'Spacecraft development (NRE)' line above.",
+                 "to the bus 'Spacecraft development (NRE)' line above.  The "
+                 "$200M point and its $50-500M band are a SCENARIO with no cost "
+                 "build-up or dollar-year derivation; the Planetary Exploration "
+                 "Budget Dataset supports only Perseverance's mission-level "
+                 "$2,462.6M (General_Research rc-535).",
         "reference_year":   _REF_YEAR_OPS,
     },
     {
@@ -994,7 +1060,7 @@ OPERATIONAL_COSTS_REFERENCE: List[dict] = [
                  "cycling and radiation, not by propellant.  ISS-class "
                  "hardware is rated 15-30 years; a machine chewing rock is at "
                  "the low end.  Whatever life is left when the programme ends "
-                 "is credited back as terminal value.  Under review: NASA's lunar regolith systems target a 5-year life, and in a 15-day ground challenge only 2 of 8 teams held 800 kg/day throughout (Leucht, Prater & Vetcha, 46th IEEE Aerospace Conference, Mar 2025; NTRS 20240015957, acquired Dec 2024; General_Research rc-846); the ISS-class rating's transfer to an abrasive rig is unsupported (General_Research rc-347).",
+                 "is credited back as terminal value.  Comparator: NASA's lunar regolith systems target a 5-year life, and in a 15-day ground challenge only 2 of 8 teams held 800 kg/day throughout (Leucht, Prater & Vetcha, 46th IEEE Aerospace Conference, Mar 2025; NTRS 20240015957, acquired Dec 2024; General_Research rc-846); the ISS-class rating's transfer to an abrasive rig is unsupported, so 15 [5, 30] years is a SCENARIO (General_Research rc-347).",
         "reference_year":   _REF_YEAR_OPS,
     },
     {
@@ -1076,11 +1142,12 @@ OPERATIONAL_COSTS_REFERENCE: List[dict] = [
         "range_low":        20,
         "range_high":       500,
         "notes": "v1.7.0.  Sizes the refinery that turns raw asteroid feedstock "
-                 "into something a depot can actually build with.  Terrestrial "
-                 "smelters run 1,000x their own mass per year (no source is "
-                 "given for this); 100x is a heavy "
-                 "derating for microgravity, no convection, no gravity-fed "
-                 "materials handling and full autonomy.  NASA's only published "
+                 "into something a depot can actually build with.  The 100 [20, "
+                 "500] is a SCENARIO: it was set as a heavy derating, for "
+                 "microgravity, no convection, no gravity-fed materials handling "
+                 "and full autonomy, of a claim that terrestrial smelters run "
+                 "1,000x their own mass a year, which has no source and is not "
+                 "evidence (General_Research rc-383).  NASA's only published "
                  "designs for in-space processing hardware run far lower: "
                  "7.28 kg per year per kg (a lunar water plant, Kleinhenz & "
                  "Paz 2021, NTRS 20210016820) to 13.3 (a Mars propellant "
@@ -1116,7 +1183,18 @@ OPERATIONAL_COSTS_REFERENCE: List[dict] = [
                  "radiator-only floor of 3.9 kg/kW, which leaves out the "
                  "electrolyser and the cryocoolers.  range_high 13.3: "
                  "Kleinhenz & Paz, AIAA 2017-0423 (NTRS 20170005179), a whole "
-                 "Mars CH4/O2 system, 1.7 t for 29.7 t in 480 days.",
+                 "Mars CH4/O2 system, 1.7 t for 29.7 t in 480 days.  Scope: "
+                 "7.28 is the required MR 6 mixture over the ridge hardware "
+                 "mass (lunar study pp. 3, 8, 14-16); the modelled output, 13 t "
+                 "O2 and 1.7 t H2, would give ~9.2.  The ridge includes the "
+                 "propellant tanks but not the mine or water tankers, and the "
+                 "study leaves out the power system and system-level thermal "
+                 "hardware, so 'upper bound on mass' holds only for the tanks, "
+                 "within that architecture.  The 13.3 counts excavation and "
+                 "regolith processing and puts the tanks and zero-boil-off "
+                 "hardware on the ascent vehicle (Kleinhenz & Paz, pp. 4-5, "
+                 "14-15): a methane/oxygen comparator on a different mass "
+                 "boundary (General_Research rc-893).",
         "reference_year":   _REF_YEAR_OPS,
     },
     {

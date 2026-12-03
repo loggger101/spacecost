@@ -64,6 +64,14 @@ from .fairings import FAIRINGS
 #                  models Earth departure only, so non-Earth origins are gated.
 #   trl            Technology readiness, 1-9, same scale as the propellants.
 #   max_accel_g    Peak axial acceleration the payload sees.  A rocket is 4-6 g.
+#                  The 6.0 every chemical rocket without its own figure takes
+#                  is a SCREENING DEFAULT, not a vehicle's load: SpaceX gives
+#                  +6.0 g for heavy-class Falcon payloads and +8.5 and +11.0 g
+#                  for medium and light Falcon 9 ones (user's guide Table
+#                  5-3); ULA up to 4.6 g steady state late in booster flight
+#                  beside a separate +6.5 g design limit; Electron's maximum
+#                  predicted environment, +7.5 g, includes dynamic loads.
+#                  Those are different measures (General_Research rc-1025).
 #                  It is in this table because it is DISQUALIFYING for the
 #                  kinetic launchers: SpinLaunch is ~10,000 g and a gun is
 #                  ~30,000 g, which passes propellant and steel and destroys
@@ -207,8 +215,14 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
                  "recovered, the dated published anchor.  NASA's X-Hab 2025 report (NTRS 20250005924, Table 19, p. 109) lists it from SpaceX's website, with $107.9M in a 2025-adjusted column whose method it does not give.  The $100M centre and $103M high end are this row's own derivation: an ESTIMATE for 2026, not a 2026 published price (General_Research rc-554).  The high end carries that forward by the Feb 2026 Falcon "
                  "9 rise ($70M -> $74M) to $103M, since SpaceX raised one and the "
                  "other quote is four years old.  SpaceX publishes no LEO figure "
-                 "for this config: 30 t is the figure in Wikipedia's launcher "
-                 "comparison.  The 57 t this row carried until v1.16.0 had no "
+                 "tied to this config: 30 t is the figure in Wikipedia's launcher "
+                 "comparison, a SCENARIO.  SpaceX's June 2026 EU prospectus gives "
+                 "Falcon Heavy about 64 t (63,800 kg) to LEO and describes "
+                 "side-booster recovery (sec. 4.3.10, pp. 59, 96), but ties the "
+                 "figure to no recovery profile; it is the 63.8 t this table "
+                 "gives the expendable row, so it is not taken for this "
+                 "recovery row (General_Research "
+                 "rc-408).  The 57 t this row carried until v1.16.0 had no "
                  "source and is gone rather than kept as an optimistic end: "
                  "the headline is now the centre of each band, so an unsourced "
                  "end would move it.  13 flights, 13 "
@@ -307,16 +321,15 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "first_flight_year":             2024,
         "payload_leo_kg":                16_300,
         "payload_gto_kg":                 8_300,
-        "payload_escape_kg_low":          3_600,    # Mars transfer
-        "payload_escape_kg_high":         6_200,    # TLI
+        "payload_escape_kg_low":          3_600,    # C3 +20 km2/s2, UG Table 2.2.5-1
+        "payload_escape_kg_high":         6_200,    # TLI, C3 -2 km2/s2
         "list_price_usd":           110_000_000,
         "price_basis":                   "published",
         "reference_year":          _REF_YEAR_LAUNCH,
         "notes": "Source: ULA 'starting at $110M', which is the smallest "
                  "configuration, so this row is the only one it prices "
                  "directly.  LEO: Vulcan User's Guide (Oct 2023), Table "
-                 "2.2.1-1, 16,300 kg to the 407 km / 51.6 deg ISS orbit.  Escape band runs "
-                 "from Mars transfer (harder than C3=0) to TLI (easier).  Maiden "
+                 "2.2.1-1, 16,300 kg to the 407 km / 51.6 deg ISS orbit.  Escape endpoints: Vulcan User's Guide (Oct 2023), Table 2.2.5-1, VC2S: 6,200 kg to TLI at C3 -2 km2/s2 and 3,600 kg at C3 +20 km2/s2.  The table has no C3=0 case, so the centre and the escape $/kg are a composite summary of two energies, not a C3=0 rating (General_Research rc-996).  Maiden "
                  "flight carried Peregrine, Jan 2024: Cert-1, 8 Jan 2024, with "
                  "Peregrine Mission One (ULA, Vulcan Cert-1 mission page; "
                  "General_Research rc-843).",
@@ -331,8 +344,8 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "first_flight_year":             2025,
         "payload_leo_kg":                21_400,
         "payload_gto_kg":                11_600,
-        "payload_escape_kg_low":          6_000,    # Mars transfer
-        "payload_escape_kg_high":         9_100,    # TLI
+        "payload_escape_kg_low":          6_000,    # C3 +20 km2/s2, UG Table 2.2.5-1
+        "payload_escape_kg_high":         9_100,    # TLI, C3 -2 km2/s2
         "list_price_usd_high":      130_000_000,
         "list_price_usd_low":       110_000_000,
         "price_basis":                   "estimate",
@@ -342,7 +355,7 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
                  "STARTING price and each pair of GEM 63XL boosters adds to it; "
                  "$130M is an estimate, not a quote.  Two of four Vulcan flights "
                  "to Feb 2026 had a GEM 63XL anomaly (a lost nozzle Oct 2024, a "
-                 "malfunction Feb 2026) that the core stage flew through.  Comparator: SSC's FY26 NSSL award, $428M for two ULA missions, $214M each by arithmetic, a mission-assurance bundle of unstated configuration, not a list price (General_Research rc-321).",
+                 "malfunction Feb 2026) that the core stage flew through.  Comparator: SSC's FY26 NSSL award, $428M for two ULA missions, $214M each by arithmetic, a mission-assurance bundle of unstated configuration, not a list price (General_Research rc-321).  Escape endpoints: Vulcan User's Guide (Oct 2023), Table 2.2.5-1, VC4S: 9,100 kg to TLI at C3 -2 km2/s2 and 6,000 kg at C3 +20 km2/s2.  The table has no C3=0 case, so the centre and the escape $/kg are a composite summary of two energies, not a C3=0 rating (General_Research rc-996).  The LEO figure is the VC4L's (long Centaur V) ISS case, 21,400 kg (Table 2.2.1-1); the 171 m3 fairing is the standard 15.5 m envelope, and the long fairing by the same frustum method on the guide's stations (pp. 4-8, 4-9) is 273 m3.  The two fields are different configurations (General_Research rc-998).",
     },
     {
         "name":                          "Vulcan Centaur VC6",
@@ -351,14 +364,14 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "status":                        "operational",
         "availability":                  "open",
         "core_propellant":               "methalox",
-        "first_flight_year":             None,
-        "trl":                           8,     # this config unflown; see notes
+        "first_flight_year":             2026,  # V-012, a VC6L, 15 Nov 2026; failed
+        "trl":                           8,     # a judgement; see notes
         "payload_leo_kg_low":            25_600,
         "payload_leo_kg_high":           27_200,    # with RL10E / early ULA figure
         "payload_gto_kg_low":            14_400,
         "payload_gto_kg_high":           15_300,    # with RL10E
-        "payload_escape_kg_low":          7_600,    # Mars transfer
-        "payload_escape_kg_high":        11_300,    # TLI
+        "payload_escape_kg_low":          7_600,    # C3 +20 km2/s2, UG Table 2.2.5-1
+        "payload_escape_kg_high":        11_300,    # TLI, C3 -2 km2/s2
         "list_price_usd_high":      150_000_000,
         "list_price_usd_low":       110_000_000,
         "price_basis":                   "estimate",
@@ -370,11 +383,23 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
                  "Centaur.  Until v1.16.0 this row priced VC6 "
                  "at $110M, which is ULA's STARTING price for the smallest "
                  "config; six GEM 63XLs are not free, and $150M is an estimate with no build-up: the band runs from that starting price across an unpriced six-booster adder (General_Research rc-500). "
-                 "Its old 7,200 kg 'escape' figure was the GEO payload; escape "
-                 "now runs Mars transfer to TLI.  THIS CONFIGURATION HAS NOT "
-                 "FLOWN: all four Vulcan flights to Feb 2026 were VC2S or VC4S, "
-                 "and the first VC6, V-012 (a VC6L, with the LEO-optimised Centaur V), is scheduled for 13 Nov 2026 (ULA, 10 Nov 2026; General_Research rc-501).  Kept "
-                 "'operational' as a configuration of a flying vehicle, at TRL 8.",
+                 "Its old 7,200 kg 'escape' figure was the GEO payload.  Escape endpoints: Vulcan User's Guide (Oct 2023), Table 2.2.5-1, VC6S: 11,300 kg to TLI at C3 -2 km2/s2 and 7,600 kg at C3 +20 km2/s2.  The table has no C3=0 case, so the centre and the escape $/kg are a composite summary of two energies, not a C3=0 rating (General_Research rc-996).  The first VC6, V-012, a "
+                 "VC6L (six solids, a longer fairing and the LEO-optimised "
+                 "Centaur V), launched on 15 Nov 2026 and failed to deliver its "
+                 "Amazon Leo satellites to orbit (ULA, Vulcan Leo 1 mission page "
+                 "and updates, 15-18 Nov 2026; ULA's 18 Nov fuel-supply "
+                 "assessment is preliminary).  first_flight_year is that "
+                 "launch, successful or not, as the column defines it; until "
+                 "data contract 1.29.0 it was blank.  The flight does not "
+                 "demonstrate the VC6S high-energy payloads above, and TRL 8 is "
+                 "a judgement for a configuration of a flying vehicle "
+                 "(General_Research rc-501, rc-997).  The LEO figure is the "
+                 "VC6L's (long Centaur V) ISS case, 25,600 kg (User's Guide Table "
+                 "2.2.1-1), and ULA lists the VC6L that flew Leo 1 with the longer "
+                 "fairing; the 171 m3 here is the standard 15.5 m envelope, and the "
+                 "long one by the same frustum method (pp. 4-8, 4-9) is 273 m3.  "
+                 "The two fields are different configurations (General_Research "
+                 "rc-998).",
     },
     {
         "name":                          "New Glenn",
@@ -438,14 +463,14 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "payload_leo_kg":                 1_030,
         "payload_gto_kg":                     0,
         "payload_escape_kg":                  0,
-        "list_price_usd_high":       17_600_000,
-        "list_price_usd_low":        15_000_000,
+        "list_price_usd_high":       19_000_000,
+        "list_price_usd_low":        19_000_000,
         "price_basis":                   "published",
         "reference_year":          _REF_YEAR_LAUNCH,
-        "notes": "Source: Firefly, $15-17.6M.  Small-lift kerolox.  Seven flights "
+        "notes": "Source: Firefly's Alpha Payload User's Guide v5.2 (Jul 2025), p. 3: $19M for a dedicated commercial launch service, the latest dated Firefly price; v5.3 (Sep 2026) gives none.  Until data contract 1.30.0 the row carried an undated Firefly $15-17.6M (General_Research rc-322).  Small-lift kerolox.  Seven flights "
                  "to Mar 2026: 3 successes, 2 partial failures, 2 failures (the "
                  "latest Apr 2025), then a clean return to flight Mar 2026. "
-                 "Listed for market completeness at the bottom end.  Under review: Firefly's Alpha Payload User's Guide v5.2 (Jul 2025) states $19M for a dedicated launch, above this range, with no effective date (General_Research rc-322).  Firefly's FY2025 10-K counts seven launches by 31 Dec 2025 and five completed successfully, where its own mission page dates Flight 7 to 11 Mar 2026; the count above keeps its date and its partial-failure split (rc-341).",
+                 "Listed for market completeness at the bottom end.  Firefly's FY2025 10-K counts seven launches by 31 Dec 2025 and five completed successfully, where its own mission page dates Flight 7 to 11 Mar 2026; the count above keeps its date and its partial-failure split (rc-341).",
     },
     {
         "name":                          "Minotaur IV",
@@ -589,8 +614,8 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "payload_leo_kg_low":            10_300,
         "payload_leo_kg_high":           10_350,
         "payload_gto_kg":                 4_500,
-        "payload_escape_kg_low":          3_000,
-        "payload_escape_kg_high":         3_500,    # lunar transfer
+        "payload_escape_kg_low":          3_000,    # no matched source
+        "payload_escape_kg_high":         3_500,    # lunar transfer, UM s2.4.6
         "list_price_usd_high": int(round(100_000_000 * _USD_PER_EUR, -6)),
         "list_price_usd_low":        80_000_000,
         "price_basis":                   "estimate",
@@ -603,8 +628,7 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
                  "tolerance, not a source.  "
                  "Against the ~€70M this row used to assume.  "
                  "Worse $/kg than A64, which is the usual result when a vehicle "
-                 "is flown below its designed lift.  Nine Ariane 6 flights to "
-                 "Aug 2026, one partial failure (VA262, Jul 2024).  Comparator: ESA's 2025 Copernicus contract list values Arianespace's Sentinel-1D alternative launcher service, an Ariane 62, at EUR 82,070,773, near this band's low end.  The award does not itemise its scope or price year and is not a tariff, so the estimate stands (General_Research rc-457).",
+                 "is flown below its designed lift.  Fleet-wide, all configurations: ten Ariane 6 flights through VA271 (24 Nov 2026; ESA launch inventory to VA270, Arianespace's VA271 report), one partial failure: VA262, the Jul 2024 qualification flight, deployed its satellites to the target orbit but did not perform the third Vinci boost or its two planned capsule releases (Arianespace task-force update, 31 Jul 2024).  A fleet count, not an A62 reliability (General_Research rc-1012).  Escape band: 3,500 kg is the User's Manual Issue 2 Rev 0 lunar-transfer case, 200 x 400,000 km at 6 deg (s2.4.6, p. 2-11); its Earth-escape case is 2,600 kg at v-infinity 2.5 km/s, C3 6.25 (s2.4.5).  The 3,000 kg low end has no matched source, so the band and its $/kg mix targets, and no C3=0 rating is published (General_Research rc-1011).  Comparator: ESA's 2025 Copernicus contract list values Arianespace's Sentinel-1D alternative launcher service, an Ariane 62, at EUR 82,070,773, near this band's low end.  The award does not itemise its scope or price year and is not a tariff, so the estimate stands (General_Research rc-457).",
     },
     {
         "name":                          "Ariane 6 (A64)",
@@ -617,8 +641,8 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "payload_leo_kg_low":            21_500,
         "payload_leo_kg_high":           21_650,
         "payload_gto_kg":                11_500,
-        "payload_escape_kg_low":          8_000,
-        "payload_escape_kg_high":         8_600,    # lunar transfer
+        "payload_escape_kg_low":          8_000,    # no matched source
+        "payload_escape_kg_high":         8_600,    # lunar transfer, UM s2.4.6
         "list_price_usd_high": int(round(115_000_000 * _USD_PER_EUR, -6)),
         "list_price_usd_low":       115_000_000,
         "price_basis":                   "estimate",
@@ -637,7 +661,7 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
                  "21.6 t LEO; the 21,500 and 21,650 kg ends are a tolerance "
                  "around it, and the VA269 launch kit (Jun 2026) gives "
                  "approximately 22 t after the P160C booster upgrade.  "
-                 "Four-booster config; first flew Feb 2026.",
+                 "Four-booster config; first flew Feb 2026.  Escape band: 8,600 kg is the User's Manual Issue 2 Rev 0 lunar-transfer case, 230 x 400,000 km at 7 deg (s2.4.6, p. 2-11); its Earth-escape case is 6,900 kg at v-infinity 2.5 km/s, C3 6.25 (s2.4.5).  The 8,000 kg low end equals the manual's separate HEO L2 case (s2.4.4, p. 2-10), which does not establish it as this band's source; no C3=0 rating is published (General_Research rc-1011).",
     },
     {
         "name":                          "Vega C",
@@ -709,8 +733,7 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
                  "row used to cite is for the H3-30, the SMALLEST config; the "
                  "four-booster 24L costs more and has no published price, so "
                  "$50-75M is an estimate.  First 24 flight carried HTV-X1, Oct "
-                 "2025.  H3 has 2 failures in 9 flights: TF1 (Mar 2023) and F8 "
-                 "(Dec 2025, payload adapter failure, QZS-5 lost).  Comparator: JAXA puts H3-24 about 60% above H3-30 (2026-06-08 briefing), ~$52.8M against the H3-30's $33M target at 2024 rates, a cost target rather than a price, inside this band (General_Research rc-379).",
+                 "2025.  Fleet-wide, all configurations and test flights included: 2 failures in 10 launches through F10 (MMX, 20 Oct 2026), TF1 (Mar 2023) and F8 (Dec 2025, an H3-22S whose payload support structure was damaged, QZS-5 lost) (MHI Past Missions; JAXA launch records; JAXA F8 investigation report, 23 Jul 2026, secs 2.1 and 5.2).  Not a 24L reliability (General_Research rc-1000).  Comparator: JAXA puts H3-24 about 60% above H3-30 (2026-06-08 briefing), ~$52.8M against the H3-30's $33M target at 2024 rates, a cost target rather than a price, inside this band (General_Research rc-379).",
     },
     {
         "name":                          "H3 (30)",
@@ -720,7 +743,7 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "availability":                  "open",
         "core_propellant":               "hydrolox",
         "first_flight_year":             2026,
-        "payload_leo_kg":                 4_000,    # 500 km SSO; no LEO figure published
+        "payload_leo_kg":                 4_000,    # H3-30S design, >= 4 t to 500 km SSO
         "payload_gto_kg":                 2_100,
         "payload_escape_kg":                  0,
         "list_price_usd_high":       40_000_000,
@@ -728,9 +751,23 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "price_basis":                   "target",
         "reference_year":          _REF_YEAR_LAUNCH,
         "notes": "Source: JAXA target ¥5B (~$33M at 2024 rates); no boosters, "
-                 "three LE-9s.  The LEO column holds the 4 t SSO figure because "
-                 "no LEO figure is published, and SSO is the harder orbit.  "
-                 "First operational flight Jun 2026.",
+                 "three LE-9s.  The LEO column holds the H3-30S design rating, at "
+                 "least 4 t to 500 km SSO (JAXA, 29 Nov 2018, document 44-3, "
+                 "slide 2), because no LEO figure is published and SSO is the "
+                 "harder orbit; it is a design rating, not a demonstrated "
+                 "payload, and the $/kg divided by it carries the same basis.  "
+                 "Flight No. 6, 12 Jun 2026, was the Type 30 TEST vehicle, a "
+                 "success (JAXA release and June briefing).  JAXA's 20 Nov 2026 "
+                 "transition to MHI launch services covers Type 22, and its "
+                 "footnote 3 puts F6 outside MHI's services, so 'operational' "
+                 "records that the configuration has flown and 'open' "
+                 "availability is this row's assumption (General_Research "
+                 "rc-999).  JAXA's page gives the target as about ¥5B for "
+                 "the light no-booster configuration, with no date or dollar "
+                 "figure; the $33M low end is that at 2024 rates, and the $40M "
+                 "top is an allowance for exchange-rate and target-year drift, "
+                 "a SCENARIO sensitivity and not a sourced price or quote "
+                 "(General_Research rc-522).",
     },
     {
         "name":                          "LVM3 (GSLV Mk III)",
@@ -1058,8 +1095,14 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "list_price_usd_low":        40_000_000,
         "price_basis":                   "estimate",
         "reference_year":          _REF_YEAR_LAUNCH,
-        "notes": "Source: Wikipedia — 'at least 16 t' to 200 km, 11 t to 900 km "
-                 "at 50 deg.  One flight (Jul 2026), successful, with China's "
+        "notes": "Source: CNSA (2026-07-10) — about 16 t to 200 km in the "
+                 "reusable configuration; CASC's Chen Muye (CCTV interview, "
+                 "2026-07-10) gives 16 t to 200 km and 11 t to 900 km at 50 deg, "
+                 "both with first-stage recovery.  Each is a configuration-"
+                 "specific rating; the row carries the 200 km one "
+                 "(General_Research rc-882).  One flight (Jul 2026), which CNSA "
+                 "reports reached its planned orbit with the first stage "
+                 "recovered, China's "
                  "first controlled recovery of an orbital first stage.  One "
                  "flight is a thin record for 'operational'; read the TRL as "
                  "flown, not proven.  Price estimated.  SCENARIO BAND: no source or calculation gives $40M-$70M.  Xinhua (Jul 2026) says reuse lowers cost but gives no price (General_Research rc-487).",
@@ -1269,14 +1312,14 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "availability":                  "restricted",
         "core_propellant":               "kerolox",
         "first_flight_year":             2026,
-        "payload_leo_kg":                 5_000,    # 400 km
+        "payload_leo_kg":                 5_000,    # LEO, no altitude (guide Table 1)
         "payload_gto_kg":                np.nan,
         "payload_escape_kg":             np.nan,
         "list_price_usd_high":       40_000_000,
         "list_price_usd_low":        20_000_000,
         "price_basis":                   "estimate",
         "reference_year":          _REF_YEAR_LAUNCH,
-        "notes": "Source: Wikipedia — 5 t to 400 km, 3 t to 700 km SSO.  Galactic Energy gives only a general 5-7 t LEO capability (2026-09-02 release) and 7 t to LEO with the optional Eros stage (product page); no primary source states either orbit rating or which configuration the 5 t is (General_Research rc-713).  One "
+        "notes": "Source: Galactic Energy, Pallas 1 User's Guide V2023.1, Table 1 — 5 t to LEO for the two-stage design, with no altitude beside it; the 400 km this row once gave it is not in the guide.  The guide's site tables give 700 km SSO as 1,610 kg from Wenchang and 1,961 kg from Jiuquan (Tables 2-3); the 3 t to 700 km SSO in Wikipedia matches neither and has no primary configuration.  These are 2023 preflight projections, not ratings of the vehicle that flew in Sep 2026 (General_Research rc-907).  Galactic Energy gives only a general 5-7 t LEO capability (2026-09-02 release) and 7 t to LEO with the optional Eros stage (product page), a separate configuration (General_Research rc-713).  One "
                  "flight, 1 Sep 2026, successful, boilerplate payload, no "
                  "recovery attempted.  Designed for first-stage reuse but has "
                  "only flown expendable, so it is listed as flown.  Price "
@@ -1446,7 +1489,7 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "payload_leo_kg_high":          140_000,
         "payload_gto_kg":                np.nan,
         "payload_escape_kg_low":         43_500,
-        "payload_escape_kg_high":        48_600,    # Apollo 17 TLI
+        "payload_escape_kg_high":        48_600,    # Apollo 17 spacecraft, AS-512 Table 16-7
         "list_price_usd_high":    1_550_000_000,
         "list_price_usd_low":     1_230_000_000,
         "price_basis":                   "estimate",
@@ -1459,8 +1502,14 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
                  "headline, 262,000 lb (118.8 t) in Sumrall et al. 2009 the low "
                  "end, and the 140 t high end is an engineering tolerance that "
                  "no NASA document states; the heaviest payload delivered was "
-                 "Skylab, about 77 t.  Escape "
-                 "is TLI.  The only vehicle before SLS to send people beyond "
+                 "Skylab, about 77 t.  Escape is a lunar-transfer band in an escape "
+                 "column, not C3=0: 43,500 kg is NASA's general figure to the "
+                 "Moon (What Was the Saturn V?), and 48,600 kg rounds Apollo "
+                 "17's 48,609 kg spacecraft mass at S-IVB second cutoff "
+                 "(AS-512 flight evaluation, NASA TM X-69534, Table 16-7), "
+                 "which leaves out the 2,027 kg instrument unit and 15,074 kg "
+                 "S-IVB sent along; SP-4029 (p. 307) gives 46,796 kg after "
+                 "transposition and docking (General_Research rc-1022).  The only vehicle before SLS to send people beyond "
                  "LEO.",
     },
 
@@ -1533,7 +1582,11 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
                  "engines, four upper-stage engines, 8.7 m fairing.  No price "
                  "published; $150-250M is an estimate.  GTO is NaN because "
                  "only a direct-to-GSO figure (>14 t) has been given, which is "
-                 "a different and much harder orbit.",
+                 "a different and much harder orbit.  The $150-250M band and "
+                 "its $194M centre are a SCENARIO with no derivation, dollar "
+                 "year or price boundary, and are not built from the 7x2 row's "
+                 "reported range; Blue Origin's 9x4 page offers only a sales "
+                 "contact (General_Research rc-520).",
     },
     {
         "name":                          "Neutron",
@@ -1549,11 +1602,11 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "payload_gto_kg":                 1_500,
         "payload_escape_kg_low":          1_000,
         "payload_escape_kg_high":         1_500,    # Mars / Venus, Rocket Lab
-        "list_price_usd_high":       55_000_000,
-        "list_price_usd_low":        50_000_000,
-        "price_basis":                   "target",
+        "list_price_usd_high":       70_000_000,
+        "list_price_usd_low":        70_000_000,
+        "price_basis":                   "published",
         "reference_year":          _REF_YEAR_LAUNCH,
-        "notes": "Source: Rocket Lab — ~$50-55M, 13 t LEO reusable.  Methalox, "
+        "notes": "Source: Rocket Lab's 9 Nov 2026 investor release puts the base launch price at $70M, up from $55M, and reports Q3 2026 missions sold at $70M; it gives no lower bound, so the band has zero width.  Until data contract 1.30.0 the row carried the earlier ~$50-55M target, centre $52.4M (General_Research rc-618).  13 t LEO reusable.  Methalox, "
                  "captive fairing, first-stage return.  First flight has slipped "
                  "from 2024 to NET Q4 2026 (a stage-1 tank failed in test Jan "
                  "2026).  Beyond-LEO capability is thin: the upper stage is "
@@ -1617,20 +1670,23 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "status":                        "development",
         "availability":                  "open",
         "reusability":                   "first_stage",
-        "core_propellant":               "methalox",
+        "core_propellant":               "kerolox",   # LOX / RP-1, data sheet p. 2
         "first_flight_year":             None,
         "trl":                           5,
         "payload_leo_kg":                16_300,
         "payload_gto_kg":                 3_200,
-        "payload_escape_kg_low":          2_000,
-        "payload_escape_kg_high":         2_300,    # TLI
+        "payload_escape_kg_low":          2_000,    # scenario bound, no source
+        "payload_escape_kg_high":         2_300,    # TLI design rating, data sheet p. 2
         "list_price_usd":            80_000_000,
         "price_basis":                   "estimate",
         "reference_year":          _REF_YEAR_LAUNCH,
         "notes": "Source: Firefly, fireflyspace.com/eclipse: 16,300 kg LEO, "
                  "3,200 kg GTO, 59 m overall.  Formerly MLV; renamed May 2025. "
+                 "Kerolox, LOX / RP-1, per Firefly's propulsion block and the "
+                 "joint data sheet (p. 2); until data contract 1.29.0 this row "
+                 "said methalox (General_Research rc-922).  "
                  "NET 2027, early flights expendable with reuse targeted by "
-                 "the sixth.  No published price: $80M, with a zero-width band, is a SCENARIO with no source or calculation (General_Research rc-552).",
+                 "the sixth.  No published price: $80M, with a zero-width band, is a SCENARIO with no source or calculation (General_Research rc-552).  Payloads: Northrop Grumman / Firefly data sheet DS18019_031726, p. 2, 16,300 kg to 200 km LEO, 3,200 kg GTO and 2,300 kg to TLI, each a design rating.  The escape band's 2,000 kg low end is a scenario bound with no source, so the 2,140 kg centre and its $37,383/kg are scenario figures; on the 2,300 kg TLI rating the same $80M is $34,783/kg (General_Research rc-923).",
     },
     {
         "name":                          "Tianlong-3",
@@ -1648,7 +1704,7 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "list_price_usd_low":        25_000_000,
         "price_basis":                   "estimate",
         "reference_year":          _REF_YEAR_LAUNCH,
-        "notes": "Source: Space Pioneer via Wikipedia — 17 t LEO, 14 t SSO; price estimated.  SCENARIO BAND: no source or calculation gives $25M-$45M; Space Pioneer's product page gives capability and no price, and Carrier Space lists it 'Price on request' (General_Research rc-543).  Maiden flight, 3 Apr 2026, FAILED at about "
+        "notes": "Source: Space Pioneer, TL-3 product page — 17-22 t LEO design range (no altitude printed) and 10-17 t to 500 km SSO, the ranges its 15 Sep 2025 release gives for the 72 m configuration.  17 t is the low end of the LEO range, kept as a conservative point; 17 t LEO and 14 t SSO is the older preflight pair (Suzhou Daily, 12 Jun 2024).  LEO altitude and recovery mode are unspecified.  At 22 t the scenario price would be $1,523/kg against $1,971/kg at 17 t (General_Research rc-925).  Price estimated.  SCENARIO BAND: no source or calculation gives $25M-$45M; Space Pioneer's product page gives capability and no price, and Carrier Space lists it 'Price on request' (General_Research rc-543).  Maiden flight, 3 Apr 2026, FAILED at about "
                  "T+189 s after a nominal first stage: separation at T+182.2 s, "
                  "second-stage ignition at T+185.9 s, then loss of control and "
                  "commanded termination (Space Pioneer's investigation "
@@ -1860,11 +1916,21 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "list_price_usd":               300_000,
         "price_basis":                   "target",
         "reference_year":          _REF_YEAR_LAUNCH,
-        "notes": "Gerald Bull's HARP put a 180 kg slug to 180 km in 1966 — the "
-                 "altitude record for a gun still stands.  Orbital insertion "
-                 "needs a kick stage, and ~30,000 g means the kick stage has to "
-                 "survive it too.  Hydrogen-driven light-gas guns reach ~7 km/s "
-                 "in the laboratory.  Payload-limited to consumables forever.  Under review: the 30 kg and $300,000 have no traced source.  Green Launch's roadmap says 1 lb to LEO scaling to 100-1,000 lb, and a 2026 blog targets ~$220/kg; neither is tied to this configuration (General_Research rc-409).",
+        "notes": "Gerald Bull's HARP 16-inch gun put a 185 lb (84 kg) "
+                 "projectile to 111 miles (180 km) at Yuma on 18 November 1966 "
+                 "(Murphy & Bull, BRL Report 1327, p. 12; NASA/TM-2004-211523, "
+                 "p. 181), the artillery altitude record that still stands (US "
+                 "Army Yuma Proving Ground, 23 Aug 2016); this note said 180 kg "
+                 "until data contract 1.31.0.  Orbital insertion needs a kick "
+                 "stage that survives the shot: BRL hardened its basic Langmuir "
+                 "payload to 30,000 g for the 7- and 16-inch guns (p. 31), the "
+                 "row's max_accel_g, and gives about 15,000 g for 16-inch light "
+                 "shots and 5,000 g for large 16-inch rocket systems (p. 12), so "
+                 "the load depends on the shot and a kick stage needs its own "
+                 "qualification.  Hydrogen light-gas guns reach 2.5 to nearly 7 "
+                 "km/s at laboratory scale, NASA Ames's .301-calibre (7.5 mm) "
+                 "AVGR (Test Planning Guide Rev. J, p. 60) (General_Research "
+                 "rc-793).  Payload-limited to consumables forever.  The 30 kg and $300,000 are SCENARIOS with no traced source.  Green Launch's roadmap says 1 lb to LEO scaling to 100-1,000 lb, and a 2026 blog targets ~$220/kg; neither is tied to this configuration (General_Research rc-409).",
     },
     {
         "name":                          "StarTram (maglev)",
@@ -1912,12 +1978,19 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "list_price_usd":            15_000_000,
         "price_basis":                   "target",
         "reference_year":          _REF_YEAR_LAUNCH,
-        "notes": "Air-breathing single-stage-to-orbit spaceplane: a precooler "
-                 "chills Mach-5 intake air in ~1/100 s so a rocket engine can "
-                 "breathe it to Mach 5.5, then closes the cycle. The precooler "
-                 "was demonstrated at Mach-5 conditions in 2019 and is the only "
-                 "part that was.  Reaction Engines Ltd entered administration in "
-                 "October 2024 — status 'concept' here is a statement about the "
+        "notes": "Air-breathing single-stage-to-orbit spaceplane.  Reaction "
+                 "Engines claimed in 2015 that its heat exchangers cool air from "
+                 "1,000 C to -150 C in 1/100 s, and gave SABRE breathing air to "
+                 "Mach 5.5 before switching to pure rocket mode as a design "
+                 "capability (release of 15 Jun 2015, Notes to Editors 2-3).  In "
+                 "2019 a ground test of the precooler (HTX) at airflow conditions "
+                 "representing Mach 5 quenched air above 1,000 C in under 1/20 s "
+                 "(UK Space Agency, 22 Oct 2019).  The full DEMO-A engine test was "
+                 "not achieved in the grant period, though other components and "
+                 "subsystems were tested (Aerospace Corporation, ATR-2022-00387, "
+                 "pp. 18-19, 23-24).  Reaction Engines Ltd is in administration, "
+                 "administrators appointed 31 October 2024 (Companies House) "
+                 "(General_Research rc-794); status 'concept' here is a statement about the "
                  "company as much as the technology.  The $15M is a target with no recorded source, currency conversion, dollar year or R&D boundary: a SCENARIO, $1,000/kg on 15 t (General_Research rc-557).",
     },
     {
@@ -1931,19 +2004,27 @@ LAUNCH_VEHICLES_REFERENCE: List[dict] = [
         "first_flight_year":             None,
         "trl":                           2,
         "max_accel_g":                     4.0,
-        "payload_leo_kg":               550_000,
+        "payload_leo_kg":               508_477,    # 1,121,000 lb expendable
         "payload_gto_kg":               200_000,
         "payload_escape_kg":            150_000,
         "list_price_usd":           300_000_000,
         "price_basis":                   "target",
         "reference_year":          _REF_YEAR_LAUNCH,
         "notes": "Truax's 1962 sea-launched pressure-fed two-stage vehicle: "
-                 "550 t to LEO, 23 m in diameter, built to shipyard tolerances "
-                 "in 8 mm steel rather than to aerospace ones.  TRW reviewed the "
-                 "design and found it sound.  It is here because it is the "
+                 "1,121,000 lb (508.5 t) to a 299.8 nmi injection altitude "
+                 "expendable, 1,100,000 lb with the first stage recovered, "
+                 "Configuration No. 135 (Aerojet-General, NASA-CR-52817, NTRS "
+                 "19880069339, Table II-A-1, p. II-A-6; Sec. II-C, p. II-C-2).  "
+                 "Until data contract 1.30.0 the row carried 550 t, a rounded "
+                 "figure with no source.  The 200 t GTO and 150 t escape cells "
+                 "have no source and are SCENARIOS (General_Research rc-789).  "
+                 "23 m in diameter, built to shipyard tolerances "
+                 "in 8 mm steel rather than to aerospace ones; TRW reviewed the "
+                 "design and found it sound (neither checked against the "
+                 "report).  It is here because it is the "
                  "canonical demonstration that launch cost is an engineering "
                  "CHOICE about tolerance and scale, not a physical constant — "
-                 "the entire premise the $/kg column rests on.  Its $300M is a target with no named cost study, dollar year, flight rate or reuse case: a SCENARIO, about $545/kg on 550 t (General_Research rc-558).",
+                 "the entire premise the $/kg column rests on.  Its $300M is a target with no named cost study, dollar year, flight rate or reuse case: a SCENARIO, about $590/kg on 508.5 t (General_Research rc-558).",
     },
     {
         "name":                          "Lunar mass driver",

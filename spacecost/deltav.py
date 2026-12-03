@@ -49,7 +49,12 @@ DELTA_V_REFERENCE: List[dict] = [
      "notes": "ENGINEERING ESTIMATE: proximity ops and sample retrieval.  No "
               "document gives this 200 m/s; OSIRIS-REx's navigation record "
               "(Antreasian et al. 2021) shows maintenance burns far below it "
-              "and publishes no budget."},
+              "and publishes no budget.  The 200 m/s and 0.5 yr are SCENARIOS "
+              "for a mining stay: at Bennu OSIRIS-REx flew 114 maneuvers in "
+              "2.5 years of close proximity, the smallest 0.09 mm/s, with "
+              "desaturations of 0.21 ± 0.20 mm/s (NTRS 20210025471, pp. "
+              "29-30), event statistics and not a budget, and no source gives "
+              "the stay (General_Research rc-539)."},
     {"segment": "NEA  →  Earth return (propulsive)","dv_m_per_s":  5_500, "duration_yr": 1.5,
      "notes": "SCENARIO: called symmetric to the outbound leg, powered with no "
               "aerobraking, but no trajectory gives 5,500 m/s or 1.5 years and "
@@ -159,9 +164,13 @@ DELTA_V_REFERENCE: List[dict] = [
               "orbit, which is why NRHO's insertion is the cheaper one; that "
               "it is the cheaper depot is the model judgement the NRHO row "
               "states (General_Research rc-810)."},
-    {"segment": "NRHO  →  low lunar orbit",      "dv_m_per_s":    730, "duration_yr": 0.01,
+    {"segment": "NRHO  →  low lunar orbit",      "dv_m_per_s":    730, "duration_yr": 0.00137,
      "notes": "Gateway-to-LLO transfer, ~0.73 km/s (Whitley & Martinez 2016). "
-              "The price a cislunar depot pays to service the surface."},
+              "The price a cislunar depot pays to service the surface.  "
+              "Duration 0.5 day (0.00137 yr), the transfer time Whitley & "
+              "Martinez give with the 730 m/s for NRO to polar LLO (Table 3, "
+              "p. 4; Table 6, p. 8); 0.01 yr until data contract 1.30.0 "
+              "(General_Research rc-691)."},
     {"segment": "LLO  →  lunar surface (descent)", "dv_m_per_s": 2_050, "duration_yr": 0.001,
      "notes": "Apollo LM powered descent as flown: the descent engine's "
               "velocity change on Apollo 15, 16 and 17 was 6,813, 6,703 and "

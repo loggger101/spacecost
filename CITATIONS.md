@@ -73,6 +73,17 @@ ones that carry more than one row.
 | ESA, 2022 Copernicus contract awards, p. 1; European Spaceflight on Sentinel-1C | Vega C's €48.62M Sentinel-1C launch-service contract, an institutional contract (rc-720) |
 | LandSpace, ZQ-2E product page; LandSpace, Y5 flight release (2026-05-14) | Zhuque-2E's 6,000 kg to 200 km LEO and 4,000 kg to 500 km SSO (rc-714) |
 | Galactic Energy, Pallas-1 maiden-flight release (2026-09-02) and product page | Pallas-1's general 5-7 t LEO and 7 t with Eros, beside the row's unsourced orbit ratings (rc-713) |
+| Northrop Grumman & Firefly Aerospace, *Eclipse medium launch vehicle* data sheet DS18019_031726 (2026), <https://cdn.northropgrumman.com/-/media/Project/Northrop-Grumman/ngc/what-we-do/space/launch-vehicles/eclipse/Eclipse_medium-launch-vehicle-datasheet-031726.pdf>, p. 2; and Firefly, Eclipse vehicle page, <https://fireflyspace.com/eclipse/> | Eclipse's 16,300 kg (200 km), 3,200 kg GTO and 2,300 kg TLI design ratings, its dimensioned payload envelope, and its LOX / RP-1 propulsion (rc-922, rc-923, rc-924) |
+| ULA, *Vulcan Leo 1 updates* (15-18 Nov 2026), <https://blog.ulalaunch.com/blog/vulcan-leo-1-updates> | Vulcan VC6's first launch, V-012, a VC6L, and its failure to reach orbit (rc-997) |
+| ULA, *Vulcan Launch Systems User's Guide* (Oct 2023), <https://www.ulalaunch.com/docs/default-source/rockets/2023_vulcan_user_guide.pdf>, Table 2.2.5-1 | the VC2S, VC4S and VC6S escape endpoints: TLI at C3 -2 and C3 +20 km2/s2 (rc-996) |
+| Arianespace, *Ariane 6 User's Manual* Issue 2 Rev 0 (Feb 2021), <https://www.arianespace.com/app/uploads/sites/4/2024/10/Mua-6_Issue-2_Revision-0_March-2021.pdf>, s2.4.4-2.4.6, pp. 2-10 and 2-11 | Ariane 62 and 64 lunar-transfer, Earth-escape and HEO L2 cases (rc-1011) |
+| ESA, *Launches from Europe's Spaceport from 2012* (to VA270), <https://www.esa.int/nb/articles/about-us/directorates/space-transportation/launches-from-europe-s-spaceport-from-2012>; Arianespace, VA271 launch report (24 Nov 2026); Arianespace, *Ariane 6: post-launch update* (31 Jul 2024), <https://newsroom.arianespace.com/ariane-6-post-launch-update/> | the fleet-wide Ariane 6 count and VA262's partial failure (rc-1012) |
+| MHI, *Past Missions*, H3 (through F10), <https://www.mhi.com/business/products-services/space-defense/launch-service/past-missions>; JAXA, *Launch Records*, <https://global.jaxa.jp/projects/result.html>; JAXA, H3 F8 failure investigation report (23 Jul 2026), secs 2.1 and 5.2; JAXA, F10 MMX launch result (20 Oct 2026) | the fleet-wide H3 count and F8's configuration and cause (rc-1000) |
+| JAXA, *H3 launch vehicle development status*, document 44-3 (29 Nov 2018), <https://www.jaxa.jp/press/2018/11/files/20181129_h3.pdf>, slide 2; JAXA, F6 (Type 30 test vehicle) launch result (12 Jun 2026); JAXA, phased transition of H3 to private-sector launch (20 Nov 2026), footnote 3 | the H3-30S's >= 4 t to 500 km SSO design rating, and F6 as a JAXA test flight (rc-999) |
+| NASA, *What Was the Saturn V?*, <https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v/>; NASA, *Saturn V Launch Vehicle Flight Evaluation Report AS-512*, TM X-69534, NTRS 19730025089, Table 16-7; Orloff, *Apollo by the Numbers*, NASA SP-2000-4029, p. 307 | Saturn V's 43,500 kg to the Moon, and Apollo 17's spacecraft mass at S-IVB cutoff and after docking (rc-1022) |
+| Galactic Energy, *Pallas 1 User's Guide* V2023.1, Tables 1-3, <https://www.galactic-energy.cn/qnimgs/A15D1080-6F8C-4C6A-833F-73803D8B7thinv3_thinkv_2023-10-31_6540b39c53fb6.pdf> | Pallas-1's 5 t LEO, with no altitude, and its 700 km SSO projections of 1,610 kg (Wenchang) and 1,961 kg (Jiuquan) (rc-907) |
+| CNSA, Long March 10B maiden-flight report (10 Jul 2026), <https://www.cnsa.gov.cn/n6758823/n6758838/c10761540/content.html>; Chen Muye (CASC), CCTV interview (10 Jul 2026), as transcribed by Yunnan Net, <https://news.yunnan.cn/system/2026/07/10/034076773.shtml> | Long March 10B's 16 t to 200 km reusable, and 11 t to 900 km at 50 deg with recovery; the flight outcome (rc-882) |
+| Space Pioneer, TL-3 product page, <https://www.spacepioneer.cc/tianlong/TL3>, and sea static-fire release (15 Sep 2025), <https://spacepioneer.cc/news/detail/134>; Suzhou Daily via the Suzhou government portal (12 Jun 2024) | Tianlong-3's 17-22 t LEO and 10-17 t 500 km SSO design ranges, and the older 17 t / 14 t pair (rc-925) |
 | JAXA, Epsilon S development status briefing (2023-07-07), p. 5; IHI Aerospace, Epsilon launch-service page | Epsilon S's 1,400 kg requirement and 1,200+ kg service lower bound to 500 km / 31.1 deg (rc-716) |
 | TASS / Glavkosmos (2018) | Soyuz-2.1's $48.5M with Fregat, nominal 2018 and not variant-specific (rc-620) |
 | O'Neill, *The Colonization of Space*, Physics Today 27(9), 32-40 (1974), <https://doi.org/10.1063/1.3128863>; NASA SP-428, *Space Resources and Space Settlements*, Mass Drivers III: Engineering, p. 149 | the lunar mass driver: the concept, and the 1977 model built at MIT and shown at Princeton (rc-790) |
@@ -117,12 +128,15 @@ states the volume.
 | Blue Origin, New Glenn Payload User's Guide Rev C (Oct 2018), Fig 5-2 | New Glenn |
 | Rocket Lab, Electron Payload User's Guide 7.0; Neutron Payload User's Guide 1.0 (Jan 2025), Fig 13 | Electron, Neutron |
 | Firefly, Alpha Payload User's Guide v2.0 (Aug 2019), Fig 8 | Alpha |
+| Firefly, Alpha Payload User's Guide v5.2 (Jul 2025), p. 3 | Alpha's $19M dedicated launch price since 1.30.0 (rc-322) |
+| Rocket Lab, investor release, 9 Nov 2026 (Q3 2026 results) | Neutron's $70M base launch price since 1.30.0 (rc-618) |
+| Aerojet-General Corporation, *Sea Dragon concept*, LRP-297 vol. 1, NASA-CR-52817 (1963), NTRS 19880069339, Table II-A-1, p. II-A-6, and Sec. II-C, p. II-C-2 | Sea Dragon's 1,121,000 lb (508,477 kg) expendable payload, Configuration No. 135, since 1.30.0 (rc-789) |
 | Northrop Grumman, Minotaur IV/V/VI User's Guide Rel 2.5 (Nov 2025); Pegasus User's Guide Rel 8.2 (Sep 2020) | Minotaur IV, Pegasus XL |
 | Arianespace, Ariane 5 User's Manual Iss 5 Rev 1; Ariane 6 User's Manual Iss 2; Vega User's Manual Iss 4; Vega C User's Manual Iss 0; Soyuz CSG User's Manual Iss 2 | Ariane 5 ECA, Ariane 6 A62 and A64, Vega, Vega C, Soyuz-2.1a and 2.1b |
 | ILS, Proton Mission Planner's Guide Rev 7 (Jul 2009), App E | Proton-M |
 | MHI, H-IIA User's Manual Ver 4.0, Fig 4.5-2 | H-IIA 204 |
 | CALT, LM-2C User's Manual (1999); CGWIC, LM-3A Series User's Manual (2011), Fig 4-5b | Long March 2C, Long March 3B/E |
-| Galactic Energy, Ceres-1 and Pallas-1 User's Manuals (2023) | Ceres-1, Pallas-1 |
+| Galactic Energy, Ceres 1 User's Guide V2023.2, s05 (PDF p. 5) and s09 (PDF p. 11, dedicated single-satellite layout); Pallas 1 User's Guide V2023.1, Fig 6 (PDF p. 4) | Ceres-1 (rc-906), Pallas-1's 4,200 mm option, beside its 3,350 mm one (rc-908) |
 | Reaction Engines, SKYLON Users' Manual Rev 1, Fig 13 | Skylon |
 | VSSC (ISRO), GSLV MkIII specifications (`published`, 110 m³) | LVM3 |
 | Orienspace via Tencent News, 2023-11-22 (`published`, 100 m³) | Gravity-1 |
@@ -141,13 +155,15 @@ so a study can state what it excluded.
 
 | source | what it establishes |
 |---|---|
-| DOD Aerospace Standard Prices, FY20 | hydrazine, MMH, N2O4 pricing (a list no longer findable to re-check) |
-| DLA Energy, Aerospace Standard Prices FY2025 (effective Oct 1 2024) | the LOX component ($0.37/kg, rc-185), and the government price of MMH, NTO and hydrazine, quoted beside the rows as a comparison and not used for a value |
+| DOD Aerospace Standard Prices, FY20 | MMH and N2O4 pricing until data contract 1.30.0 (a list no longer findable to re-check) |
+| DLA Energy, Aerospace Standard Prices FY2025 (effective Oct 1 2024) | the LOX component until 1.30.0 ($0.37/kg, rc-185), and the government price of hydrazine, quoted beside its row as a comparison |
+| DLA Energy, Aerospace Standard Prices FY2026 (effective Oct 1 2025), attachment p. 2 | since data contract 1.30.0, the LOX component ($296.77 per short ton, $0.327/kg, rc-311) and the MMH and N2O4 components (MMH $219.10/lb, MON-3 $95.53/lb, rc-326) |
+| Epic Aerospace, Capabilities page, High Test Peroxide | the HTP-98 component since 1.30.0: $65/kg for 98% HTP, minimum order 280 kg, shipping extra (rc-319) |
 | Space Insider, How Much Does Rocket Fuel Really Cost? (J. Seibert, Jun 13 2023) | hydrazine's commercial price, up to ~$75.8/kg (once cited as "AIAA 2024") |
 | SETS Space / Electric Propulsion, 2024 | argon ion pricing, and the high end of krypton's band ("$2,100-$4,800" flight grade) |
 | Idaho National Laboratory, INL/RPT-23-75203, Krypton and xenon recovery cost-benefit, 2023 | the low end of krypton's band: a market survey putting bulk Kr prices at "around $1/L"; and the price of xenon, around $60/L in Q1 2023 |
 | World Bank Commodity Markets (Pink Sheet), natural gas US and LNG Japan, 2025 means | the two ends of the bracket liquid methane's $0.40/kg sits in |
-| Rafalskyi et al., Nature 599, 2021; USGS Mineral Commodity Summaries 2026, Iodine | iodine's flight record, and its market; the paper's US$60 is a total cost, not a price per kg |
+| Rafalskyi et al., Nature 599, 2021; USGS Mineral Commodity Summaries 2026, Iodine, p. 2; SQM 2025 Annual Report, p. 111, and 2Q2026 results presentation, slide 6 | iodine's flight record, and its market: the $73/kg 2025 crystal spot average the component takes since 1.30.0, with SQM's $71.7 and $73.4/kg beside it (rc-292); the paper's US$60 is a total cost, not a price per kg |
 | CME Rulebook Chapter 220; Sabine Pipe Line tariff section 7.1; ASHRAE 2021 Fundamentals ch. 28 Table 3; NIST SP 811 Appendix B.8 | the gross-heat basis of a Henry Hub quote and the conversion to methane's USD/kg |
 | NASA-STD-(I)-5019 class hardware | COPV burst performance factor, ~392 kJ/kg |
 | Shuttle External Tank, Falcon 9 second stage, Centaur III | the flight anchors the tankage model is calibrated on |
@@ -204,7 +220,8 @@ so a study can state what it excluded.
 | Mulkey & Cardiff (NASA GSFC), *Green Propulsion: A NASA GSFC Assessment*, 3AF Space Propulsion 2024, NTRS 20240006111, <https://ntrs.nasa.gov/citations/20240006111>, pp. 10-11 | PRISMA (2010) and its LMP-103S HPGP system, the green monoprop row's earlier flight; no performance figure is taken from it (rc-756) |
 | Pourpoint, Wood, Pfeil, Tsohas & Son, *Feasibility Study and Demonstration of an Aluminum and Ice Solid Propellant*, Int. J. Aerospace Eng. 2012, 874076, <https://doi.org/10.1155/2012/874076>, sec. 7 | ALICE: the 7 Aug 2009 flight, and the 210 s peak Isp calculated from ground tests as the flight estimate (rc-755) |
 | Risha, Connell, Yetter, Sundaram & Yang, *Combustion of Frozen Nanoaluminum and Water Mixtures*, J. Propulsion & Power 30(1), 133-142, 2014, <https://doi.org/10.2514/1.B34783>, Sec. I and Table 7 | ALICE: the ideal 207 / 230 s and the static-motor 56 / 83 / 133 s (rc-755) |
-| Kerslake et al., *Flight and Ground Performance of the SERT II Thruster*, NASA-TM-X-52848, 1970, NTRS 19700022477, <https://ntrs.nasa.gov/citations/19700022477> | mercury ion: SERT-II's mercury bombardment thrusters, 1970 (rc-757) |
+| Kerslake et al., *Flight and Ground Performance of the SERT II Thruster*, NASA-TM-X-52848, 1970, NTRS 19700022477, <https://ntrs.nasa.gov/citations/19700022477> | mercury ion: SERT-II's mercury bombardment thrusters, 1970 (rc-757), and the 4,200 s Isp at about 850 W and 28 mN the row takes since 1.30.0 (rc-758) |
+| Krejci et al. 2018, IFM Nano FEEP flight demonstration, sec. 3.1 | FEEP first flight: the IFM Nano demonstrator launched 12 January 2018 (rc-954) |
 | Worlock, James, Hunter & Bartlett, *ATS-6 Cesium Bombardment Engine North-South Stationkeeping Experiment*, IEEE Trans. AES-11, 1975, NTRS 19760034957, <https://ntrs.nasa.gov/citations/19760034957> | ATS-6 flew cesium, not mercury (rc-757) |
 | Hamidian & Dahlgren, *Testing and Evaluation of the LES-6 Pulsed Plasma Thruster*, JPL TM 33-630, 1973, NTRS 19740002615, <https://ntrs.nasa.gov/citations/19740002615>, p. 1 | PPT: LES-6's use in 1968 (rc-759) |
 | Zalawski, Benson, Smernan & Hoskins, *On-Orbit Testing of the EO-1 Pulsed Plasma Thruster*, 2002, NTRS 20030025690, Table 1, p. 2; and NASA Science, *Earth Observing-1* mission page, <https://science.nasa.gov/mission/eo-1/> | PPT: EO-1's launch (21 Nov 2000), its flown unit's 650-1,400 s and 8% efficiency, the row's 0.08 (rc-759) |
@@ -222,7 +239,10 @@ so a study can state what it excluded.
 | Lemmon & Span, *Short Fundamental Equations of State for 20 Industrial Fluids*, J. Chem. Eng. Data 51(3), 785-850 (2006), <https://doi.org/10.1021/je050186n> | krypton 0.872 kg/L at 18 MPa and xenon 1.868 kg/L at 10 MPa, both at 293.15 K, beside the stored 0.550 and 2.000 (rc-686, rc-688, rc-860) |
 | Span, Lemmon, Jacobsen, Wagner & Yokozeki, *A Reference Equation of State for the Thermodynamic Properties of Nitrogen*, J. Phys. Chem. Ref. Data 29(6), 1361-1433 (2000), <https://doi.org/10.1063/1.1349047> | nitrogen 0.302 kg/L at 293.15 K / 30 MPa beside the stored 0.250 (rc-687, rc-860) |
 | Cannon, Gialich & Acain, *Precious and structural metals on asteroids*, Planet. Space Sci. 225, 105608 (2023), <https://doi.org/10.1016/j.pss.2022.105608>, abstract | ALICE: the general prospect of reducing aluminium and other base metals from asteroid material; no ALICE process, yield or energy (rc-863) |
-| Polk, Choueiri, Sheppard, Smith, Goebel, Martin & Polzin, *Development of High Power Lithium Magnetoplasmadynamic Thrusters to Support Human Mars Exploration*, IEPC-2024-841, 38th International Electric Propulsion Conference, Toulouse (2024), <https://alfven.princeton.edu/publications/pdf/polk-iepc-2024.pdf>, pp. 2 and 6 | lithium MPD: Princeton's 150 kW and 200 kW results (44% at 3,724 s, 50% at 4,240 s), beside the row's 4,000 s, 0.40 and 40 kg/N scenarios (rc-845) |
+| Polk, Choueiri, Sheppard, Smith, Goebel, Martin & Polzin, *Development of High Power Lithium Magnetoplasmadynamic Thrusters to Support Human Mars Exploration*, IEPC-2024-841, 38th International Electric Propulsion Conference, Toulouse (2024), <https://alfven.princeton.edu/publications/pdf/polk-iepc-2024.pdf>, pp. 2 and 6 | lithium MPD: the MAI thrusters' measured 150 kW and 200 kW points (44% at 3,724 s, 50% at 4,240 s), beside the row's 4,000 s, 0.40 and 40 kg/N scenarios; Princeton is the facility history, not these points (rc-845, rc-967) |
+| Tikhonov, Semenikhin, Brophy & Polk, *Performance of 130 kW MPD Thruster with an External Magnetic Field and Li as a Propellant*, IEPC-97-117, 25th International Electric Propulsion Conference (1997), <https://electricrocket.org/IEPC/7117.pdf>, p. 728 | lithium MPD: RIAME MAI's own account of testing to 130 kW, with JPL (rc-967) |
+| Anderson et al., *Experimental results from the ST7 mission on LISA Pathfinder*, Phys. Rev. D 98, 102005 (2018), <https://doi.org/10.1103/PhysRevD.98.102005>, Sec. II.A | electrospray: ST7-DRS's EMI-Im propellant and field-emission cathode neutralisers, the class heritage beside the row's EMI-BF4 scenario (rc-957) |
+| NASA, *State of the Art Small Spacecraft Technology* (2021), NASA/TP-20210021263, <https://ntrs.nasa.gov/citations/20210021263>, Table 4-8 | electrospray: Accion TILE-3 on EMI-BF4 (rc-957) |
 
 `first_flight` is the year of the first launch or flight of a vehicle using
 that propulsion, successful or not, as `first_flight_year` is for a launch
@@ -250,7 +270,7 @@ table's $/kg-to-orbit.
 | Whitley et al., *Global Exploration Roadmap Derived Concept for Human Exploration of the Moon*, GLEX-2017-3.2A.1 (2017), NTRS 20170004964, <https://ntrs.nasa.gov/citations/20170004964>, printed pp. 2-3 | total delta-v of 1,500 m/s (NRHO), 1,600 (L2 halo) and 1,800 (DRO) in a crewed lunar staging-orbit trade, cited beside the TLI to NRHO row; not a depot-cost ranking and not the row's 450 m/s (rc-853) |
 | Pennsylvania State University (NASA/USRA Advanced Design Program), *Preliminary subsystem designs for the Assured Crew Return Vehicle (ACRV)*, vol. 1, NASA-CR-186677-VOL-1 (1990), NTRS 19900016723, <https://ntrs.nasa.gov/citations/19900016723>, Table 4B, printed p. 25 | 915 m/s TEI plus 60 m/s mid-course from a 200-km lunar orbit to a 400-km Earth orbit, 975 m/s: the comparator beside the 850 m/s lunar TEI scenario, whose endpoint differs (rc-861) |
 | Benson, Asher & Reese, *Enhancing Fast Transfer Launch Availability to the NRHO Using a Phasing Loop Approach*, AAS GN&C 2025, NTRS 20250000718, <https://ntrs.nasa.gov/citations/20250000718>, slide 5 | TLI → NRHO insertion: 400-450 m/s, whose top the row takes (rc-683) |
-| Martinez & Whitley, *Options for Staging Orbits in Cis-Lunar Space*, IEEE Aerospace 2015, NTRS 20150019648 | NRO-to-LLO access (730 m/s, Table 3), context for the NRHO row; it gives no TLI-to-NRHO figure (rc-683) |
+| Martinez & Whitley, *Options for Staging Orbits in Cis-Lunar Space*, IEEE Aerospace 2015, NTRS 20150019648 | NRO-to-LLO access (730 m/s and 0.5 day, Tables 3 and 6), the NRHO → LLO row's delta-v and, since 1.30.0, its duration (rc-691); it gives no TLI-to-NRHO figure (rc-683) |
 | NASA ISPT, Aerocapture for Discovery Missions, 2010, p. 12 | all-propulsive insertion for NEO return, ~4-5 km/s; why the aerocapture saving is unsourced (rc-293) |
 | Beaurain, Souchier, Moravie, Sackheim & Cikanek, *Earth-to-Orbit Rocket Propulsion*, International Air and Space Symposium and Exposition preprint (Jul 2003), NTRS 20030066115, <https://ntrs.nasa.gov/citations/20030066115>, abstract | ~9 km/s to an Earth parking orbit with gravity and drag losses: the scale beside the 9,400 m/s surface-to-LEO scenario, not its exact value (rc-831) |
 
@@ -322,6 +342,7 @@ Lambert solve against an ephemeris; these are what you price the answer with.
 | Stubbs & Wang, Icarus 217, 2012, p. 275 | Vesta's surface solar visibility, beside the dark fraction (rc-413) |
 | Csank, Electric Power on the Lunar Surface, NTRS 20240013588, slide 12 | regenerative fuel cell system Wh/kg by mission case (rc-414) |
 | Comparators named in 0.16.2's notes (General_Research rc-202 to rc-416; each note names its own) | DLA FY2026 aerospace standard prices; SSC and NASA launch task orders; Firefly, Orienspace, JAXA, Xinhua and Guangzhou Daily price statements; Epignosis Insights and Epic Aerospace propellant prices; NASA KSC MLI tests (NTRS 20110014002); NASA G2 flywheel; NASA OIG IG-24-013 and IG-26-010; NASA Glenn NEXT-C contract; JPL MOCS 2014; Gallagher Q3 2026; Leucht, Prater & Vetcha 2024; NASA LuSTR; Herberhold et al. 2026; Barker et al. 2021; Daly et al. 2020 |
+| Sources named in 0.22.0's notes and comments (General_Research rc-291 to rc-1025; each note names its own, with its page) | Propulsion: Accion TILE-3 data sheet and NASA SoA 2021 Table 4-8; ENPULSION IFM Nano data sheets ENP2018-001 F.1 and I.1, Krejci et al. 2018; Zalawski et al. and NASA/TM-2000-210340 (EO-1 PPT); Aerojet MR-509/MR-510 data sheets; NASA/TP-20260001499, NASA's 28 Apr 2026 JPL MPD release, NASA-CR-135141 (lithium); Rafalskyi et al. 2021; Gerrish & Schmidt 1999 (NTRS 19990080056); Galea et al. 2023 (J. Fusion Energy 42:4); Herberhold et al. 2026. Launch: Murphy & Bull, BRL Report 1327, NASA/TM-2004-211523, US Army Yuma Proving Ground (23 Aug 2016), NASA Ames Test Planning Guide Rev. J (HARP and light-gas guns); Reaction Engines (15 Jun 2015), UK Space Agency (22 Oct 2019), Aerospace Corporation ATR-2022-00387, Companies House (Skylon); ULA Vulcan User's Guide Tables 2.2.1-1 and pp. 4-8, 4-9; SpaceX EU prospectus (Jun 2026); SpaceX, ULA and Rocket Lab user's-guide load tables; JAXA H3 page; Blue Origin New Glenn 9x4 page. Operations and storage: Kulkarni et al. 2024; Arumugam et al. 2026; JPL D-101316; Schmitz et al. 2023; FAA PRA notice 2019-09588; Weber & Greer 1965; Calla et al.; Giel et al. 2025; SCaN MOCS Rev. 4 and JPL 820-100 Rev. H; JPL D-99657 and NASA's 2022 Next Gen RTG Mod 1 fact sheet; NASA OIG IG-16-025 and the CRS-7 manifest; ESA (Common Berthing Mechanism); Gaier; Spohn et al.; Kikuchi et al.; NASA Blue Ghost dust-screen results; GAO on HLS launches; Antreasian et al. (NTRS 20210025471). Environments: NOAA GOES-R design data book; NASA/TM-2020-220481 Table 6-2; NASA/TM-20240001217; Bolton & Jun and the 2016 Juno press kit; Appelbaum & Flood Table IV; JPL (Jul 2007) and NASA (2018, 2019) on Opportunity |
 | Lewis et al. 2020 (NASA Langley), Table 2; Palaszewski, NTRS 20210026187, Table 3 | Mars ascent delta-v bracketing the 4,100 m/s scenario (rc-377) |
 | Morren, NASA TM-105877, 1992, Table II | the 234 s water resistojet measurement, the top of the band (rc-378) |
 | Carrier 1974; Graf 1993 (NASA RP-1265); Shearer et al. 2023; Nakamura et al. 2025 and 2012; Bonitz et al. 2009; Lauretta et al. 2024; NASA Release 21-117; Jia et al. 2021; Wang et al. 2024; ESA's Philae account; the InSight team's NASA Q&A | each flight outcome in the mining success tally (rc-396 to rc-407) |
@@ -378,16 +399,27 @@ and the light time all follow from those by formula. The formulas are in
 | NASA Mars Fact Sheet | Mars mass, radius and rotation; the Phobos mass and axes the Phobos row is compared against |
 | Willner, Shi & Oberst 2014, Phobos' shape and topography models, *Planet. Space Sci.* 102:51-59 (with the GM it quotes from Andert et al. 2011) | the Phobos mean radius, volume and mass the Phobos row is compared against (neither prints the row's radius) |
 | Guo et al., MNRAS 548, stag578, 2026, Table 3 | Phobos GM, the mass since 1.26.0 (rc-331) |
+| Ernst et al. 2023, *Earth, Planets and Space* 75:103, Table 5 | Phobos mean radius since 1.30.0: 11.08 ± 0.04 km, the equivalent-volume sphere of the SPC shape model (rc-587) |
+| Quillen, Lane, Nakajima & Wright 2020, Table 1 | the 11.2667 km Phobos radius the row carried until 1.30.0 (rc-587) |
 | Farnocchia et al., AJ 168:21, 2024, Table 2 | Psyche GM and mass since 1.26.0 (rc-332) |
-| Lauretta et al. 2019, *Nature* (OSIRIS-REx) | Bennu mass, radius, rotation, orbit |
-| Watanabe et al. 2019, *Science* (Hayabusa2) | Ryugu mass, radius, rotation, orbit |
-| Yeomans et al. 2000, *Science* (NEAR Shoemaker) | Eros mass and radius |
-| Daly et al. 2023, *Nature* (DART) | Didymos rotation, and the system mass and diameter the row's unsourced mass and radius sit inside |
-| Russell et al. 2016, *Science* (Dawn) | Ceres mass and radius |
+| Lauretta et al. 2019, *Nature* (OSIRIS-REx) | Bennu mass, radius, rotation |
+| Lauretta et al. 2015, *Meteoritics & Planetary Science* 50:834-849, <https://doi.org/10.1111/maps.12353>, Table 2 (JPL solution 85, epoch 2011 January 1.0 TDB) | Bennu perihelion, semimajor axis and aphelion (rc-932) |
+| Watanabe et al. 2019, *Science* (Hayabusa2) | Ryugu mass, radius, rotation |
+| Wada et al. 2018, *Progress in Earth and Planetary Science* 5:82, <https://doi.org/10.1186/s40645-018-0237-y>, Table 1, p. 3 (JPL Horizons, 2017-05-16) | Ryugu perihelion, semimajor axis and aphelion (rc-933) |
+| Yeomans et al. 2000, *Science* 289:2085-2088 (NEAR Shoemaker), Table 1 | Eros mass, and the 2503 km3 volume the mean radius is the sphere of; escape along the local normal, 3.1-17.2 m/s (rc-890) |
+| Thomas et al. 2002, *Icarus* 155:18-37, <https://doi.org/10.1006/icar.2001.6755>, Table I | Eros's local effective surface gravity, 2.4-5.5 mm/s2, beside the row's spherical benchmark (rc-890) |
+| Daly et al. 2023, *Nature* (DART) | Didymos rotation, and Dimorphos's ~4.3e9 kg, subtracted from the binary mass for the primary (rc-883) |
+| Richardson et al. 2024, *Planetary Science Journal*, Table 2, p. 3 (preimpact column, after Naidu et al. 2024 and Barnouin et al. 2024) | Didymos since 1.30.0: binary mass (5.3 ± 0.2)e11 kg and the 730 ± 17 m volume-equivalent primary diameter (rc-883) |
+| Patterson 2019, NTRS, Didymos target parameters | the 5.278e11 kg total system mass and 780 m primary diameter the Didymos row carried until 1.30.0 (rc-883) |
+| ESA NEO Coordination Centre, 65803 Didymos orbital properties, solution at MJD 61200 (computed 2026-07-30) | Didymos perihelion, semimajor axis and aphelion since 1.30.0 (rc-931) |
+| ESA, *Sir Brian May adds new dimension to Hera asteroid*, Hera mission update (19 Nov 2026), <https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/sir-brian-may-adds-new-dimension-to-hera-asteroid> | Hera's Didymos stereo pair of 6 Nov 2026, from 29.7 km (rc-884) |
+| NASA PDS Small Bodies Node, 1 Ceres target context v1.2 (urn:nasa:pds:context:target:dwarf_planet.1_ceres) | Ceres mass, 9.3835e20 kg (rc-875) |
+| Raymond & Roatsch, *Ceres Coordinate System Description* (28 Jun 2018), Dawn gravity archive DWNCGRS_2 V3, Table 1 (Dawn Final) | Ceres equivalent spherical radius, 469.73 km (rc-875) |
+| Russell et al. 2016, *Science* (Dawn) | Ceres mass and radius at their printed precision, 9.384e20 kg and 469.7 km, the earlier comparison (rc-875) |
 | Kretlow 2020, SiMDA data set (as tabulated in Kretlow 2022, *A&A* 668:A141, Table 2) | Psyche mass |
 | Siltala & Granvik 2021 | Psyche radius, and a mass 3% below the row's as a cross-check |
 | Ferrais, Vernazza, Jorda et al., A&A 638:L15 (2020), DOI 10.1051/0004-6361/202038100 | Psyche's volume-equivalent diameter, the one Siltala & Granvik adopt |
-| JPL Small-Body Database | perihelion, semi-major axis and aphelion for every named body |
+| JPL Small-Body Database | perihelion, semi-major axis and aphelion for every named body but Bennu and Ryugu, whose rows cite the published solution they round (rc-932, rc-933) |
 
 **Illumination and orbits**
 
@@ -463,7 +495,8 @@ Fill both in from the copy you used rather than from this page:
 `spacecost.__version__` is the package release and `spacecost.DATA_VERSION`
 the data contract, which every output CSV also carries in its
 `pipeline_version` column. A build also writes `build_manifest.json` beside
-the tables, naming both with the catalog date.
+the tables, naming both with the catalog date and how the fuels were priced:
+reference prices, live quotes, or a named snapshot with its sha256 (rc-874).
 
 ## 10. Citing the upstream project
 
