@@ -170,7 +170,9 @@ once its colder tank is priced in it carries twenty times the tank.
 `_tank_kg_per_L` derives kg of tank per litre per storage class from a
 thin-walled pressure vessel, anchored on flight articles (Shuttle ET at 0.0129
 kg/L, Falcon 9 second stage at 0.033, Centaur III at 0.035), with COPVs sized
-off a burst performance factor instead. Hydrolox lands at 9.7% of propellant
+off a burst performance factor instead. Xenon is the exception: its two rows
+carry the tank Dawn flew, 21.6 kg around 425 kg, because the burst relation
+came out two and a half times lighter than that. Hydrolox lands at 9.7% of propellant
 mass against Centaur's measured ~9.7%. An unknown storage class **raises**
 rather than defaulting, because a silent default is how a new propellant gets a
 free ride.
@@ -676,7 +678,7 @@ build` rebuilds the whole thing.
 These tables were built over fourteen releases as **Module 3 of
 [economicspace](https://github.com/loggger101/economicspace)**, an asteroid
 mining profitability pipeline, and extracted at `pipeline_version` 1.14.0
-(commit `b0b18b2`; the contract is 1.31.1 as of this release). Two thirds of
+(commit `b0b18b2`; the contract is 1.32.0 as of this release). Two thirds of
 that module was annotated reference data and nothing in its schema knows what
 an asteroid is, which is the argument for splitting it out: a launch price is
 useful to anyone costing a mission. economicspace consumes this package as its

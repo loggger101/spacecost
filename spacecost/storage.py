@@ -113,9 +113,10 @@ STORAGE_REFERENCE: List[dict] = [
         "trl":             9,
         "reference_year":  _REF_YEAR_STORAGE,
         "notes": "~40 km × g0.  Sets tank mass for every supercritical-gas "
-                 "propellant: m/V = 1.5·p_operating/(PV/W).  This is why xenon "
-                 "at 10 MPa pays 1.9% of its mass in tankage and krypton at "
-                 "18 MPa pays 12.5% — the cheaper propellant needs the heavier "
+                 "propellant but xenon: m/V = 1.5·p_operating/(PV/W).  By it "
+                 "xenon at 10 MPa would pay 2.05% of its mass in tankage and "
+                 "krypton at 18 MPa pays 7.9%; xenon's rows carry Dawn's flown "
+                 "5.1% since data contract 1.32.0 — the cheaper propellant needs the heavier "
                  "bottle, and the trade did not exist in this model before.\n"
                  "Comparator: six cryogenic NASA test articles on two liner "
                  "configurations burst at P_b·V/W of 326.5-416.6 kJ/kg (NTRS "

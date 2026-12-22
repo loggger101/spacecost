@@ -137,3 +137,25 @@ def test_isru_plant_throughput_row():
     row = ops[ops["category"] == "ISRU propellant plant throughput"].iloc[0]
     assert row["value"] == pytest.approx(11_670.0 / (225.0 / 365.25) / 2_600.0, abs=0.01)
     assert row["range_low"] <= row["value"] <= row["range_high"]
+
+
+def test_xenon_rows_carry_the_tank_dawn_flew():
+    """Both xenon rows hold Dawn's 0.051, and no other gas row leaves the relation.
+
+    Typed here on purpose: the constant is a flown article's figure, not a
+    derivation, so nothing else would notice it drifting.
+    """
+    from spacecost.propellants import PROPELLANTS_REFERENCE, _tank_kg_per_L
+    pressure = {"Argon  (Hall / ion)": 18.0, "Krypton  (Hall)": 18.0}
+    xenon = [p for p in PROPELLANTS_REFERENCE if "xenon" in p["name"].lower()]
+    assert len(xenon) == 2
+    for p in xenon:
+        assert abs(p["tank_kg_per_L"] / p["density_kg_per_L"] - 0.051) < 1e-15, p["name"]
+        assert abs(21.6 / 425.0 - 0.051) < 5e-4
+    seen = 0
+    for p in PROPELLANTS_REFERENCE:
+        if p["name"] in pressure:
+            seen += 1
+            assert p["tank_kg_per_L"] == _tank_kg_per_L("supercritical_gas",
+                                                        pressure[p["name"]])
+    assert seen == 2
