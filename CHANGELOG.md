@@ -13,6 +13,24 @@ may read a version as proof that a number moved.
 
 ## Package releases
 
+### 0.24.0 - 2026-12-21
+
+**Xenon's tank is the one Dawn flew. Data contract 1.31.1 → 1.32.0:
+`tank_kg_per_L` moves on the two xenon rows, "Xenon  (Hall / ion)" and
+"Nuclear electric  (NEP, xenon)", and no other value moves.**
+
+- **0.051 kg of tank per kg of xenon, was 0.0205.** Dawn carried 425 kg in a
+  21.6 kg tank (Valentian, US 8,893,514 B2, column 1, which gives
+  communications satellites 10 to 13%). The old figure was the COPV burst
+  relation at 10 MPa, 0.0383 kg/L; the rows now carry 0.0953 kg/L.
+- **Argon, krypton and nitrogen keep the relation.** No flown tank mass was
+  found for them, so xenon and the other bottled gases are no longer on one
+  basis: the comparison now favours the others, and the notes say so.
+- **No price moves.** No delivery chain or downleg flies on xenon, and nothing
+  in the summary table reads a tank mass.
+- **Notes.** The COPV row in `storage_systems` still quoted the tank fractions
+  of contract 1.27; it now gives the current ones.
+
 ### 0.23.0 - 2026-12-02
 
 **The Mars surface delivered price moves, $186,307 → $140,732/kg (-24.46%).

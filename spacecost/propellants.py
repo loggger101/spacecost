@@ -132,6 +132,18 @@ _TANK_BASE_KG_PER_L = 0.025
 # NASA-STD-(I)-5019 class hardware.  Burst is taken at 1.5 × operating.
 _COPV_PERFORMANCE_J_PER_KG = 392_000.0
 
+# Xenon's tank, as FLOWN rather than derived (data contract 1.32.0; owner's
+# decision).  Dawn carried 425 kg of xenon in a 21.6 kg tank, 0.051 kg per kg
+# (Valentian, US 8,893,514 B2, column 1, which puts communications satellites'
+# xenon tanks at 10 to 13%).  The COPV relation above gives 0.0205 at 10 MPa,
+# two and a half times lighter than the lightest xenon tank that figure set
+# reports: it is a vessel at its burst limit, with no liner, boss or mount.
+# Argon, krypton and nitrogen keep the relation, because no flown tank of
+# theirs has been found; theirs are optimistic by the same omissions, so a
+# comparison of xenon with them favours THEM, by an amount nothing here
+# measures.
+_XENON_TANK_KG_PER_KG = 0.051
+
 # Passive boil-off for LIQUID argon, %/day.  Derived from the LOX rate already
 # in this table rather than asserted, because the whole point of the v1.10.0
 # argon split is that a cryogen has to pay what a cryogen costs.
@@ -623,7 +635,8 @@ _COMPONENTS = {
 #            measurably more or less; the row assumes room temperature.
 # The COPV mass per litre does not depend on the gas, so the tank fractions
 # move inversely: argon 22.0% (was 22.9%), krypton 7.9% (12.5%), nitrogen
-# 38.0% (45.9%), xenon 2.05% (1.91%).
+# 38.0% (45.9%), xenon 2.05% (1.91%).  Since data contract 1.32.0 xenon's two
+# rows carry the 5.1% Dawn flew instead (`_XENON_TANK_KG_PER_KG`).
     #
     # Note the result barely moves with pressure, and that is the physics
     # rather than a coincidence: COPV mass goes as 1.5·p/(PV/W) and stored
@@ -631,7 +644,7 @@ _COMPONENTS = {
     # pressure cancels and molar mass is what is left, times Z.  Z is not one
     # here: at these bottles it is 0.94 for argon, 0.71 for krypton and 0.29
     # for xenon (pM / rho R T), so the heavy gases bottle better still than M
-    # alone predicts.  Xenon 2.05% /
+    # alone predicts.  By that relation xenon 2.05% /
     # krypton 7.9% / argon 22.0% still reads M = 131.3 / 83.8 / 39.9
     # backwards, and it is the whole reason a cheap propellant is not
     # automatically a good one.
@@ -945,7 +958,7 @@ PROPELLANTS_REFERENCE: List[dict] = [
         "restartable":           True,
         "propellantless":        False,
         "storage_class":         "supercritical_gas",
-        "tank_kg_per_L":         _tank_kg_per_L("supercritical_gas", 10.0),
+        "tank_kg_per_L":         _XENON_TANK_KG_PER_KG * _COMPONENTS["Xenon"]["density_kg_per_L"],
         "isru_feed_kg_per_kg":   None,
         "isru_feed_material":    None,
         "dv_penalty_factor":     _LOW_THRUST_DV_PENALTY,
@@ -967,7 +980,7 @@ PROPELLANTS_REFERENCE: List[dict] = [
                  "~2,800 s at 12 kW (Shastry et al., IEPC-2024, NTRS "
                  "20240006249).  "
                  "INL/RPT-23-75203: Xe sold at around $60/L in Q1 2023 = "
-                 "$10,243/kg at STP; used $10k/kg, Q1-2023 dollars.  Comparator: Epignosis Insights' composite fell to $2,650/kg by Aug 2026, analyst estimates rather than transactable prices, and NASA Glenn's Aug 2026 xenon buy publishes no quantity; $10,000 stays (General_Research rc-314).  The 54 kg/N is NEXT PM1's 12.7 kg (13.5 kg with harnesses) over 236 mN (NASA/TM-2011-216973, pp. 37-38), a predecessor proxy: NEXT-C is about 14 kg at 235 mN (NTRS 20205005689, pp. 4-5), ~60 kg/N, and neither figure states a system-mass boundary (General_Research rc-656).  Density 1.868 kg/L, the reference equation of state at 293.15 K / 10 MPa (Lemmon & Span 2006, CoolProp 8.0.0); until data contract 1.28.0 it was 2.000, which that equation gives only near 284 K, and the COPV was 0.0191 kg per kg of propellant where it is now 0.0205.  Near xenon's 289.7 K critical point the density is steep in temperature, so the row assumes a room-temperature bottle (General_Research rc-688, rc-859).",
+                 "$10,243/kg at STP; used $10k/kg, Q1-2023 dollars.  Comparator: Epignosis Insights' composite fell to $2,650/kg by Aug 2026, analyst estimates rather than transactable prices, and NASA Glenn's Aug 2026 xenon buy publishes no quantity; $10,000 stays (General_Research rc-314).  The 54 kg/N is NEXT PM1's 12.7 kg (13.5 kg with harnesses) over 236 mN (NASA/TM-2011-216973, pp. 37-38), a predecessor proxy: NEXT-C is about 14 kg at 235 mN (NTRS 20205005689, pp. 4-5), ~60 kg/N, and neither figure states a system-mass boundary (General_Research rc-656).  Density 1.868 kg/L, the reference equation of state at 293.15 K / 10 MPa (Lemmon & Span 2006, CoolProp 8.0.0); until data contract 1.28.0 it was 2.000, which that equation gives only near 284 K, and the derived COPV was 0.0191 kg per kg of propellant, then 0.0205.  Since data contract 1.32.0 the tank is 0.051 kg per kg of xenon, as Dawn flew it: 21.6 kg around 425 kg (Valentian, US 8,893,514 B2, column 1, which gives communications satellites 10 to 13%).  Near xenon's 289.7 K critical point the density is steep in temperature, so the row assumes a room-temperature bottle (General_Research rc-688, rc-859).",
     },
     {
         "name":                  "Argon  (Hall / ion)",
@@ -1004,7 +1017,8 @@ PROPELLANTS_REFERENCE: List[dict] = [
                  "zero at the same time, which gave it the lightest tank of any "
                  "gas here and no cryogenic hold penalty.  Honestly stored it "
                  "pays 22.0% of its own mass in COPV against krypton's 7.9% and "
-                 "xenon's 2.05% — argon is the LIGHTEST noble gas, so it is the "
+                 "xenon's 2.05% by the same relation (xenon's row carries "
+                 "Dawn's flown 5.1%) — argon is the LIGHTEST noble gas, so it is the "
                  "worst of the three to bottle, and $10/kg does not buy that "
                  "back.  The cryogenic article is a separate row below.  Comparator: DLA's FY2026 technical argon, $1.14/lb (~$2.51/kg), a government standard of unreconciled purity and packaging, not a replacement (General_Research rc-310).  Its 1,500 s, 0.40 and 40 kg/N are generic mission-model SCENARIOS: SpaceX gives only relative figures (2.4x the thrust and 1.5x the Isp of the first generation, Progress Report 2023, p. 48), and NASA S3VI names argon with no values (General_Research rc-657).",
     },
@@ -1272,7 +1286,10 @@ PROPELLANTS_REFERENCE: List[dict] = [
                  "until data contract 1.22.0.  ~2/3 the Isp, and a materially "
                  "worse tank: 0.872 kg/L "
                  "supercritical against xenon's 1.868 means the COPV masses 7.9% "
-                 "of the propellant against xenon's 2.05%.  Whether it beats "
+                 "of the propellant against xenon's 2.05% by the same relation; "
+                 "xenon's row carries Dawn's flown 5.1%, and no flown krypton "
+                 "tank mass was found, so the two rows' tanks are not on one "
+                 "basis and the comparison favours krypton.  Whether it beats "
                  "xenon is exactly the kind of trade this table now lets the "
                  "search resolve rather than assume.  The 0.45 is a total (thrust-power) efficiency and a scenario value.  NASA-457M's krypton discharge efficiency, 0.50 at 2,039 s and 300 V (Jacobson & Manzella, NASA/TM-2003-212700, App. p. 8), is a 50 kW-class lab figure on a narrower boundary: it brackets the value, it does not source it (General_Research rc-458).  Density 0.872 kg/L, the reference equation of state at 293.15 K / 18 MPa (Lemmon & Span 2006, CoolProp 8.0.0); until data contract 1.28.0 it was 0.550, which that equation gives only near 370 K, and the COPV was 0.125 kg per kg of propellant where it is now 0.079 (General_Research rc-686, rc-857).",
     },
@@ -1303,7 +1320,7 @@ PROPELLANTS_REFERENCE: List[dict] = [
                  "2021).  Isp 2,000 s is a SCENARIO: NASA/TM-2015-218829 (p. 19) gives ~2,000 s as Busek's target for a full-scale iodine Hall system at high thrust, a target for that system and not a measured Hall or gridded figure (General_Research rc-807).  "
                  "Stored as a SOLID at ambient pressure, ρ 4.93 kg/L, solid iodine's density at 25 C (WHO/HEP/ECH/WSH/2020.5, Table 1.1, p. 2), the material and not a loose-packed reservoir (General_Research rc-808), so "
                  "the reservoir masses 0.23% of the propellant against xenon's "
-                 "2.05% — by a wide margin the best storage density ever flown "
+                 "5.1% as flown on Dawn — by a wide margin the best storage density ever flown "
                  "outside mercury.  Cost $73/kg, the 2025 crystal spot average "
                  "(USGS Mineral Commodity Summaries 2026, Iodine, p. 2), beside "
                  "SQM's $71.7/kg 2025 average (Annual Report, p. 111) and "
@@ -1675,7 +1692,7 @@ PROPELLANTS_REFERENCE: List[dict] = [
         "restartable":           True,
         "propellantless":        False,
         "storage_class":         "supercritical_gas",
-        "tank_kg_per_L":         _tank_kg_per_L("supercritical_gas", 10.0),
+        "tank_kg_per_L":         _XENON_TANK_KG_PER_KG * _COMPONENTS["Xenon"]["density_kg_per_L"],
         "isru_feed_kg_per_kg":   None,
         "isru_feed_material":    None,
         "dv_penalty_factor":     _LOW_THRUST_DV_PENALTY,
@@ -1706,7 +1723,10 @@ PROPELLANTS_REFERENCE: List[dict] = [
                  "term.  A nuclear source does not scale that way, so selecting "
                  "this propellant WITHOUT teaching the power model about it "
                  "would still charge a solar array's mass.  Gated out until "
-                 "that is fixed; the row exists so the gap is visible.",
+                 "that is fixed; the row exists so the gap is visible.  The tank is "
+                 "0.051 kg per kg of xenon, as Dawn flew it (data contract "
+                 "1.32.0; Valentian, US 8,893,514 B2, column 1); the COPV "
+                 "relation gave 0.0205.",
     },
     {
         "name":                  "Solar thermal  (LH2)",
