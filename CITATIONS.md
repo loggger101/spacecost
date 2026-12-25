@@ -23,9 +23,9 @@ copyrightable; the compilation, the derivations and the prose in the `notes`
 fields are this project's own work, released under MIT.
 
 ⚠️  The upstream project this was extracted from, `economicspace`, does carry
-three sources that require citation as a condition of use: IMCCE SsODNet /
-ssoBFT, NEOWISE Diameters and Albedos V2.0, and the SDSS-based Asteroid Taxonomy
-V1.1. **None of the three feeds a value here, but ssoBFT is quoted:** the
+sources with terms of their own: IMCCE SsODNet / ssoBFT and NEOWISE Diameters
+and Albedos V2.0 require citation as a condition of use, and ESA's Gaia DR4 is
+non-commercial. **None of the three feeds a value here, but ssoBFT is quoted:** the
 average- and hard-NEA delta-v rows compare themselves with its NEA median (8.88
 km/s) and main-belt fifth percentile (8.49 km/s). IMCCE asks that any use of
 ssoBFT cite Berthier et al. (2023), A&A 671, A151, so a reuse of those two

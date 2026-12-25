@@ -4,8 +4,9 @@
 WHY THIS FILE EXISTS.  This package was extracted from economicspace's Module 3
 and that project is its consumer: `modules/transportation.py` is the adapter
 that drives Stage 3, spacevalue (its Stage 2, split out) takes the delivery
-chains and the quote-snapshot code from here, and its worked calculation and
-verification sheet reach into submodules.  The consumer pins a TAG, so what it gets is whatever a release
+chains and the quote-snapshot code from here, and spacesheet (its worked
+calculation and verification sheet, split out) and spacemission (its Stage 4)
+reach into submodules.  The consumer pins a TAG, so what it gets is whatever a release
 contains, and a name dropped between releases is not discovered until somebody
 installs the new tag and an import fails.
 
@@ -45,7 +46,8 @@ import spacecost
 # which is economicspace's Stage 2 split out (mineral_value 1.16.0 became its
 # data contract 1.17.0).  Found by grepping both for `spacecost.<name>`,
 # `from spacecost import` and `getattr(spacecost, ...)`, which is the way to
-# refresh it.
+# refresh it.  spacesheet and spacemission left economicspace since; what they
+# reach was read the same way on 2026-12-24.
 #
 # ⚠️  THIS LIST IS WHAT THE CONSUMER READS, NOT WHAT IT ONCE RE-EXPORTED.  It
 # used to mirror the Stage 3 adapter, which re-exports most of `__all__`, and
@@ -99,10 +101,11 @@ CONSUMER_SURFACE = (
 )
 
 # Names reached through a SUBMODULE rather than the top level, so `__all__`
-# does not cover them.  economicspace's worked calculation and verification
-# sheet re-derive the delivered price from the rates and the chain, and one of
-# these is private: a private name a consumer reaches is a contract all the
-# same, and this is where it is written down.
+# does not cover them.  spacesheet re-derives the delivered price and the
+# downleg from the rates and the chain, those of old releases included, and
+# cites each constant by its name.  Some of these are private: a private name a
+# consumer reaches is a contract all the same, and this is where it is written
+# down.
 SUBMODULE_SURFACE = (
     ("config", "SpacecostConfig"),
     ("delivery", "STAGE_HARDWARE_USD_PER_KG"),
@@ -113,6 +116,28 @@ SUBMODULE_SURFACE = (
     ("delivery", "LANDER_DRY_MASS_FRAC"),
     ("delivery", "LEO_LAUNCH_VEHICLE"),
     ("delivery", "_HYDROLOX"),
+    ("delivery", "G0_M_S2"),
+    ("delivery", "TUG_ISP_S"),
+    ("delivery", "_ISP_AT_MOVE"),
+    ("delivery", "_dv"),
+    ("delivery", "MARS_EDL_TPS_SHARE"),
+    ("delivery", "MARS_EDL_STRUCTURE_SHARE"),
+    ("delivery", "MARS_EDL_OTHER_SHARE"),
+    # spacemission's `check_docs.py` reads this one too, for a landed kilogram.
+    ("delivery", "MARS_LANDED_MASS_FRACTION"),
+    ("delivery", "DOWNLEG_BATCH_KG"),
+    ("delivery", "DOWNLEG_CAPSULE_DRY_FRAC"),
+    ("delivery", "DOWNLEG_CAPSULE_USD_PER_KG"),
+    ("delivery", "DOWNLEG_DEPARTURE_DV_M_S"),
+    ("delivery", "DOWNLEG_RECOVERY_USD"),
+    ("delivery", "DOWNLEG_TPS_FRAC"),
+    ("delivery", "DOWNLEG_TPS_USD_PER_KG"),
+    # What a table built by an older release was priced with.
+    ("delivery", "DELIVERY_CHAINS_BEFORE_V0230"),
+    ("delivery", "DOWNLEG_DV_BEFORE_V090"),
+    ("delivery", "ENTRY_SYSTEM_USD_PER_KG_BEFORE_V0230"),
+    ("delivery", "TUG_PROPELLANT_USD_PER_KG_BEFORE_V0160"),
+    ("delivery", "TUG_PROPELLANT_USD_PER_KG_BEFORE_V0210"),
     # The quote snapshots (v0.14.0).  spacevalue records and reads its metal
     # snapshots with these, from its own directory, and economicspace's Stage 3
     # names a fuel snapshot through `SpacecostConfig.quote_snapshot`.
@@ -137,7 +162,7 @@ def test_every_submodule_name_the_consumer_reaches_still_exists():
                for mod, name in SUBMODULE_SURFACE
                if not hasattr(importlib.import_module("spacecost." + mod), name)]
     assert not missing, (
-        "economicspace reaches these and this package no longer has them: "
+        "a consumer reaches these and this package no longer has them: "
         + ", ".join(missing))
 
 

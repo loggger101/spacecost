@@ -602,6 +602,10 @@ not a commit.
 installs this package from a pinned tag in `requirements.txt` and `PIP_SPEC`
 (`modules/_runtime.py`). Until that tag moves it keeps building against the old
 tables, so the edit silently does not land there.
+[spacevalue](https://github.com/loggger101/spacevalue) names an exact tag of this
+package too, and [spacemission](https://github.com/loggger101/spacemission) an
+exact tag of spacevalue, so the three move in that order: spacevalue, then
+spacemission, then economicspace.
 
 Checks over there catch a repin that went wrong: `verify_docs.py` holds every
 copy of the pinned tag to the others, and `_runtime.install()` reads pip's own
@@ -619,18 +623,19 @@ worth doing by hand.
 ⚠️  **And the CONSUMER SURFACE is a test now**, `tests/test_consumer_contract.py`.
 The wheel step above walks `__all__`, which proves the names this package
 currently declares are packaged; it cannot see a name being deleted from the
-package and from `__all__` in one commit. That file lists what economicspace
-actually reads, including the names it reaches through submodules
+package and from `__all__` in one commit. That file lists what the consumers
+actually read, including the names they reach through submodules
 (`spacecost.config`, `spacecost.delivery`), which `__all__` does not cover. CI runs it against the
 built wheel as well as the tree, so removing one fails here rather than at a
 consumer's import. A failure is not an instruction to put
 the name back: it says the change is **breaking**, so it wants a major bump, a
-CHANGELOG entry, and the matching edit to the economicspace module that reads
-it in the same breath.
+CHANGELOG entry, and the matching edit to whichever consumer reads it in the
+same breath.
 
 The list follows the consumers' **main** branches, not their other branches:
-economicspace, and since v0.14.0 spacevalue, which reads the delivery chains
-and `spacecost.quotes`. A name a consumer is about to stop reading stays in
+economicspace; since v0.14.0 spacevalue, which reads the delivery chains
+and `spacecost.quotes`; and spacesheet and spacemission, which left
+economicspace in December 2026 and read `spacecost.delivery`. A name a consumer is about to stop reading stays in
 the contract until that change has merged there.
 
 ## Layout
@@ -730,6 +735,6 @@ operational one is not, and costing a crewed mission with it will read low.
 MIT, see `LICENSE`. Every source behind every row is listed in
 `CITATIONS.md`, and the row's own `notes` field is the authority for its number.
 None of the sources feeding these tables' values imposes a condition of use. Of
-the three that do upstream in economicspace, only ssoBFT appears here, as a
+the three that carry terms upstream in economicspace, only ssoBFT appears here, as a
 comparator in two NEA delta-v notes; reusing those notes means citing Berthier et
 al. (2023), as `CITATIONS.md` says.
