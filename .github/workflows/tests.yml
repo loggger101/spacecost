@@ -137,7 +137,7 @@ jobs:
         shell: bash
         run: |
           if [ -d fresh/Scripts ]; then PY=fresh/Scripts/python; else PY=fresh/bin/python; fi
-          "$PY" -m pip install --quiet pytest "samebytes @ git+https://github.com/loggger101/samebytes@v0.5.0"
+          "$PY" -m pip install --quiet pytest "samebytes @ git+https://github.com/loggger101/samebytes@v0.6.0"
           cd elsewhere
           "../$PY" - <<'PY'
           import sys
@@ -279,5 +279,5 @@ jobs:
           python-version: "3.14"
       - name: Hooks match samebytes
         run: |
-          python -m pip install "samebytes @ git+https://github.com/loggger101/samebytes@v0.5.0"
+          python -m pip install "samebytes @ git+https://github.com/loggger101/samebytes@v0.6.0"
           python -m samebytes hooks check .
