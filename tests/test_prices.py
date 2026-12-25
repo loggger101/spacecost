@@ -35,8 +35,9 @@ import pytest
 import spacecost
 from spacecost.config import SpacecostConfig
 from spacecost.prices import (_LIVE_BLENDS, _LIVE_OXIDISER,
-                              fetch_yfinance_fuel_prices,
-                              merge_propellant_prices)
+                              FUEL_TICKERS, fetch_yfinance_fuel_prices,
+                              live_quote_problems, merge_propellant_prices)
+from spacecost.quotes import Quote, list_snapshots, load_snapshot
 from spacecost.propellants import _COMPONENTS, fuel_mass_fraction
 from spacecost.units import (LITRES_PER_BBL, LITRES_PER_GAL,
                              COMMODITY_DENSITY_KG_PER_L, _per_bbl_to_per_kg,
@@ -189,6 +190,47 @@ def test_no_yfinance_at_all_returns_an_empty_frame(monkeypatch):
     monkeypatch.setitem(sys.modules, "yfinance", None)
     live = fetch_yfinance_fuel_prices(SpacecostConfig(use_yfinance=True))
     assert live.empty
+
+
+# ------------------------------------------------- the weekly live check
+def _closes(**changed):
+    """FAKE_QUOTES as fetched rows, with some closes or units replaced."""
+    rows = []
+    for ticker, unit in FUEL_TICKERS.items():
+        close, unit = changed.get(ticker[:2], (FAKE_QUOTES[ticker], unit))
+        rows.append(Quote(ticker, "yfinance", close, unit, QUOTE_DATE,
+                          QUOTE_DATE, ""))
+    return rows
+
+
+def test_the_live_check_passes_real_quotes():
+    """Plausible closes and every recorded snapshot are clean, HTP and all."""
+    assert live_quote_problems(_closes()) == []
+    for name in list_snapshots():
+        rows = load_snapshot(name)
+        assert [p for p in live_quote_problems(rows) if "converts to" in p] == []
+
+
+@pytest.mark.parametrize("ticker, close, factor", [
+    ("HO", 3.3461, LITRES_PER_GAL * COMMODITY_DENSITY_KG_PER_L["heating_oil"]),
+    ("NG", 3.4920, 1 / 0.05263512),
+    ("CL", 81.6000, LITRES_PER_BBL * COMMODITY_DENSITY_KG_PER_L["crude_oil"]),
+])
+def test_the_live_check_catches_a_close_in_the_wrong_unit(ticker, close, factor):
+    """The closes of 2026-12-21, each read as if it were already per kilogram."""
+    symbol = ticker + "=F"
+    assert live_quote_problems(
+        _closes(**{ticker: (close, FUEL_TICKERS[symbol])})) == []
+    wrong = _closes(**{ticker: (close * factor, FUEL_TICKERS[symbol])})
+    found = live_quote_problems(wrong)
+    assert len(found) == 1 and symbol in found[0] and "unit error" in found[0]
+
+
+def test_the_live_check_names_a_missing_quote():
+    """One dead ticker of three is a failure, not a smaller count."""
+    for dead in FUEL_TICKERS:
+        rows = [q for q in _closes() if q.ticker != dead]
+        assert live_quote_problems(rows) == ["no %s quote" % dead]
 
 
 # --------------------------------------------------------------- the merge
