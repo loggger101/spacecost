@@ -5,7 +5,7 @@ Extracted verbatim from economicspace modules/transportation.py, pipeline_versio
 commit b0b18b2de301653ee23de1bd3779867ae5b617a1 (2026-09-04).
 """
 
-from typing import Dict
+from typing import Dict, Iterable, List
 
 import numpy as np
 import pandas as pd
@@ -115,13 +115,8 @@ def snapshot_fuel_prices(
     return fuel_prices_from_quotes(closes_by_ticker(rows))
 
 
-def fuel_prices_from_quotes(quotes: Dict[str, Quote]) -> pd.DataFrame:
-    """The live-price frame from closes, however they were obtained.
-
-    One conversion for both paths, so a build from a snapshot is the build that
-    fetching those closes live would have made.
-    """
-    # Step 1, convert each commodity close to $/kg
+def _commodities_usd_per_kg(quotes: Dict[str, Quote]) -> Dict[str, dict]:
+    """Each quoted fuel in $/kg, keyed by the fluid a `yfinance_proxy` names."""
     commodity_usd_per_kg: Dict[str, dict] = {}
     for ticker, (label, unit, fluid_key) in _YFINANCE_TICKERS.items():
         q = quotes.get(ticker)
@@ -156,7 +151,43 @@ def fuel_prices_from_quotes(quotes: Dict[str, Quote]) -> pd.DataFrame:
         say(f"     OK  {label:38s} ({ticker}) = "
               f"{last_close:>8,.2f} USD/{unit:6s} "
               f"-> {usd_per_kg:>7.3f} USD/kg  [{last_date}]")
+    return commodity_usd_per_kg
 
+
+# What a quoted fuel can cost per kilogram.  On 2026-12-21 the three converted
+# to $0.18, $0.59 and $1.05, and each close left in its own unit ($/MMBtu,
+# $/barrel, $/gallon) was above the band.  A gallon of heating oil is only
+# 3.2 kg, so one under $2.00 left unconverted would pass.
+_FUEL_BAND_USD_PER_KG = (0.03, 2.0)
+
+
+def live_quote_problems(rows: Iterable[Quote]) -> List[str]:
+    """What is wrong with a set of fetched closes: one missing, or implausible.
+
+    The weekly live check's question.  It is asked of the FUEL, before any
+    blend: a propellant row adds an oxidiser at its reference price, and
+    HTP / RP-1 is $57/kg of peroxide with a kerosene quote in it, which a band
+    on the row read as a unit error three weeks running (December 2026).
+    """
+    rows = list(rows)
+    low, high = _FUEL_BAND_USD_PER_KG
+    bad = missing(rows, FUEL_TICKERS)
+    for fluid, c in _commodities_usd_per_kg(closes_by_ticker(rows)).items():
+        if not low <= c["usd_per_kg"] <= high:
+            bad.append("%s (%s) converts to $%.4f/kg, outside $%.2f-$%.2f: a "
+                       "unit error, not a market move"
+                       % (c["ticker"], fluid, c["usd_per_kg"], low, high))
+    return bad
+
+
+def fuel_prices_from_quotes(quotes: Dict[str, Quote]) -> pd.DataFrame:
+    """The live-price frame from closes, however they were obtained.
+
+    One conversion for both paths, so a build from a snapshot is the build that
+    fetching those closes live would have made.
+    """
+    # Step 1, convert each commodity close to $/kg
+    commodity_usd_per_kg = _commodities_usd_per_kg(quotes)
     if not commodity_usd_per_kg:
         say("     WARN  no commodity quotes")
         return pd.DataFrame()
