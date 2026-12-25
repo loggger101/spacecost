@@ -45,7 +45,7 @@ live = ["yfinance>=0.2"]
 # one ref.  CI pins it twice more; tests/test_docs.py holds the three together.
 test = [
     "pytest>=7.0",
-    "samebytes @ git+https://github.com/loggger101/samebytes@v0.5.0",
+    "samebytes @ git+https://github.com/loggger101/samebytes@v0.6.0",
 ]
 
 [project.urls]
