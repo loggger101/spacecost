@@ -36,6 +36,7 @@ spacecost build -o ./out           # write all seven CSVs
 - [Launch prices are the centre of a stated range](#launch-prices-are-the-centre-of-a-stated-range)
 - [A fairing volume is read off a drawing, or left blank](#a-fairing-volume-is-read-off-a-drawing-or-left-blank)
 - [The three things it does that a spreadsheet of prices does not](#the-three-things-it-does-that-a-spreadsheet-of-prices-does-not)
+- [Reading the propulsion and storage rows](#reading-the-propulsion-and-storage-rows)
 - [Where the kilogram is, not just what it costs](#where-the-kilogram-is-not-just-what-it-costs)
 - [Getting a kilogram there, and getting one back](#getting-a-kilogram-there-and-getting-one-back)
 - [The API](#the-api)
@@ -190,6 +191,91 @@ a mixture are computed from the components at the stage O/F ratio, with fuel and
 oxidiser tankage summed over their own volumes rather than averaged. That is the
 whole reason methalox is treated better than hydrolox: LOX and LCH4 share a
 thermal class, LOX and LH2 do not.
+
+## Reading the propulsion and storage rows
+
+### Propellants
+
+A row carries its specific impulse, blended density, price, boil-off rate,
+storage class and tank mass, a low-thrust delta-v penalty, a maturity status,
+and how much asteroid material makes a kilogram of it, if any does.
+
+| status | rows | which |
+|---|---|---|
+| operational | 23 | kerolox, hydrolox, methalox, MMH/NTO, UDMH/NTO, Aerozine-50/NTO, hydrazine, green monopropellant (ASCENT), peroxide alone, peroxide with RP-1, cold gas, solid APCP, xenon, krypton, argon, iodine, water electrothermal, water ion, hydrazine arcjet, electrospray, FEEP, PPT, solar sail |
+| development | 8 | nuclear thermal, nuclear electric, solar thermal on hydrogen, solar thermal on steam, VASIMR, MPD, metal and water (ALICE), cryogenic argon |
+| concept | 9 | Li/F2/H2, CO/LOX, mass driver, nuclear pulse (Orion), direct fusion drive, antimatter, magnetic or electric sail, momentum-exchange tether, beamed laser-thermal |
+| retired | 1 | mercury ion |
+
+Two operational rows need care in a search. Solid APCP cannot be relit
+(`restartable` is false), so it cannot fly a second burn. The solar sail is
+`propellantless`, and the rocket equation would report that it moves any
+payload for free. Leave the concept rows out of any search for the best: on
+paper nuclear pulse beats everything that has flown.
+
+Three rows are worth knowing about:
+
+- **Krypton** is about 13 times cheaper than xenon ($794/kg, the centre of a
+  wide band) at two thirds of the Isp. It pays for that with a worse tank:
+  7.9% of its own mass against the 5.1% Dawn flew for xenon.
+- **Iodine** stores as a solid at ambient pressure, so its reservoir is 0.2% of
+  the propellant it holds.
+- **Water, heated electrically,** is the propellant that a craft refuelling
+  itself from an asteroid would use: 1.00 kg of asteroid water per kg of
+  propellant against hydrolox's 1.286, with no electrolyser and no cryogenic
+  tank. The price is 190 s of Isp against 452.
+
+### Storage classes and tankage
+
+The percentage below is a consequence of the propellant's density, not a
+property of the class: two propellants in one class pay different fractions if
+they store at different densities. How `tank_kg_per_L` is derived is
+[above](#the-three-things-it-does-that-a-spreadsheet-of-prices-does-not).
+
+| storage class | propellant | kg/L | tank, % of its mass |
+|---|---|---|---|
+| `sublimating_solid` | Iodine | 4.93 | 0.2% |
+| `storable_liquid` | MMH / NTO | 1.16 | 2.2% |
+| `benign_liquid` | Water | 1.0 | 2.3% |
+| `mild_cryogen` | LOX | 1.141 | 2.5% |
+| `supercritical_gas`, 10 MPa | Xenon | 1.868 | 5.1% |
+| `solid_motor` | Solid  (APCP) | 1.80 | 6.9% |
+| `supercritical_gas`, 18 MPa | Krypton | 0.872 | 7.9% |
+| `deep_cryogen`, blended | hydrolox | 0.361 | 9.7% |
+| `supercritical_gas`, 30 MPa | Cold gas | 0.302 | 38% |
+| `deep_cryogen`, neat | Nuclear thermal | 0.0708 | 53% |
+
+Two of these can be held to hardware: Centaur III measures about 9.7%, and the
+Star 48B 6.2 to 6.5% with its short and long nozzles (Northrop Grumman
+*Propulsion Products Catalog*, 2016). Xenon is the tank Dawn flew. No flown
+tank mass was found for argon, krypton or nitrogen, so they keep the burst
+relation and are flattered beside it.
+
+### Launch vehicles that are not rockets
+
+Of the 9 concepts, 7 are not rockets. Read their `max_accel_g` before their
+price. SpinLaunch is 10,000 g and a light-gas gun 30,000 g: propellant, water
+and steel billets survive that, and a mining rig, an optic, a reaction wheel or
+a radio does not.
+
+The lunar mass driver and the lunar space elevator leave from the Moon
+(`origin`), and their payload columns are annual throughput, so reading either
+as a launch from Earth is a unit error. The elevator is the one not to dismiss:
+unlike Earth's it needs no new material, because the Moon's shallow gravity
+well and the Earth-Moon L1 balance point keep the strength it needs within that
+of composites already sold (Pearson 1979; Eubanks & Radley 2016).
+
+### Storage systems
+
+- **propellant**: the tank constants above, insulation, vapour-cooled shields
+  and zero-boil-off cryocoolers (80 W of input per W lifted at 20 K, and 5 kg
+  per W)
+- **cargo**: restraint for loose ore, containment for volatiles, sintering,
+  dust seals
+- **energy**: Li-ion, regenerative fuel cells, flywheels, RTGs, fission, and
+  the eclipse fraction that should size all of them
+- **depot**: boil-off, tanker flights per departure, transfer losses, and
+  propellant made from asteroid water
 
 ## Where the kilogram is, not just what it costs
 

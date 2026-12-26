@@ -90,6 +90,87 @@ def test_readme_bracketed_row_count():
         "README says %s bracketed rows, the tables have %d" % (quoted, n))
 
 
+# ------------------------------------------------- reading the rows
+def _reading():
+    """README's section on how to read the propulsion and storage rows."""
+    text = _read("README.md").partition(
+        "\n## Reading the propulsion and storage rows\n")[2].partition("\n## ")[0]
+    assert text, "README has no section on reading the propulsion and storage rows"
+    return text
+
+
+def _rows(text, header):
+    """The cells of each row of the table under `header`."""
+    body = text.partition(header + "\n")[2].split("\n\n")[0].split("\n")[1:]
+    assert body, "no table under " + header
+    return [[cell.strip() for cell in line.strip("|").split("|")] for line in body]
+
+
+def test_every_propellant_is_listed_under_its_status():
+    """One name per row of the table, and as many of each status as it says."""
+    said = {status: (int(count), len(names.split(", ")))
+            for status, count, names in _rows(_reading(), "| status | rows | which |")}
+    statuses = [row["status"] for row in spacecost.PROPELLANTS_REFERENCE]
+    assert said == {s: (statuses.count(s),) * 2 for s in set(statuses)}
+
+
+def test_the_tank_of_each_storage_class_is_what_its_row_gives():
+    """Every class once, at the share its density and `tank_kg_per_L` give.
+
+    Liquid oxygen flies only as half of a mixture, so it is found among the
+    components mixtures are built of; every other one is a row.
+    """
+    from spacecost import propellants
+    held = {"LOX": (propellants._COMPONENTS["LOX"]["density_kg_per_L"],
+                    propellants._tank_kg_per_L("mild_cryogen"), "mild_cryogen")}
+    held.update({row["name"]: (row["density_kg_per_L"], row["tank_kg_per_L"],
+                               row["storage_class"])
+                 for row in spacecost.PROPELLANTS_REFERENCE})
+    seen = set()
+    for storage, named, density, share in _rows(
+            _reading(), "| storage class | propellant | kg/L | tank, % of its mass |"):
+        rows = {row for name, row in held.items() if name.startswith(named)}
+        assert len(rows) == 1, "%s is no one tank: %s" % (named, rows)
+        rho, tank, its_class = rows.pop()
+        digits = len(density.partition(".")[2])
+        assert density == "%.*f" % (digits, rho), named
+        assert share == "%.*f%%" % (len(share.strip("%").partition(".")[2]), 100 * tank / rho), named
+        assert storage.split(",")[0] == "`%s`" % its_class, named
+        seen.add(its_class)
+    assert seen == {row["storage_class"] for row in spacecost.PROPELLANTS_REFERENCE
+                    } - {"propellantless"}
+
+
+def test_the_figures_in_the_prose_are_the_rows():
+    """Each number the section quotes from a row, derived again from that row."""
+    text = " ".join(_reading().split())
+    fuel = {row["name"].split("  (")[0]: row for row in
+            reversed(spacecost.PROPELLANTS_REFERENCE)}          # the first of a name wins
+    rocket = {row["name"]: row for row in spacecost.LAUNCH_VEHICLES_REFERENCE}
+    store = {row["name"]: row for row in spacecost.STORAGE_REFERENCE}
+    concepts = [r for r in rocket.values() if r["status"] == "concept"]
+    not_rockets = [r for r in concepts if r["launch_type"] != "chemical_rocket"]
+    share = lambda row: 100 * row["tank_kg_per_L"] / row["density_kg_per_L"]
+    for sentence in (
+            "about %.0f times cheaper than xenon" % (fuel["Xenon"]["ref_cost_usd_per_kg"]
+                                                     / fuel["Krypton"]["ref_cost_usd_per_kg"]),
+            "$%d/kg" % fuel["Krypton"]["ref_cost_usd_per_kg"],
+            "%.1f%% of its own mass against the %.1f%%" % (share(fuel["Krypton"]),
+                                                          share(fuel["Xenon"])),
+            "its reservoir is %.1f%% of the propellant" % share(fuel["Iodine"]),
+            "%.2f kg of asteroid water per kg of propellant against hydrolox's %.3f"
+            % (fuel["Water"]["isru_feed_kg_per_kg"], fuel["hydrolox"]["isru_feed_kg_per_kg"]),
+            "%d s of Isp against %d" % (fuel["Water"]["isp_vac_s"], fuel["hydrolox"]["isp_vac_s"]),
+            "Of the %d concepts, %d are not rockets" % (len(concepts), len(not_rockets)),
+            "SpinLaunch is %s g and a light-gas gun %s g" % tuple(
+                format(int(rocket[name]["max_accel_g"]), ",d")
+                for name in ("SpinLaunch Orbital", "Light-gas gun (orbital)")),
+            "%d W of input per W lifted at 20 K, and %d kg per W"
+            % (store["Zero-boil-off cryocooler (20 K)"]["value"],
+               store["Cryocooler specific mass (20 K)"]["value"])):
+        assert sentence in text, "README no longer says: " + sentence
+
+
 # ---------------------------------------------------------- code examples
 def _python_blocks(text):
     """(line number, source) of every ```python fence."""
