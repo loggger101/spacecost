@@ -685,20 +685,20 @@ not a commit.
    untagged change reaches nobody.
 
 ⚠️  **Then repin downstream.** [economicspace](https://github.com/loggger101/economicspace)
-installs this package from a pinned tag in `requirements.txt` and `PIP_SPEC`
-(`modules/_runtime.py`). Until that tag moves it keeps building against the old
-tables, so the edit silently does not land there.
-[spacevalue](https://github.com/loggger101/spacevalue) names an exact tag of this
-package too, and [spacemission](https://github.com/loggger101/spacemission) an
-exact tag of spacevalue, so the three move in that order: spacevalue, then
-spacemission, then economicspace.
+installs this package from the tag on its one line in `requirements.txt`. Until
+that line moves it keeps building against the old tables, so the edit silently
+does not land there. [spacevalue](https://github.com/loggger101/spacevalue) needs
+a release of its own first only when a delivery costs something else: it takes
+any spacecost that gives the freight costs its prices were built on, and refuses
+one that does not. [spacemission](https://github.com/loggger101/spacemission)
+uses this package only to check its documents, at a tag that can follow later.
 
-Checks over there catch a repin that went wrong: `verify_docs.py` holds every
-copy of the pinned tag to the others, and `_runtime.install()` reads pip's own
-`direct_url.json` at import and refuses any spacecost not installed from the
-pinned tag (an editable checkout, a shadowing copy, another revision). **None
-of them can tell "not yet repinned" from "never released", so cutting the tag
-is still on you.**
+Checks over there catch a repin that went wrong: `verify_docs.py` fails on a
+second copy of the tag, and `_runtime.install()` reads pip's own
+`direct_url.json` at import, replaces a spacecost from another tag or revision,
+and refuses one that pip did not install from git (an editable checkout, a
+shadowing copy). **None of them can tell "not yet repinned" from "never
+released", so cutting the tag is still on you.**
 
 ⚠️  **Test the TAG, not the working tree.** The test suite imports the source
 directory, so it cannot see a packaging gap (`v0.1.0` shipped without a
