@@ -719,10 +719,11 @@ CHANGELOG entry, and the matching edit to whichever consumer reads it in the
 same breath.
 
 The list follows the consumers' **main** branches, not their other branches:
-economicspace; since v0.14.0 spacevalue, which reads the delivery chains
-and `spacecost.quotes`; and spacesheet and spacemission, which left
-economicspace in December 2026 and read `spacecost.delivery`. A name a consumer is about to stop reading stays in
-the contract until that change has merged there.
+economicspace; since v0.14.0 spacevalue, which reads the delivery chains and
+`spacecost.quotes`; and two that left economicspace in December 2026,
+spacesheet, which reads `spacecost.delivery`, and spacemission, whose document
+check counts the propellants and vehicles. A name a consumer is about to stop
+reading stays in the contract until that change has merged there.
 
 ## Layout
 
