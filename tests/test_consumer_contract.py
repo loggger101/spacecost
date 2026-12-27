@@ -5,10 +5,11 @@ WHY THIS FILE EXISTS.  This package was extracted from economicspace's Module 3
 and that project is its consumer: `modules/transportation.py` is the adapter
 that drives Stage 3, spacevalue (its Stage 2, split out) takes the delivery
 chains and the quote-snapshot code from here, and spacesheet (its worked
-calculation and verification sheet, split out) and spacemission (its Stage 4)
-reach into submodules.  The consumer pins a TAG, so what it gets is whatever a release
-contains, and a name dropped between releases is not discovered until somebody
-installs the new tag and an import fails.
+calculation and verification sheet, split out) reads the constants of
+`spacecost.delivery`.  spacemission (its Stage 4) reads two of the tables, to
+count their rows in its documents.  The consumer pins a TAG, so what it gets is
+whatever a release contains, and a name dropped between releases is not
+discovered until somebody installs the new tag and an import fails.
 
 THAT HAS ALREADY HAPPENED ONCE.  The `v0.1.0` tag predated a name economicspace
 imported, so a clean install of it could not satisfy that import at all.  The
@@ -47,7 +48,7 @@ import spacecost
 # data contract 1.17.0).  Found by grepping both for `spacecost.<name>`,
 # `from spacecost import` and `getattr(spacecost, ...)`, which is the way to
 # refresh it.  spacesheet and spacemission left economicspace since; what they
-# reach was read the same way on 2026-12-24.
+# reach was read the same way on 2026-12-26.
 #
 # ⚠️  THIS LIST IS WHAT THE CONSUMER READS, NOT WHAT IT ONCE RE-EXPORTED.  It
 # used to mirror the Stage 3 adapter, which re-exports most of `__all__`, and
@@ -123,7 +124,6 @@ SUBMODULE_SURFACE = (
     ("delivery", "MARS_EDL_TPS_SHARE"),
     ("delivery", "MARS_EDL_STRUCTURE_SHARE"),
     ("delivery", "MARS_EDL_OTHER_SHARE"),
-    # spacemission's `check_docs.py` reads this one too, for a landed kilogram.
     ("delivery", "MARS_LANDED_MASS_FRACTION"),
     ("delivery", "DOWNLEG_BATCH_KG"),
     ("delivery", "DOWNLEG_CAPSULE_DRY_FRAC"),

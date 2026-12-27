@@ -751,8 +751,8 @@ reference/          the six tables as committed CSVs, plus a sample of the
                     seventh and the platform its hash was taken on
 tools/              refresh_reference.py, which regenerates all of that
 tests/              parity against reference/, table invariants, structural
-                    guardrails, output rules, and the surface economicspace
-                    imports
+                    guardrails, output rules, and the names other
+                    repositories read
 ```
 
 ## Reading the tables without Python
